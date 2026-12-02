@@ -41,9 +41,9 @@
 		"zoomOut": "缩小",
 		"toggleFullScreen": "切换全屏",
 		"recordingStatus": "正在录制：{{source}}",
-		"about": "关于 OpenScreen",
+		"about": "关于 BrewTube",
 		"services": "服务",
-		"hide": "隐藏 OpenScreen",
+		"hide": "隐藏 BrewTube",
 		"hideOthers": "隐藏其他",
 		"unhide": "显示全部",
 		"saveDiagnostics": "保存诊断信息",
@@ -52,16 +52,16 @@
 		"closeNotification": "关闭通知"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} 已发布。当前版本为 {{currentVersion}}。",
-		"current": "OpenScreen 已是最新版本（{{currentVersion}}）。",
-		"readyToInstall": "OpenScreen {{latestVersion}} 已下载完成。重启以完成安装。",
+		"available": "BrewTube {{latestVersion}} 已发布。当前版本为 {{currentVersion}}。",
+		"current": "BrewTube 已是最新版本（{{currentVersion}}）。",
+		"readyToInstall": "BrewTube {{latestVersion}} 已下载完成。重启以完成安装。",
 		"blockedRecording": "请先结束录制，再安装更新。",
-		"blockedLocation": "更新前请将 OpenScreen 移动到「应用程序」文件夹。",
+		"blockedLocation": "更新前请将 BrewTube 移动到「应用程序」文件夹。",
 		"failed": "无法检查更新。",
 		"downloadFailed": "无法下载更新。"
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen 无法保存此选择，因此保持不变。"
+		"notSaved": "BrewTube 无法保存此选择，因此保持不变。"
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} 像素/秒",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "摄像头录制可能不完整",
 		"interruptedDescription": "演讲者叠层可能中断了摄像头录制。请关闭它并重新录制。"
+	},
+	"cbph": {
+		"signIn": {
+			"title": "登录 BrewTube",
+			"subtitle": "使用你的 CBPH 账号。",
+			"email": "邮箱",
+			"password": "密码",
+			"submit": "登录",
+			"working": "正在登录…",
+			"signedIn": "已登录。正在打开 BrewTube…"
+		},
+		"twoFactor": {
+			"title": "确认是你本人",
+			"hint": {
+				"totp": "输入身份验证器应用中的 6 位验证码。",
+				"email": "通过邮件获取验证码，然后在此输入。",
+				"recovery": "输入一个恢复码。"
+			},
+			"method": {
+				"totp": "身份验证器",
+				"email": "邮件",
+				"recovery": "恢复码"
+			},
+			"code": "验证码",
+			"sendCode": "给我发送验证码",
+			"codeSent": "验证码已发送，请查收邮件。",
+			"verify": "验证",
+			"startAgain": "重新开始"
+		},
+		"errors": {
+			"offline": "BrewTube 无法连接到 CBPH。请检查网络连接后重试。",
+			"server": "CBPH 未正确响应。请稍后重试。",
+			"storage": "BrewTube 无法在这台电脑上安全保存你的登录信息：系统的安全存储不可用。"
+		},
+		"account": {
+			"signedInAs": "已登录为 {{email}}",
+			"signOut": "退出登录",
+			"signOutBlocked": {
+				"unsaved": "请先保存项目再退出登录。",
+				"recording": "请先停止录制再退出登录。"
+			}
+		}
 	}
 }

@@ -231,14 +231,14 @@ export function AnnotationOverlay({
 			lockAspectRatio={isText || arrow !== null}
 			className={cn(
 				"cursor-move",
-				isSelected && "ring-2 ring-[#34B27B] ring-offset-2 ring-offset-transparent",
+				isSelected && "ring-2 ring-[#FCB427] ring-offset-2 ring-offset-transparent",
 			)}
 			style={{
 				zIndex: isSelectedBoost ? zIndex + 1000 : zIndex,
 				pointerEvents: isSelected ? "auto" : "none",
-				border: isSelected ? "2px solid rgba(52, 178, 123, 0.8)" : "none",
-				backgroundColor: isSelected ? "rgba(52, 178, 123, 0.1)" : "transparent",
-				boxShadow: isSelected ? "0 0 0 1px rgba(52, 178, 123, 0.35)" : "none",
+				border: isSelected ? "2px solid rgba(252, 180, 39, 0.8)" : "none",
+				backgroundColor: isSelected ? "rgba(252, 180, 39, 0.1)" : "transparent",
+				boxShadow: isSelected ? "0 0 0 1px rgba(252, 180, 39, 0.35)" : "none",
 			}}
 			// Un texte et une flèche ne se tirent que par leurs coins, qui les agrandissent.
 			enableResizing={isSelected ? (isText || arrow ? CORNERS_ONLY : true) : false}
@@ -248,7 +248,7 @@ export function AnnotationOverlay({
 					width: "12px",
 					height: "12px",
 					backgroundColor: isSelected ? "white" : "transparent",
-					border: isSelected ? "2px solid #34B27B" : "none",
+					border: isSelected ? "2px solid #FCB427" : "none",
 					borderRadius: "50%",
 					left: "-6px",
 					top: "-6px",
@@ -258,7 +258,7 @@ export function AnnotationOverlay({
 					width: "12px",
 					height: "12px",
 					backgroundColor: isSelected ? "white" : "transparent",
-					border: isSelected ? "2px solid #34B27B" : "none",
+					border: isSelected ? "2px solid #FCB427" : "none",
 					borderRadius: "50%",
 					right: "-6px",
 					top: "-6px",
@@ -268,7 +268,7 @@ export function AnnotationOverlay({
 					width: "12px",
 					height: "12px",
 					backgroundColor: isSelected ? "white" : "transparent",
-					border: isSelected ? "2px solid #34B27B" : "none",
+					border: isSelected ? "2px solid #FCB427" : "none",
 					borderRadius: "50%",
 					left: "-6px",
 					bottom: "-6px",
@@ -278,7 +278,7 @@ export function AnnotationOverlay({
 					width: "12px",
 					height: "12px",
 					backgroundColor: isSelected ? "white" : "transparent",
-					border: isSelected ? "2px solid #34B27B" : "none",
+					border: isSelected ? "2px solid #FCB427" : "none",
 					borderRadius: "50%",
 					right: "-6px",
 					bottom: "-6px",

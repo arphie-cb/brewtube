@@ -41,9 +41,9 @@
 		"zoomOut": "Oddálit",
 		"toggleFullScreen": "Přepnout celou obrazovku",
 		"recordingStatus": "Nahrávání: {{source}}",
-		"about": "O aplikaci OpenScreen",
+		"about": "O aplikaci BrewTube",
 		"services": "Služby",
-		"hide": "Skrýt OpenScreen",
+		"hide": "Skrýt BrewTube",
 		"hideOthers": "Skrýt ostatní",
 		"unhide": "Zobrazit vše",
 		"saveDiagnostics": "Uložit diagnostiku",
@@ -52,16 +52,16 @@
 		"closeNotification": "Zavřít oznámení"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} je k dispozici. Používáte verzi {{currentVersion}}.",
-		"current": "OpenScreen je aktuální ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} byl stažen. Restartujte aplikaci pro dokončení instalace.",
+		"available": "BrewTube {{latestVersion}} je k dispozici. Používáte verzi {{currentVersion}}.",
+		"current": "BrewTube je aktuální ({{currentVersion}}).",
+		"readyToInstall": "BrewTube {{latestVersion}} byl stažen. Restartujte aplikaci pro dokončení instalace.",
 		"blockedRecording": "Před instalací aktualizace dokončete nahrávání.",
-		"blockedLocation": "Před aktualizací přesuňte OpenScreen do složky Aplikace.",
+		"blockedLocation": "Před aktualizací přesuňte BrewTube do složky Aplikace.",
 		"failed": "Nepodařilo se zkontrolovat aktualizace.",
 		"downloadFailed": "Nepodařilo se stáhnout aktualizaci."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen tuto volbu nemohl uložit, takže zůstává beze změny."
+		"notSaved": "BrewTube tuto volbu nemohl uložit, takže zůstává beze změny."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "Záznam kamery může být neúplný",
 		"interruptedDescription": "Překryv prezentujícího mohl přerušit kameru. Vypněte jej a nahrajte znovu."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "Přihlásit se do BrewTube",
+			"subtitle": "Použijte svůj účet CBPH.",
+			"email": "E-mail",
+			"password": "Heslo",
+			"submit": "Přihlásit se",
+			"working": "Přihlašování…",
+			"signedIn": "Přihlášeno. Otevírám BrewTube…"
+		},
+		"twoFactor": {
+			"title": "Potvrďte, že jste to vy",
+			"hint": {
+				"totp": "Zadejte šestimístný kód z ověřovací aplikace.",
+				"email": "Nechte si poslat kód e-mailem a zadejte ho sem.",
+				"recovery": "Zadejte jeden ze svých záložních kódů."
+			},
+			"method": {
+				"totp": "Ověřovací aplikace",
+				"email": "E-mail",
+				"recovery": "Záložní kód"
+			},
+			"code": "Kód",
+			"sendCode": "Poslat kód e-mailem",
+			"codeSent": "Kód byl odeslán. Zkontrolujte e-mail.",
+			"verify": "Ověřit",
+			"startAgain": "Začít znovu"
+		},
+		"errors": {
+			"offline": "BrewTube se nemůže spojit s CBPH. Zkontrolujte připojení a zkuste to znovu.",
+			"server": "CBPH neodpověděl správně. Zkuste to za chvíli znovu.",
+			"storage": "BrewTube nemůže na tomto počítači bezpečně uložit vaše přihlášení: zabezpečené úložiště systému není k dispozici."
+		},
+		"account": {
+			"signedInAs": "Přihlášen(a) jako {{email}}",
+			"signOut": "Odhlásit se",
+			"signOutBlocked": {
+				"unsaved": "Před odhlášením uložte projekt.",
+				"recording": "Před odhlášením zastavte nahrávání."
+			}
+		}
 	}
 }

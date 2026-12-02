@@ -41,9 +41,9 @@
 		"zoomOut": "縮小",
 		"toggleFullScreen": "切換全螢幕",
 		"recordingStatus": "錄製中：{{source}}",
-		"about": "關於 OpenScreen",
+		"about": "關於 BrewTube",
 		"services": "服務",
-		"hide": "隱藏 OpenScreen",
+		"hide": "隱藏 BrewTube",
 		"hideOthers": "隱藏其他",
 		"unhide": "全部顯示",
 		"saveDiagnostics": "儲存診斷資料",
@@ -52,16 +52,16 @@
 		"closeNotification": "關閉通知"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} 已推出。目前版本為 {{currentVersion}}。",
-		"current": "OpenScreen 已是最新版本（{{currentVersion}}）。",
-		"readyToInstall": "OpenScreen {{latestVersion}} 已下載完成。請重新啟動以完成安裝。",
+		"available": "BrewTube {{latestVersion}} 已推出。目前版本為 {{currentVersion}}。",
+		"current": "BrewTube 已是最新版本（{{currentVersion}}）。",
+		"readyToInstall": "BrewTube {{latestVersion}} 已下載完成。請重新啟動以完成安裝。",
 		"blockedRecording": "請先結束錄影，再安裝更新。",
-		"blockedLocation": "更新前請將 OpenScreen 移至「應用程式」資料夾。",
+		"blockedLocation": "更新前請將 BrewTube 移至「應用程式」資料夾。",
 		"failed": "無法檢查更新。",
 		"downloadFailed": "無法下載更新。"
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen 無法儲存此選擇，因此維持不變。"
+		"notSaved": "BrewTube 無法儲存此選擇，因此維持不變。"
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} 像素/秒",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "攝影機錄影可能不完整",
 		"interruptedDescription": "簡報者疊層可能中斷了攝影機錄影。請關閉它並重新錄製。"
+	},
+	"cbph": {
+		"signIn": {
+			"title": "登入 BrewTube",
+			"subtitle": "使用你的 CBPH 帳號。",
+			"email": "電子郵件",
+			"password": "密碼",
+			"submit": "登入",
+			"working": "正在登入…",
+			"signedIn": "已登入。正在開啟 BrewTube…"
+		},
+		"twoFactor": {
+			"title": "確認是你本人",
+			"hint": {
+				"totp": "輸入驗證器應用程式中的 6 位數驗證碼。",
+				"email": "透過電子郵件取得驗證碼，然後在此輸入。",
+				"recovery": "輸入一組復原碼。"
+			},
+			"method": {
+				"totp": "驗證器",
+				"email": "電子郵件",
+				"recovery": "復原碼"
+			},
+			"code": "驗證碼",
+			"sendCode": "寄送驗證碼給我",
+			"codeSent": "驗證碼已寄出，請查看電子郵件。",
+			"verify": "驗證",
+			"startAgain": "重新開始"
+		},
+		"errors": {
+			"offline": "BrewTube 無法連線到 CBPH。請檢查網路連線後再試一次。",
+			"server": "CBPH 未正確回應。請稍後再試。",
+			"storage": "BrewTube 無法在這台電腦上安全保存你的登入資訊：系統的安全儲存空間無法使用。"
+		},
+		"account": {
+			"signedInAs": "已登入為 {{email}}",
+			"signOut": "登出",
+			"signOutBlocked": {
+				"unsaved": "請先儲存專案再登出。",
+				"recording": "請先停止錄製再登出。"
+			}
+		}
 	}
 }

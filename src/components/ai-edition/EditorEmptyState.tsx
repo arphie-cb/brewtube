@@ -12,6 +12,7 @@
 
 import { AlertCircle, Circle, Film, FolderOpen, Upload, X } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
+import brewtubeMark from "@/assets/brewtube-mark.png";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useScopedT } from "@/contexts/I18nContext";
 import { useProjectStore } from "@/lib/ai-edition/store/projectStore";
@@ -161,7 +162,7 @@ export function EditorEmptyState({
 					<DialogHeader className={styles.previewEmptyDialogHeader}>
 						<div className={styles.previewEmptyDialogHeaderInner}>
 							<img
-								src="./openscreen.png"
+								src={brewtubeMark}
 								alt=""
 								aria-hidden="true"
 								className={styles.previewEmptyDialogLogo}
@@ -195,7 +196,7 @@ export function EditorEmptyState({
 			</Dialog>
 
 			<div className={styles.previewEmptyInner}>
-				<img src="./openscreen.png" alt="" aria-hidden="true" className={styles.previewEmptyLogo} />
+				<img src={brewtubeMark} alt="" aria-hidden="true" className={styles.previewEmptyLogo} />
 				<div className={styles.previewEmptyHeading}>
 					<h2 className={styles.previewEmptyTitle}>
 						{hasProject ? t("emptyState.titleHasAsset") : t("emptyState.title")}

@@ -41,9 +41,9 @@
 		"zoomOut": "Uitzoomen",
 		"toggleFullScreen": "Volledig scherm aan/uit",
 		"recordingStatus": "Opname: {{source}}",
-		"about": "Over OpenScreen",
+		"about": "Over BrewTube",
 		"services": "Services",
-		"hide": "OpenScreen verbergen",
+		"hide": "BrewTube verbergen",
 		"hideOthers": "Andere verbergen",
 		"unhide": "Alles tonen",
 		"saveDiagnostics": "Diagnostiek opslaan",
@@ -52,16 +52,16 @@
 		"closeNotification": "Melding sluiten"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} is beschikbaar. Je gebruikt {{currentVersion}}.",
-		"current": "OpenScreen is up-to-date ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} is gedownload. Herstart om de installatie af te ronden.",
+		"available": "BrewTube {{latestVersion}} is beschikbaar. Je gebruikt {{currentVersion}}.",
+		"current": "BrewTube is up-to-date ({{currentVersion}}).",
+		"readyToInstall": "BrewTube {{latestVersion}} is gedownload. Herstart om de installatie af te ronden.",
 		"blockedRecording": "Rond je opname af voordat je de update installeert.",
-		"blockedLocation": "Verplaats OpenScreen naar je map Programma’s voordat je de update uitvoert.",
+		"blockedLocation": "Verplaats BrewTube naar je map Programma’s voordat je de update uitvoert.",
 		"failed": "Kon niet controleren op updates.",
 		"downloadFailed": "Kon de update niet downloaden."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen kon deze keuze niet opslaan, dus die is ongewijzigd."
+		"notSaved": "BrewTube kon deze keuze niet opslaan, dus die is ongewijzigd."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "Camera-opname is mogelijk onvolledig",
 		"interruptedDescription": "Presentator-overlay heeft de camera mogelijk onderbroken. Schakel deze uit en neem opnieuw op."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "Aanmelden bij BrewTube",
+			"subtitle": "Gebruik je CBPH-account.",
+			"email": "E-mail",
+			"password": "Wachtwoord",
+			"submit": "Aanmelden",
+			"working": "Bezig met aanmelden…",
+			"signedIn": "Aangemeld. BrewTube wordt geopend…"
+		},
+		"twoFactor": {
+			"title": "Bevestig dat jij het bent",
+			"hint": {
+				"totp": "Voer de 6-cijferige code uit je authenticator-app in.",
+				"email": "Vraag een code per e-mail aan en voer die hier in.",
+				"recovery": "Voer een van je herstelcodes in."
+			},
+			"method": {
+				"totp": "Authenticator",
+				"email": "E-mail",
+				"recovery": "Herstelcode"
+			},
+			"code": "Code",
+			"sendCode": "Stuur me een code",
+			"codeSent": "Code verstuurd. Kijk in je e-mail.",
+			"verify": "Bevestigen",
+			"startAgain": "Opnieuw beginnen"
+		},
+		"errors": {
+			"offline": "BrewTube kon CBPH niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+			"server": "CBPH gaf geen goed antwoord. Probeer het zo meteen opnieuw.",
+			"storage": "BrewTube kan je aanmelding niet veilig op deze computer bewaren: de beveiligde opslag van het systeem is niet beschikbaar."
+		},
+		"account": {
+			"signedInAs": "Aangemeld als {{email}}",
+			"signOut": "Afmelden",
+			"signOutBlocked": {
+				"unsaved": "Sla je project op voordat je je afmeldt.",
+				"recording": "Stop de opname voordat je je afmeldt."
+			}
+		}
 	}
 }

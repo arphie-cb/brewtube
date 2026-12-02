@@ -51,7 +51,7 @@
 		"microphoneUnavailable": "此版本的 macOS 无法录制麦克风，正在不使用麦克风录制。",
 		"restartFailed": "无法开始新的录制。之前的录制已被删除。",
 		"permissionDenied": "录屏权限被拒绝。请允许屏幕录制。",
-		"accessibilityAllowAndRetry": "允许 OpenScreen 使用辅助功能权限，然后再次按录制以开始倒计时。",
+		"accessibilityAllowAndRetry": "允许 BrewTube 使用辅助功能权限，然后再次按录制以开始倒计时。",
 		"cursorAccessibilityUnavailable": "辅助功能权限未开启。录制将继续，但光标效果可能受限。请在系统设置中开启此权限以使用完整的光标效果。",
 		"selectSource": "请选择要录制的源"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "切换到深色主题",
 		"toggleTheme": "切换主题",
 		"export": "导出",
+		"upload": "上传",
 		"renameProject": "重命名项目",
 		"noProject": "无项目",
 		"changeLanguage": "切换语言",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "检测到的语言：{{language}}",
 		"noAudioTrack": "无音频轨道",
 		"noAudioTrackHint": "此媒体没有音频轨道，没有可转录的内容。",
-		"mediaUnreadableHint": "无法读取此媒体的音频。请确认 OpenScreen 可以访问它所在的文件夹，然后重新生成。",
+		"mediaUnreadableHint": "无法读取此媒体的音频。请确认 BrewTube 可以访问它所在的文件夹，然后重新生成。",
 		"noSpeechDetected": "未检测到语音"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "你视频的转录文本将发送到你选择的提供方。在你连接之前不会共享任何内容。"
 		},
 		"authorUser": "你",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "回退到此消息",
 		"rewindTip": "回退到这条消息，并撤销之后的更改",
 		"copyMessage": "复制消息",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "MCP 服务器",
-		"description": "让你自己运行的 MCP 客户端（如 Claude Code 或 Codex）在你的任意项目上使用 AI 编辑工具，而不只是编辑器中打开的项目。它们使用各自的账号登录，OpenScreen 永远不会看到这些账号。",
+		"description": "让你自己运行的 MCP 客户端（如 Claude Code 或 Codex）在你的任意项目上使用 AI 编辑工具，而不只是编辑器中打开的项目。它们使用各自的账号登录，BrewTube 永远不会看到这些账号。",
 		"enableLabel": "服务器",
 		"enable": "启用 MCP 服务器",
 		"editsLabel": "MCP 编辑",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "没有兼容的 GPU，正在使用 CPU 渲染，因此播放较慢。",
 		"exportWarning": "没有兼容的 GPU：本次导出将在 CPU 上运行，耗时会比平常长很多。"
+	},
+	"upload": {
+		"title": "上传到 CBPH",
+		"subtitle": "将视频发送到 CBPH，团队即可通过分享链接观看。",
+		"back": "返回编辑器",
+		"file": "视频文件",
+		"chooseFile": "选择视频…",
+		"noFile": "未选择文件",
+		"videoTitle": "标题",
+		"project": "项目",
+		"task": "任务",
+		"optional": "（可选）",
+		"noProject": "不选项目",
+		"noTask": "不选任务",
+		"chooseProjectFirst": "请先选择项目",
+		"loadingProjects": "正在加载你的项目…",
+		"loadingTasks": "正在加载任务…",
+		"noTasks": "此项目没有任务。",
+		"projectsFailed": "无法加载你的 CBPH 项目。不选项目也可以上传。",
+		"tasksFailed": "无法加载此项目的任务。不选任务也可以上传。",
+		"retry": "重试",
+		"submit": "上传到 CBPH",
+		"editorVideo": "此项目中的已编辑视频",
+		"editorVideoHint": "上传时，BrewTube 会连同你的编辑一起导出。",
+		"useOtherFile": "改为上传其他文件",
+		"useEditorVideo": "改用编辑器中的视频",
+		"noEditorVideo": "编辑器中没有视频。请选择要上传的文件。",
+		"exporting": "正在准备视频… {{percent}}%",
+		"cancel": "取消",
+		"exportFailed": "BrewTube 无法准备视频：{{message}}",
+		"description": "描述",
+		"descriptionPlaceholder": "发生了什么，以及如何复现。",
+		"uploading": "正在上传到 CBPH…",
+		"uploaded": "已上传到 CBPH。",
+		"openInCbph": "在 CBPH 中打开",
+		"uploadFailed": "CBPH 未接受该视频：{{message}}",
+		"signedOut": "你的 CBPH 登录已失效。请重新登录后再上传。",
+		"offline": "无法连接到 CBPH。请检查网络连接后重试。",
+		"serverError": "CBPH 暂时无法接收该视频。请稍后重试。",
+		"unreadable": "BrewTube 无法读取该文件。请重新选择。",
+		"details": {
+			"duration": "时长",
+			"resolution": "分辨率",
+			"size": "大小",
+			"sizeUpTo": "最多约 {{size}}",
+			"format": "格式",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

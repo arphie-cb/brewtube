@@ -41,9 +41,9 @@
 		"zoomOut": "縮小",
 		"toggleFullScreen": "フルスクリーンを切り替え",
 		"recordingStatus": "録画中: {{source}}",
-		"about": "OpenScreenについて",
+		"about": "BrewTubeについて",
 		"services": "サービス",
-		"hide": "OpenScreenを隠す",
+		"hide": "BrewTubeを隠す",
 		"hideOthers": "ほかを隠す",
 		"unhide": "すべて表示",
 		"saveDiagnostics": "診断情報を保存",
@@ -52,16 +52,16 @@
 		"closeNotification": "通知を閉じる"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} を利用できます。現在のバージョンは {{currentVersion}} です。",
-		"current": "OpenScreen は最新です（{{currentVersion}}）。",
-		"readyToInstall": "OpenScreen {{latestVersion}} をダウンロードしました。再起動してインストールを完了してください。",
+		"available": "BrewTube {{latestVersion}} を利用できます。現在のバージョンは {{currentVersion}} です。",
+		"current": "BrewTube は最新です（{{currentVersion}}）。",
+		"readyToInstall": "BrewTube {{latestVersion}} をダウンロードしました。再起動してインストールを完了してください。",
 		"blockedRecording": "アップデートをインストールする前に録画を終了してください。",
-		"blockedLocation": "アップデートする前に OpenScreen をアプリケーションフォルダに移動してください。",
+		"blockedLocation": "アップデートする前に BrewTube をアプリケーションフォルダに移動してください。",
 		"failed": "アップデートを確認できませんでした。",
 		"downloadFailed": "アップデートをダウンロードできませんでした。"
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen はこの選択を保存できなかったため、変更されていません。"
+		"notSaved": "BrewTube はこの選択を保存できなかったため、変更されていません。"
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/秒",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "カメラ録画が不完全な可能性があります",
 		"interruptedDescription": "プレゼンターオーバーレイがカメラ録画を中断した可能性があります。オフにして録画し直してください。"
+	},
+	"cbph": {
+		"signIn": {
+			"title": "BrewTube にサインイン",
+			"subtitle": "CBPH アカウントを使用してください。",
+			"email": "メールアドレス",
+			"password": "パスワード",
+			"submit": "サインイン",
+			"working": "サインイン中…",
+			"signedIn": "サインインしました。BrewTube を開いています…"
+		},
+		"twoFactor": {
+			"title": "本人確認",
+			"hint": {
+				"totp": "認証アプリに表示される 6 桁のコードを入力してください。",
+				"email": "メールでコードを受け取り、ここに入力してください。",
+				"recovery": "リカバリーコードのいずれかを入力してください。"
+			},
+			"method": {
+				"totp": "認証アプリ",
+				"email": "メール",
+				"recovery": "リカバリーコード"
+			},
+			"code": "コード",
+			"sendCode": "コードをメールで送信",
+			"codeSent": "コードを送信しました。メールを確認してください。",
+			"verify": "確認",
+			"startAgain": "最初からやり直す"
+		},
+		"errors": {
+			"offline": "BrewTube が CBPH に接続できませんでした。接続を確認して、もう一度お試しください。",
+			"server": "CBPH から正しい応答がありませんでした。しばらくしてからもう一度お試しください。",
+			"storage": "このコンピューターではサインイン情報を安全に保存できません。システムの安全なストレージを利用できません。"
+		},
+		"account": {
+			"signedInAs": "{{email}} としてサインイン中",
+			"signOut": "サインアウト",
+			"signOutBlocked": {
+				"unsaved": "サインアウトする前にプロジェクトを保存してください。",
+				"recording": "サインアウトする前に録画を停止してください。"
+			}
+		}
 	}
 }

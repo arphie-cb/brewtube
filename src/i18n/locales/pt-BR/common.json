@@ -41,9 +41,9 @@
 		"zoomOut": "Diminuir Zoom",
 		"toggleFullScreen": "Tela Cheia",
 		"recordingStatus": "Gravando: {{source}}",
-		"about": "Sobre o OpenScreen",
+		"about": "Sobre o BrewTube",
 		"services": "Serviços",
-		"hide": "Ocultar OpenScreen",
+		"hide": "Ocultar BrewTube",
 		"hideOthers": "Ocultar Outros",
 		"unhide": "Mostrar Todos",
 		"saveDiagnostics": "Salvar Diagnósticos",
@@ -52,16 +52,16 @@
 		"closeNotification": "Fechar a notificação"
 	},
 	"updates": {
-		"available": "O OpenScreen {{latestVersion}} está disponível. Você está usando a versão {{currentVersion}}.",
-		"current": "O OpenScreen está atualizado ({{currentVersion}}).",
-		"readyToInstall": "O OpenScreen {{latestVersion}} foi baixado. Reinicie para concluir a instalação.",
+		"available": "O BrewTube {{latestVersion}} está disponível. Você está usando a versão {{currentVersion}}.",
+		"current": "O BrewTube está atualizado ({{currentVersion}}).",
+		"readyToInstall": "O BrewTube {{latestVersion}} foi baixado. Reinicie para concluir a instalação.",
 		"blockedRecording": "Conclua a gravação antes de instalar a atualização.",
-		"blockedLocation": "Mova o OpenScreen para a pasta Aplicativos antes de atualizar.",
+		"blockedLocation": "Mova o BrewTube para a pasta Aplicativos antes de atualizar.",
 		"failed": "Não foi possível verificar atualizações.",
 		"downloadFailed": "Não foi possível baixar a atualização."
 	},
 	"usagePing": {
-		"notSaved": "O OpenScreen não conseguiu salvar esta escolha, então ela não mudou."
+		"notSaved": "O BrewTube não conseguiu salvar esta escolha, então ela não mudou."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} pixels/s",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "A gravação da câmera pode estar incompleta",
 		"interruptedDescription": "A Sobreposição do Apresentador pode ter interrompido a câmera. Desative-a e grave novamente."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "Entrar no BrewTube",
+			"subtitle": "Use sua conta do CBPH.",
+			"email": "E-mail",
+			"password": "Senha",
+			"submit": "Entrar",
+			"working": "Entrando…",
+			"signedIn": "Você entrou. Abrindo o BrewTube…"
+		},
+		"twoFactor": {
+			"title": "Confirme que é você",
+			"hint": {
+				"totp": "Digite o código de 6 dígitos do seu app autenticador.",
+				"email": "Peça um código por e-mail e digite-o aqui.",
+				"recovery": "Digite um dos seus códigos de recuperação."
+			},
+			"method": {
+				"totp": "Autenticador",
+				"email": "E-mail",
+				"recovery": "Código de recuperação"
+			},
+			"code": "Código",
+			"sendCode": "Enviar um código",
+			"codeSent": "Código enviado. Confira seu e-mail.",
+			"verify": "Verificar",
+			"startAgain": "Começar de novo"
+		},
+		"errors": {
+			"offline": "O BrewTube não conseguiu acessar o CBPH. Verifique sua conexão e tente novamente.",
+			"server": "O CBPH não respondeu corretamente. Tente novamente em instantes.",
+			"storage": "O BrewTube não consegue guardar seu login com segurança neste computador: o armazenamento seguro do sistema não está disponível."
+		},
+		"account": {
+			"signedInAs": "Conectado como {{email}}",
+			"signOut": "Sair",
+			"signOutBlocked": {
+				"unsaved": "Salve seu projeto antes de sair.",
+				"recording": "Pare a gravação antes de sair."
+			}
+		}
 	}
 }

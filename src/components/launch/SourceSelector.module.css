@@ -34,12 +34,12 @@
 }
 
 .selected {
-	border-color: #10b981;
-	box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+	border-color: #fcb427;
+	box-shadow: 0 0 0 3px rgba(252, 180, 39, 0.16);
 }
 
 .selected:hover {
-	border-color: #10b981;
+	border-color: #fcb427;
 	transform: translateY(-2px);
 }
 

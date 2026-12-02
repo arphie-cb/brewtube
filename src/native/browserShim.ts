@@ -40,6 +40,9 @@ type ShimDesktopSource = {
 	thumbnail: string | null;
 	appIcon: string | null;
 };
+const SHIM_CBPH_USER = { id: "shim-user", name: "Browser Preview", email: "preview@example.com" };
+const SHIM_CBPH_STATE = { status: "signed-in" as const, user: SHIM_CBPH_USER, offline: false };
+
 const SHIM_SOURCES: ShimDesktopSource[] = [
 	{ id: "screen:0", name: "Entire Screen", display_id: "0", thumbnail: null, appIcon: null },
 	{ id: "screen:1", name: "Display 2", display_id: "1", thumbnail: null, appIcon: null },
@@ -174,6 +177,65 @@ function createShimElectronAPI() {
 		getUpdateBadge: () => Promise.resolve(null),
 		onUpdateBadgeChanged: () => () => undefined,
 		applyUpdate: () => Promise.resolve(),
+		// BrewTube: no CBPH to ask in browser mode. Signed in as a stand-in, so the editor opens; the
+		// sign-in window (?windowType=cbph-sign-in) still renders, and a password of "2fa" shows its
+		// second-factor step.
+		cbphAuth: {
+			getState: () => Promise.resolve(SHIM_CBPH_STATE),
+			onStateChanged: () => () => undefined,
+			login: (_email: string, password: string) =>
+				Promise.resolve(
+					password === "2fa"
+						? {
+								status: "two-factor" as const,
+								challenge: "shim",
+								methods: { totp: true, email: true, recovery: true },
+								primary: "totp" as const,
+							}
+						: { status: "signed-in" as const, user: SHIM_CBPH_USER },
+				),
+			sendEmailCode: () => Promise.resolve({ ok: true as const }),
+			verify: () => Promise.resolve({ status: "signed-in" as const, user: SHIM_CBPH_USER }),
+			logout: () => Promise.resolve({ ok: true as const }),
+		},
+		// BrewTube: stand-in CBPH projects and tasks for the Upload page's dropdowns.
+		cbphUploadOptions: {
+			projects: () =>
+				Promise.resolve({
+					ok: true as const,
+					items: [
+						{ id: "p1", reference: "WEB", name: "Client website", client: "Acme" },
+						{ id: "p2", reference: "APP", name: "Mobile app", client: null },
+					],
+				}),
+			tasks: (projectId: string) =>
+				Promise.resolve({
+					ok: true as const,
+					items:
+						projectId === "p1"
+							? [
+									{
+										id: "t1",
+										reference: "WEB-12",
+										name: "Checkout button does nothing",
+										status: "Open",
+									},
+									{
+										id: "t2",
+										reference: "WEB-9",
+										name: "Logo blurry on retina",
+										status: "In progress",
+									},
+								]
+							: [],
+				}),
+		},
+		// BrewTube: browser mode has no main process to read the file or hold the token.
+		cbphUpload: {
+			upload: () => Promise.resolve({ ok: false as const, code: "offline" as const }),
+			cancel: () => Promise.resolve(),
+			describe: () => Promise.resolve(null),
+		},
 		getSources: () => Promise.resolve(SHIM_SOURCES),
 		selectSource: (source: ShimDesktopSource, options?: { persist?: boolean }) => {
 			shimSelectedSource = source;

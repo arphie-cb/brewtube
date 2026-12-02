@@ -497,6 +497,11 @@ interface Window {
 			callback: (badge: import("./background-update").UpdateBadge | null) => void,
 		) => () => void;
 		applyUpdate: () => Promise<void>;
+		/** BrewTube: the CBPH sign-in. */
+		cbphAuth: import("../src/lib/cbph/auth").CbphAuthApi;
+		/** BrewTube: the CBPH projects and tasks an upload can be filed against. */
+		cbphUploadOptions: import("../src/lib/cbph/uploadOptions").CbphUploadOptionsApi;
+		cbphUpload: import("../src/lib/cbph/upload").CbphUploadApi;
 		revealInFolder: (
 			filePath: string,
 		) => Promise<{ success: boolean; error?: string; message?: string }>;

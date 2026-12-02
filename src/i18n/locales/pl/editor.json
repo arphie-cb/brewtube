@@ -51,7 +51,7 @@
 		"microphoneUnavailable": "Ta wersja macOS nie może nagrywać mikrofonu. Nagrywanie bez niego.",
 		"restartFailed": "Nie udało się rozpocząć nowego nagrania. Poprzednie zostało usunięte.",
 		"permissionDenied": "Odmówiono uprawnienia do nagrywania. Zezwól na nagrywanie ekranu.",
-		"accessibilityAllowAndRetry": "Zezwól OpenScreen na dostęp do Dostępności, a następnie ponownie naciśnij nagrywanie, aby uruchomić odliczanie.",
+		"accessibilityAllowAndRetry": "Zezwól BrewTube na dostęp do Dostępności, a następnie ponownie naciśnij nagrywanie, aby uruchomić odliczanie.",
 		"cursorAccessibilityUnavailable": "Dostępność jest wyłączona. Nagrywanie będzie kontynuowane, ale efekty kursora mogą być ograniczone. Włącz ją w Ustawieniach systemowych, aby korzystać z pełnych efektów kursora.",
 		"selectSource": "Wybierz ekran lub okno do nagrania"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "Przełącz na ciemny motyw",
 		"toggleTheme": "Przełącz motyw",
 		"export": "Eksport",
+		"upload": "Prześlij",
 		"renameProject": "Zmień nazwę projektu",
 		"noProject": "Brak projektu",
 		"changeLanguage": "Zmień język",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "Wykryty język: {{language}}",
 		"noAudioTrack": "Brak ścieżki dźwiękowej",
 		"noAudioTrackHint": "Te multimedia nie mają ścieżki dźwiękowej — nie ma czego transkrybować.",
-		"mediaUnreadableHint": "Nie udało się odczytać dźwięku z tych multimediów. Upewnij się, że OpenScreen ma dostęp do folderu, w którym się znajdują, a następnie wygeneruj ponownie.",
+		"mediaUnreadableHint": "Nie udało się odczytać dźwięku z tych multimediów. Upewnij się, że BrewTube ma dostęp do folderu, w którym się znajdują, a następnie wygeneruj ponownie.",
 		"noSpeechDetected": "Nie wykryto mowy"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "Transkrypcja Twojego wideo zostanie wysłana do wybranego dostawcy. Dane nie będą udostępniane, dopóki żaden dostawca nie zostanie połączony."
 		},
 		"authorUser": "Ty",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "Cofnij do tej wiadomości",
 		"rewindTip": "Cofnij do tej wiadomości. Późniejsze zmiany zostaną cofnięte.",
 		"copyMessage": "Kopiuj wiadomość",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "Serwer MCP",
-		"description": "Pozwól klientom MCP uruchamianym przez Ciebie, takim jak Claude Code lub Codex, używać narzędzi edycji AI w dowolnym z Twoich projektów, nie tylko w tym otwartym w edytorze. Logują się własnymi kontami; OpenScreen ich nie widzi.",
+		"description": "Pozwól klientom MCP uruchamianym przez Ciebie, takim jak Claude Code lub Codex, używać narzędzi edycji AI w dowolnym z Twoich projektów, nie tylko w tym otwartym w edytorze. Logują się własnymi kontami; BrewTube ich nie widzi.",
 		"enableLabel": "Serwer",
 		"enable": "Włącz serwer MCP",
 		"editsLabel": "Zmiany przez MCP",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "Działa bez zgodnej karty graficznej — renderowanie na procesorze, więc odtwarzanie jest wolniejsze.",
 		"exportWarning": "Brak zgodnej karty graficznej: ten eksport działa na procesorze i potrwa znacznie dłużej niż zwykle."
+	},
+	"upload": {
+		"title": "Prześlij do CBPH",
+		"subtitle": "Wyślij film do CBPH, aby zespół mógł go obejrzeć przez link do udostępnienia.",
+		"back": "Wróć do edytora",
+		"file": "Plik wideo",
+		"chooseFile": "Wybierz film…",
+		"noFile": "Nie wybrano pliku",
+		"videoTitle": "Tytuł",
+		"project": "Projekt",
+		"task": "Zadanie",
+		"optional": "(opcjonalne)",
+		"noProject": "Bez projektu",
+		"noTask": "Bez zadania",
+		"chooseProjectFirst": "Najpierw wybierz projekt",
+		"loadingProjects": "Wczytywanie projektów…",
+		"loadingTasks": "Wczytywanie zadań…",
+		"noTasks": "Ten projekt nie ma zadań.",
+		"projectsFailed": "Nie udało się wczytać projektów CBPH. Możesz przesłać film bez projektu.",
+		"tasksFailed": "Nie udało się wczytać zadań tego projektu. Możesz przesłać film bez zadania.",
+		"retry": "Spróbuj ponownie",
+		"submit": "Prześlij do CBPH",
+		"editorVideo": "Edytowany film z tego projektu",
+		"editorVideoHint": "BrewTube wyeksportuje go z Twoimi zmianami podczas przesyłania.",
+		"useOtherFile": "Prześlij zamiast tego inny plik",
+		"useEditorVideo": "Użyj zamiast tego filmu z edytora",
+		"noEditorVideo": "W edytorze nie ma filmu. Wybierz plik do przesłania.",
+		"exporting": "Przygotowywanie filmu… {{percent}}%",
+		"cancel": "Anuluj",
+		"exportFailed": "BrewTube nie mógł przygotować filmu: {{message}}",
+		"description": "Opis",
+		"descriptionPlaceholder": "Co się stało i jak to powtórzyć.",
+		"uploading": "Przesyłanie do CBPH…",
+		"uploaded": "Przesłano do CBPH.",
+		"openInCbph": "Otwórz w CBPH",
+		"uploadFailed": "CBPH nie przyjął filmu: {{message}}",
+		"signedOut": "Twoje logowanie do CBPH wygasło. Zaloguj się ponownie, a potem prześlij.",
+		"offline": "Nie można połączyć się z CBPH. Sprawdź połączenie i spróbuj ponownie.",
+		"serverError": "CBPH nie może teraz przyjąć filmu. Spróbuj ponownie za chwilę.",
+		"unreadable": "BrewTube nie mógł odczytać tego pliku. Wybierz go ponownie.",
+		"details": {
+			"duration": "Czas trwania",
+			"resolution": "Rozdzielczość",
+			"size": "Rozmiar",
+			"sizeUpTo": "Do około {{size}}",
+			"format": "Format",
+			"formatEditor": "MP4 · H.264 · {{fps}} kl./s"
+		}
 	}
 }

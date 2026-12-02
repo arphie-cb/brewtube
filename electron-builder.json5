@@ -1,9 +1,9 @@
 // @see - https://www.electron.build/configuration/configuration
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
-  "appId": "com.etiennelescot.openscreen",
+  "appId": "com.codebrewery.brewtube",
   "asar": true,
-  "productName": "Openscreen",
+  "productName": "BrewTube",
   // There is deliberately no `electronVersion` here. electron-builder needs an EXACT
   // version because it downloads the binaries for one release, and it takes that from
   // package.json's `electron` devDependency, which is pinned without a caret for this
@@ -218,10 +218,10 @@
       }
     ],
     "extendInfo": {
-      "NSAudioCaptureUsageDescription": "OpenScreen needs audio capture permission to record system audio.",
-      "NSMicrophoneUsageDescription": "OpenScreen needs microphone access to record voice audio.",
-      "NSCameraUsageDescription": "OpenScreen needs camera access to record webcam video.",
-      "NSScreenCaptureUsageDescription": "OpenScreen needs screen recording permission to detect and capture windows.",
+      "NSAudioCaptureUsageDescription": "BrewTube needs audio capture permission to record system audio.",
+      "NSMicrophoneUsageDescription": "BrewTube needs microphone access to record voice audio.",
+      "NSCameraUsageDescription": "BrewTube needs camera access to record webcam video.",
+      "NSScreenCaptureUsageDescription": "BrewTube needs screen recording permission to detect and capture windows.",
       "NSCameraUseContinuityCameraDeviceType": true
     }
   },
@@ -458,7 +458,7 @@
     "publisher": "CN=03B0FC8C-2067-45D9-BE82-9F15CE264B4A",
     "publisherDisplayName": "Etienne Lescot",
     "applicationId": "Openscreen",
-    "displayName": "OpenScreen",
+    "displayName": "BrewTube",
     "backgroundColor": "transparent",
     "capabilities": ["runFullTrust", "microphone", "webcam"],
     // `openscreen` on the PATH (%LOCALAPPDATA%\Microsoft\WindowsApps), so the CLI and

@@ -303,7 +303,7 @@ describe("style presets", () => {
 			"openscreen-factory",
 			"Vertical",
 		]);
-		expect(listed.presets[0]).toMatchObject({ name: "OpenScreen", builtIn: true, active: true });
+		expect(listed.presets[0]).toMatchObject({ name: "BrewTube", builtIn: true, active: true });
 		expect(listed.presets[1]).toMatchObject({
 			builtIn: false,
 			active: false,

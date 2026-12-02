@@ -8,10 +8,12 @@ import {
 	Menu,
 	nativeImage,
 	net,
+	safeStorage,
 	session,
 	shell,
 	Tray,
 } from "electron";
+import type { CbphAuthState } from "../src/lib/cbph/auth";
 import { ShortcutBinding } from "../src/lib/shortcuts";
 import {
 	type AboutFacts,
@@ -37,6 +39,9 @@ import {
 	type UpdateBadge,
 } from "./background-update";
 import { bringToFront } from "./bringToFront";
+import type { CbphAuth } from "./cbph/cbphAuth";
+import { setupCbphAuth } from "./cbph/setupCbphAuth";
+import { createSignInWindow, isSignInWindow } from "./cbph/signInWindow";
 import { parseCliArgs } from "./cli/args";
 import { runCli } from "./cli/cliMain";
 import { disableHttpCacheForDevServer } from "./dev-http-cache";
@@ -210,13 +215,18 @@ const defaultTrayIcon = getTrayIcon(isMac ? "trayTemplate.png" : "openscreen.png
 if (isMac) defaultTrayIcon.setTemplateImage(true);
 const recordingTrayIcon = getTrayIcon("rec-button.png", trayIconSize);
 
+// BrewTube: the CBPH sign-in, set up once the app is ready. Null until then counts as signed out.
+let cbphAuth: CbphAuth | null = null;
+const isCbphSignedIn = () => cbphAuth?.isSignedIn() ?? false;
+
 function createWindow() {
 	if (isWindowsUpdatePending()) return;
 	if (mainWindow && !mainWindow.isDestroyed()) {
 		return;
 	}
 
-	mainWindow = createHudOverlayWindow();
+	// BrewTube: nothing but the sign-in window until someone signs in with CBPH (electron/cbph).
+	mainWindow = isCbphSignedIn() ? createHudOverlayWindow() : createSignInWindow();
 }
 
 function showMainWindow() {
@@ -281,7 +291,7 @@ function setupApplicationMenu() {
 			submenu: [
 				{
 					role: "about",
-					label: mainT("common", "actions.about") || "About OpenScreen",
+					label: mainT("common", "actions.about") || "About BrewTube",
 				},
 				{
 					label: mainT("common", "actions.permissions") || "Permissions…",
@@ -318,7 +328,7 @@ function setupApplicationMenu() {
 				{ type: "separator" },
 				{
 					role: "hide",
-					label: mainT("common", "actions.hide") || "Hide OpenScreen",
+					label: mainT("common", "actions.hide") || "Hide BrewTube",
 				},
 				{
 					role: "hideOthers",
@@ -454,7 +464,7 @@ function setupApplicationMenu() {
 						]
 					: []),
 				{
-					label: mainT("common", "actions.about") || "About OpenScreen",
+					label: mainT("common", "actions.about") || "About BrewTube",
 					click: runAboutDialog,
 				},
 				{ type: "separator" as const },
@@ -590,7 +600,7 @@ async function presentAboutDialog() {
 	const heading = `${PRODUCT_NAME} ${facts.version}`;
 	const choice = await showMessageBox({
 		type: "info",
-		title: mainT("common", "actions.about") || "About OpenScreen",
+		title: mainT("common", "actions.about") || "About BrewTube",
 		message: heading,
 		detail,
 		buttons: [
@@ -747,7 +757,7 @@ async function persistUsagePingEnabled(enabled: boolean) {
 			title: PRODUCT_NAME,
 			message:
 				mainT("common", "usagePing.notSaved") ||
-				"OpenScreen could not save this choice, so it is unchanged.",
+				"BrewTube could not save this choice, so it is unchanged.",
 			buttons: [
 				mainT("common", "actions.tryAgain") || "Try Again",
 				mainT("common", "actions.cancel") || "Cancel",
@@ -1081,10 +1091,10 @@ function updateTrayMenu(recording: boolean = false) {
 				isMac
 					? {
 							role: "about" as const,
-							label: mainT("common", "actions.about") || "About OpenScreen",
+							label: mainT("common", "actions.about") || "About BrewTube",
 						}
 					: {
-							label: mainT("common", "actions.about") || "About OpenScreen",
+							label: mainT("common", "actions.about") || "About BrewTube",
 							click: runAboutDialog,
 						},
 				// Right next to About, and reachable without opening any window: this is the
@@ -1145,7 +1155,42 @@ function forceCloseEditorWindow(windowToClose: BrowserWindow | null) {
 	});
 }
 
+/**
+ * BrewTube: a CBPH sign-in or sign-out swaps the windows. Signing in replaces the sign-in window
+ * with the recording bar. Signing out closes everything for the sign-in window, unless that would
+ * lose work in progress (an unsaved project, a take under way): then the window stays, and the
+ * next one opened is the sign-in window. The editor's menu refuses such a sign-out up front.
+ */
+function onCbphAuthChanged(state: CbphAuthState) {
+	if (state.status === "signed-in") {
+		if (mainWindow && isSignInWindow(mainWindow)) {
+			const signInWindow = mainWindow;
+			mainWindow = null;
+			// Open the next window before the last one closes, or the app quits in between.
+			createWindow();
+			signInWindow.close();
+		}
+		return;
+	}
+	if (editorHasUnsavedChanges || isRecording || recordingStartPending) return;
+	if (mainWindow && isSignInWindow(mainWindow)) return;
+	const open = BrowserWindow.getAllWindows().filter((win) => !win.isDestroyed());
+	mainWindow = null;
+	createWindow();
+	isForceClosing = true;
+	try {
+		for (const win of open) win.close();
+	} finally {
+		isForceClosing = false;
+	}
+}
+
 function createEditorWindowWrapper() {
+	// BrewTube: the File menu can ask for the editor while nobody is signed in.
+	if (!isCbphSignedIn()) {
+		showMainWindow();
+		return;
+	}
 	if (mainWindow) {
 		isForceClosing = true;
 		mainWindow.close();
@@ -1399,6 +1444,22 @@ appReady?.then(async () => {
 	// opened below when recording cannot work yet; the microphone and camera are also
 	// requested at the moment a take first uses them.
 	registerPermissionsIpc();
+
+	// BrewTube: before any window opens, so the first one is the sign-in window when nobody is signed
+	// in. A saved sign-in is trusted now and re-checked with CBPH in the background.
+	cbphAuth = setupCbphAuth({
+		ipcMain,
+		userDataDir: app.getPath("userData"),
+		cipher: safeStorage,
+		workInProgress: () =>
+			editorHasUnsavedChanges
+				? "unsaved"
+				: isRecording || recordingStartPending
+					? "recording"
+					: null,
+	});
+	cbphAuth.onChange(onCbphAuthChanged);
+	void cbphAuth.recheck();
 
 	ipcMain.on("hud-overlay-close", () => {
 		app.quit();

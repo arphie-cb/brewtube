@@ -51,7 +51,7 @@
 		"microphoneUnavailable": "Deze versie van macOS kan de microfoon niet opnemen. Opnemen zonder microfoon.",
 		"restartFailed": "De nieuwe opname kon niet starten. De vorige is verwijderd.",
 		"permissionDenied": "Opnamemachtiging geweigerd. Sta schermopname toe.",
-		"accessibilityAllowAndRetry": "Sta Toegankelijkheid toe voor OpenScreen en druk daarna opnieuw op opnemen om het aftellen te starten.",
+		"accessibilityAllowAndRetry": "Sta Toegankelijkheid toe voor BrewTube en druk daarna opnieuw op opnemen om het aftellen te starten.",
 		"cursorAccessibilityUnavailable": "Toegankelijkheid staat uit. De opname gaat verder, maar cursoreffecten zijn mogelijk beperkt. Schakel het in via Systeeminstellingen voor volledige cursoreffecten.",
 		"selectSource": "Kies een scherm of venster om op te nemen"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "Overschakelen naar donker thema",
 		"toggleTheme": "Thema wisselen",
 		"export": "Exporteren",
+		"upload": "Uploaden",
 		"renameProject": "Project hernoemen",
 		"noProject": "Geen project",
 		"changeLanguage": "Taal wijzigen",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "Gedetecteerde taal: {{language}}",
 		"noAudioTrack": "Geen audiospoor",
 		"noAudioTrackHint": "Deze media heeft geen audiospoor. Er valt niets te transcriberen.",
-		"mediaUnreadableHint": "Kon de audio van deze media niet lezen. Controleer of OpenScreen toegang heeft tot de map waarin ze staat en genereer daarna opnieuw.",
+		"mediaUnreadableHint": "Kon de audio van deze media niet lezen. Controleer of BrewTube toegang heeft tot de map waarin ze staat en genereer daarna opnieuw.",
 		"noSpeechDetected": "Geen spraak gedetecteerd"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "De transcriptie van je video wordt verstuurd naar de provider die je kiest. Er wordt niets gedeeld totdat je er een koppelt."
 		},
 		"authorUser": "Jij",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "Terugspoelen naar dit bericht",
 		"rewindTip": "Terugspoelen naar dit bericht. Latere wijzigingen worden ongedaan gemaakt.",
 		"copyMessage": "Bericht kopiëren",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "MCP-server",
-		"description": "Laat MCP-clients die je zelf uitvoert, zoals Claude Code of Codex, de AI-bewerkingstools gebruiken op al je projecten, niet alleen op het project dat open staat in de editor. Ze melden zich aan met hun eigen accounts. OpenScreen ziet die nooit.",
+		"description": "Laat MCP-clients die je zelf uitvoert, zoals Claude Code of Codex, de AI-bewerkingstools gebruiken op al je projecten, niet alleen op het project dat open staat in de editor. Ze melden zich aan met hun eigen accounts. BrewTube ziet die nooit.",
 		"enableLabel": "Server",
 		"enable": "MCP-server inschakelen",
 		"editsLabel": "MCP-bewerkingen",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "Zonder compatibele GPU: renderen op de CPU, dus het afspelen is trager.",
 		"exportWarning": "Geen compatibele GPU: deze export draait op de CPU en duurt veel langer dan normaal."
+	},
+	"upload": {
+		"title": "Uploaden naar CBPH",
+		"subtitle": "Stuur een video naar CBPH zodat je team hem via een deellink kan bekijken.",
+		"back": "Terug naar de editor",
+		"file": "Videobestand",
+		"chooseFile": "Video kiezen…",
+		"noFile": "Geen bestand gekozen",
+		"videoTitle": "Titel",
+		"project": "Project",
+		"task": "Taak",
+		"optional": "(optioneel)",
+		"noProject": "Geen project",
+		"noTask": "Geen taak",
+		"chooseProjectFirst": "Kies eerst een project",
+		"loadingProjects": "Je projecten worden geladen…",
+		"loadingTasks": "Taken worden geladen…",
+		"noTasks": "Dit project heeft geen taken.",
+		"projectsFailed": "Je CBPH-projecten konden niet worden geladen. Je kunt toch uploaden zonder project.",
+		"tasksFailed": "De taken van dit project konden niet worden geladen. Je kunt toch uploaden zonder taak.",
+		"retry": "Opnieuw proberen",
+		"submit": "Uploaden naar CBPH",
+		"editorVideo": "Bewerkte video uit dit project",
+		"editorVideoHint": "BrewTube exporteert hem met je bewerkingen wanneer je uploadt.",
+		"useOtherFile": "In plaats daarvan een ander bestand uploaden",
+		"useEditorVideo": "In plaats daarvan de video in de editor gebruiken",
+		"noEditorVideo": "Er staat geen video in de editor. Kies een bestand om te uploaden.",
+		"exporting": "Je video wordt voorbereid… {{percent}}%",
+		"cancel": "Annuleren",
+		"exportFailed": "BrewTube kon de video niet voorbereiden: {{message}}",
+		"description": "Beschrijving",
+		"descriptionPlaceholder": "Wat er gebeurde, en hoe je het opnieuw laat gebeuren.",
+		"uploading": "Uploaden naar CBPH…",
+		"uploaded": "Geüpload naar CBPH.",
+		"openInCbph": "Openen in CBPH",
+		"uploadFailed": "CBPH heeft de video niet aangenomen: {{message}}",
+		"signedOut": "Je CBPH-aanmelding is verlopen. Meld je opnieuw aan en upload dan.",
+		"offline": "Kan CBPH niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+		"serverError": "CBPH kan de video nu niet aannemen. Probeer het zo meteen opnieuw.",
+		"unreadable": "BrewTube kon dat bestand niet lezen. Kies het opnieuw.",
+		"details": {
+			"duration": "Duur",
+			"resolution": "Resolutie",
+			"size": "Grootte",
+			"sizeUpTo": "Tot ongeveer {{size}}",
+			"format": "Formaat",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

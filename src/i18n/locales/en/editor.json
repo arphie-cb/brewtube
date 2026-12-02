@@ -51,7 +51,7 @@
 		"microphoneUnavailable": "This version of macOS can't record the microphone. Recording without it.",
 		"restartFailed": "The new recording could not start. The previous one was deleted.",
 		"permissionDenied": "Recording permission denied. Please allow screen recording.",
-		"accessibilityAllowAndRetry": "Allow Accessibility access for OpenScreen, then press record again to start the countdown.",
+		"accessibilityAllowAndRetry": "Allow Accessibility access for BrewTube, then press record again to start the countdown.",
 		"cursorAccessibilityUnavailable": "Accessibility is off. Recording will continue, but cursor effects may be limited. Enable it in System Settings for full cursor effects.",
 		"selectSource": "Choose a screen or window to record"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "Switch to dark theme",
 		"toggleTheme": "Toggle theme",
 		"export": "Export",
+		"upload": "Upload",
 		"renameProject": "Rename project",
 		"noProject": "No project",
 		"changeLanguage": "Change language",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "Detected language: {{language}}",
 		"noAudioTrack": "No audio track",
 		"noAudioTrackHint": "This media has no audio track — there is nothing to transcribe.",
-		"mediaUnreadableHint": "Couldn't read this media's audio. Make sure OpenScreen can access the folder it's in, then regenerate.",
+		"mediaUnreadableHint": "Couldn't read this media's audio. Make sure BrewTube can access the folder it's in, then regenerate.",
 		"noSpeechDetected": "No speech detected"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "Your video's transcript will be sent to the provider you choose. Nothing is shared until you connect one."
 		},
 		"authorUser": "You",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "Rewind to this message",
 		"rewindTip": "Rewind to this message. Later changes are undone.",
 		"copyMessage": "Copy message",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "MCP server",
-		"description": "Let MCP clients you run yourself, such as Claude Code or Codex, use the AI editing tools on any of your projects, not only the one open in the editor. They sign in with their own accounts; OpenScreen never sees them.",
+		"description": "Let MCP clients you run yourself, such as Claude Code or Codex, use the AI editing tools on any of your projects, not only the one open in the editor. They sign in with their own accounts; BrewTube never sees them.",
 		"enableLabel": "Server",
 		"enable": "Enable MCP server",
 		"editsLabel": "MCP edits",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "Running without a compatible GPU — rendering on CPU, so playback is slower.",
 		"exportWarning": "No compatible GPU: this export runs on CPU and will take much longer than usual."
+	},
+	"upload": {
+		"title": "Upload to CBPH",
+		"subtitle": "Send a video to CBPH so your team can watch it from a share link.",
+		"back": "Back to editor",
+		"file": "Video file",
+		"chooseFile": "Choose a video…",
+		"noFile": "No file chosen",
+		"videoTitle": "Title",
+		"project": "Project",
+		"task": "Task",
+		"optional": "(optional)",
+		"noProject": "No project",
+		"noTask": "No task",
+		"chooseProjectFirst": "Choose a project first",
+		"loadingProjects": "Loading your projects…",
+		"loadingTasks": "Loading tasks…",
+		"noTasks": "This project has no tasks.",
+		"projectsFailed": "Couldn't load your CBPH projects. You can still upload without one.",
+		"tasksFailed": "Couldn't load this project's tasks. You can still upload without one.",
+		"retry": "Try again",
+		"submit": "Upload to CBPH",
+		"editorVideo": "Edited video from this project",
+		"editorVideoHint": "BrewTube exports it with your edits when you upload.",
+		"useOtherFile": "Upload a different file instead",
+		"useEditorVideo": "Use the video in the editor instead",
+		"noEditorVideo": "There's no video in the editor. Choose a file to upload.",
+		"exporting": "Preparing your video… {{percent}}%",
+		"cancel": "Cancel",
+		"exportFailed": "BrewTube couldn't prepare the video: {{message}}",
+		"description": "Description",
+		"descriptionPlaceholder": "What happened, and how to make it happen again.",
+		"uploading": "Uploading to CBPH…",
+		"uploaded": "Uploaded to CBPH.",
+		"openInCbph": "Open in CBPH",
+		"uploadFailed": "CBPH didn't take the video: {{message}}",
+		"signedOut": "Your CBPH sign-in has ended. Sign in again, then upload.",
+		"offline": "Couldn't reach CBPH. Check your connection and try again.",
+		"serverError": "CBPH couldn't take the video right now. Try again in a moment.",
+		"unreadable": "BrewTube couldn't read that file. Choose it again.",
+		"details": {
+			"duration": "Duration",
+			"resolution": "Resolution",
+			"size": "Size",
+			"sizeUpTo": "Up to about {{size}}",
+			"format": "Format",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

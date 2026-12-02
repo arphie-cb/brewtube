@@ -51,7 +51,7 @@
 		"microphoneUnavailable": "Tato verze macOS neumí nahrávat mikrofon. Nahrávání probíhá bez něj.",
 		"restartFailed": "Novou nahrávku se nepodařilo spustit. Předchozí byla smazána.",
 		"permissionDenied": "Oprávnění k nahrávání odepřeno. Povolte prosím záznam obrazovky.",
-		"accessibilityAllowAndRetry": "Povolte přístup k usnadnění pro OpenScreen a poté znovu stiskněte tlačítko nahrávání pro zahájení odpočítávání.",
+		"accessibilityAllowAndRetry": "Povolte přístup k usnadnění pro BrewTube a poté znovu stiskněte tlačítko nahrávání pro zahájení odpočítávání.",
 		"cursorAccessibilityUnavailable": "Přístup k usnadnění není povolen. Nahrávání bude pokračovat, ale efekty kurzoru mohou být omezené. Pro plné efekty kurzoru jej povolte v Nastavení systému.",
 		"selectSource": "Vyberte prosím zdroj pro nahrávání"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "Přepnout na tmavý motiv",
 		"toggleTheme": "Přepnout motiv",
 		"export": "Exportovat",
+		"upload": "Nahrát",
 		"renameProject": "Přejmenovat projekt",
 		"noProject": "Žádný projekt",
 		"changeLanguage": "Změnit jazyk",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "Zjištěný jazyk: {{language}}",
 		"noAudioTrack": "Žádná zvuková stopa",
 		"noAudioTrackHint": "Toto médium nemá zvukovou stopu, takže není co přepisovat.",
-		"mediaUnreadableHint": "Zvuk tohoto média se nepodařilo přečíst. Ověřte, že OpenScreen má přístup ke složce, ve které je uloženo, a pak jej vygenerujte znovu.",
+		"mediaUnreadableHint": "Zvuk tohoto média se nepodařilo přečíst. Ověřte, že BrewTube má přístup ke složce, ve které je uloženo, a pak jej vygenerujte znovu.",
 		"noSpeechDetected": "Žádná řeč nezjištěna"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "Přepis vašeho videa bude odeslán vámi zvolenému poskytovateli. Nic není sdíleno, dokud ho nepřipojíte."
 		},
 		"authorUser": "Vy",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "Přetočit na tuto zprávu",
 		"rewindTip": "Přetočit na tuto zprávu. Pozdější změny se vrátí zpět.",
 		"copyMessage": "Kopírovat zprávu",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "MCP server",
-		"description": "Umožněte MCP klientům, které sami spouštíte, například Claude Code nebo Codex, používat nástroje pro úpravy s AI na kterémkoli z vašich projektů, nejen na tom otevřeném v editoru. Přihlašují se vlastními účty; OpenScreen je nikdy nevidí.",
+		"description": "Umožněte MCP klientům, které sami spouštíte, například Claude Code nebo Codex, používat nástroje pro úpravy s AI na kterémkoli z vašich projektů, nejen na tom otevřeném v editoru. Přihlašují se vlastními účty; BrewTube je nikdy nevidí.",
 		"enableLabel": "Server",
 		"enable": "Zapnout MCP server",
 		"editsLabel": "Úpravy přes MCP",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "Běží bez kompatibilního GPU, takže renderování probíhá na CPU a přehrávání je pomalejší.",
 		"exportWarning": "Žádné kompatibilní GPU: tento export běží na CPU a bude trvat mnohem déle než obvykle."
+	},
+	"upload": {
+		"title": "Nahrát do CBPH",
+		"subtitle": "Pošlete video do CBPH, aby se na něj tým mohl podívat přes odkaz ke sdílení.",
+		"back": "Zpět do editoru",
+		"file": "Videosoubor",
+		"chooseFile": "Vybrat video…",
+		"noFile": "Není vybrán žádný soubor",
+		"videoTitle": "Název",
+		"project": "Projekt",
+		"task": "Úkol",
+		"optional": "(volitelné)",
+		"noProject": "Bez projektu",
+		"noTask": "Bez úkolu",
+		"chooseProjectFirst": "Nejdřív vyberte projekt",
+		"loadingProjects": "Načítám vaše projekty…",
+		"loadingTasks": "Načítám úkoly…",
+		"noTasks": "Tento projekt nemá žádné úkoly.",
+		"projectsFailed": "Nepodařilo se načíst vaše projekty v CBPH. Nahrát můžete i bez projektu.",
+		"tasksFailed": "Nepodařilo se načíst úkoly tohoto projektu. Nahrát můžete i bez úkolu.",
+		"retry": "Zkusit znovu",
+		"submit": "Nahrát do CBPH",
+		"editorVideo": "Upravené video z tohoto projektu",
+		"editorVideoHint": "BrewTube ho při nahrání exportuje i s úpravami.",
+		"useOtherFile": "Nahrát místo toho jiný soubor",
+		"useEditorVideo": "Použít místo toho video z editoru",
+		"noEditorVideo": "V editoru není žádné video. Vyberte soubor k nahrání.",
+		"exporting": "Připravuji video… {{percent}} %",
+		"cancel": "Zrušit",
+		"exportFailed": "BrewTube nemohl video připravit: {{message}}",
+		"description": "Popis",
+		"descriptionPlaceholder": "Co se stalo a jak to zopakovat.",
+		"uploading": "Nahrávání do CBPH…",
+		"uploaded": "Nahráno do CBPH.",
+		"openInCbph": "Otevřít v CBPH",
+		"uploadFailed": "CBPH video nepřijal: {{message}}",
+		"signedOut": "Vaše přihlášení do CBPH skončilo. Přihlaste se znovu a pak nahrajte.",
+		"offline": "Nepodařilo se spojit s CBPH. Zkontrolujte připojení a zkuste to znovu.",
+		"serverError": "CBPH teď video nemůže přijmout. Zkuste to za chvíli znovu.",
+		"unreadable": "BrewTube nemohl soubor přečíst. Vyberte ho znovu.",
+		"details": {
+			"duration": "Délka",
+			"resolution": "Rozlišení",
+			"size": "Velikost",
+			"sizeUpTo": "Až zhruba {{size}}",
+			"format": "Formát",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

@@ -438,6 +438,26 @@
 	opacity: 0.5;
 	cursor: not-allowed;
 }
+/* BrewTube: Upload sits beside Export and is quieter than it: an outline, not a fill. */
+.uploadBtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: var(--topbar-icon);
+	padding: 0 14px;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--fg);
+	border: 1px solid var(--border-hi);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: border-color var(--motion-fast) var(--ease);
+}
+.uploadBtn:hover {
+	border-color: var(--accent);
+}
 /* Present only while an update waits, so it is quieter than Export: a tint, not a fill. */
 .updateBtn {
 	display: inline-flex;
@@ -528,10 +548,12 @@
 		max-width: 70px;
 	}
 	.exportLabel,
+	.uploadLabel,
 	.updateLabel {
 		display: none;
 	}
 	.exportBtn,
+	.uploadBtn,
 	.updateBtn {
 		padding: 0;
 		width: var(--topbar-icon);

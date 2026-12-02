@@ -5,6 +5,7 @@ import { installBrowserShims } from "./native/browserShim";
 
 installBrowserShims();
 
+import { SignInWindow } from "./components/cbph/SignInWindow";
 import { CountdownOverlay } from "./components/launch/CountdownOverlay.tsx";
 import { FloatingCameraPreview } from "./components/launch/FloatingCameraPreview";
 import { LaunchWindow } from "./components/launch/LaunchWindow";
@@ -94,6 +95,8 @@ export default function App() {
 				return <CountdownOverlay />;
 			case "permissions":
 				return <PermissionsWindow />;
+			case "cbph-sign-in":
+				return <SignInWindow />;
 			case "cli-export":
 				return (
 					<Suspense fallback={null}>

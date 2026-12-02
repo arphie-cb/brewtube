@@ -51,7 +51,7 @@
 		"microphoneUnavailable": "Phiên bản macOS này không thể ghi micrô. Đang ghi mà không có micrô.",
 		"restartFailed": "Không thể bắt đầu bản ghi hình mới. Bản trước đã bị xóa.",
 		"permissionDenied": "Quyền ghi hình bị từ chối. Vui lòng cho phép ghi màn hình.",
-		"accessibilityAllowAndRetry": "Cho phép OpenScreen truy cập Trợ năng, sau đó nhấn ghi lại để bắt đầu đếm ngược.",
+		"accessibilityAllowAndRetry": "Cho phép BrewTube truy cập Trợ năng, sau đó nhấn ghi lại để bắt đầu đếm ngược.",
 		"cursorAccessibilityUnavailable": "Quyền Trợ năng đang tắt. Quá trình ghi vẫn tiếp tục nhưng hiệu ứng con trỏ có thể bị hạn chế. Hãy bật quyền này trong Cài đặt hệ thống để dùng đầy đủ hiệu ứng con trỏ.",
 		"selectSource": "Vui lòng chọn một nguồn để ghi"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "Chuyển sang giao diện tối",
 		"toggleTheme": "Đổi giao diện",
 		"export": "Xuất",
+		"upload": "Tải lên",
 		"renameProject": "Đổi tên dự án",
 		"noProject": "Không có dự án",
 		"changeLanguage": "Đổi ngôn ngữ",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "Ngôn ngữ phát hiện: {{language}}",
 		"noAudioTrack": "Không có bản âm thanh",
 		"noAudioTrackHint": "Media này không có bản âm thanh — không có gì để phiên âm.",
-		"mediaUnreadableHint": "Không thể đọc âm thanh của media này. Hãy đảm bảo OpenScreen có quyền truy cập thư mục chứa nó, rồi tạo lại.",
+		"mediaUnreadableHint": "Không thể đọc âm thanh của media này. Hãy đảm bảo BrewTube có quyền truy cập thư mục chứa nó, rồi tạo lại.",
 		"noSpeechDetected": "Không phát hiện giọng nói"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "Bản chép lời video sẽ được gửi đến nhà cung cấp bạn chọn. Không có gì được chia sẻ cho đến khi bạn kết nối một nhà cung cấp."
 		},
 		"authorUser": "Bạn",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "Tua lại đến tin nhắn này",
 		"rewindTip": "Tua lại đến tin nhắn này. Các thay đổi sau đó sẽ được hoàn tác.",
 		"copyMessage": "Sao chép tin nhắn",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "Máy chủ MCP",
-		"description": "Cho phép các ứng dụng khách MCP do bạn tự chạy, như Claude Code hoặc Codex, dùng công cụ chỉnh sửa bằng AI trên bất kỳ dự án nào của bạn, không chỉ dự án đang mở trong trình chỉnh sửa. Chúng đăng nhập bằng tài khoản riêng; OpenScreen không bao giờ thấy các tài khoản đó.",
+		"description": "Cho phép các ứng dụng khách MCP do bạn tự chạy, như Claude Code hoặc Codex, dùng công cụ chỉnh sửa bằng AI trên bất kỳ dự án nào của bạn, không chỉ dự án đang mở trong trình chỉnh sửa. Chúng đăng nhập bằng tài khoản riêng; BrewTube không bao giờ thấy các tài khoản đó.",
 		"enableLabel": "Máy chủ",
 		"enable": "Bật máy chủ MCP",
 		"editsLabel": "Chỉnh sửa qua MCP",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "Không có GPU tương thích — kết xuất trên CPU nên phát lại chậm hơn.",
 		"exportWarning": "Không có GPU tương thích: lần xuất này chạy trên CPU và sẽ lâu hơn bình thường rất nhiều."
+	},
+	"upload": {
+		"title": "Tải lên CBPH",
+		"subtitle": "Gửi video lên CBPH để nhóm của bạn xem qua liên kết chia sẻ.",
+		"back": "Quay lại trình chỉnh sửa",
+		"file": "Tệp video",
+		"chooseFile": "Chọn video…",
+		"noFile": "Chưa chọn tệp",
+		"videoTitle": "Tiêu đề",
+		"project": "Dự án",
+		"task": "Công việc",
+		"optional": "(không bắt buộc)",
+		"noProject": "Không có dự án",
+		"noTask": "Không có công việc",
+		"chooseProjectFirst": "Hãy chọn dự án trước",
+		"loadingProjects": "Đang tải các dự án của bạn…",
+		"loadingTasks": "Đang tải công việc…",
+		"noTasks": "Dự án này chưa có công việc nào.",
+		"projectsFailed": "Không tải được các dự án CBPH của bạn. Bạn vẫn có thể tải lên mà không chọn dự án.",
+		"tasksFailed": "Không tải được công việc của dự án này. Bạn vẫn có thể tải lên mà không chọn công việc.",
+		"retry": "Thử lại",
+		"submit": "Tải lên CBPH",
+		"editorVideo": "Video đã chỉnh sửa của dự án này",
+		"editorVideoHint": "BrewTube sẽ xuất video kèm các chỉnh sửa khi bạn tải lên.",
+		"useOtherFile": "Tải lên tệp khác",
+		"useEditorVideo": "Dùng video trong trình chỉnh sửa",
+		"noEditorVideo": "Trình chỉnh sửa chưa có video. Hãy chọn tệp để tải lên.",
+		"exporting": "Đang chuẩn bị video… {{percent}}%",
+		"cancel": "Hủy",
+		"exportFailed": "BrewTube không thể chuẩn bị video: {{message}}",
+		"description": "Mô tả",
+		"descriptionPlaceholder": "Chuyện gì đã xảy ra và cách tái hiện.",
+		"uploading": "Đang tải lên CBPH…",
+		"uploaded": "Đã tải lên CBPH.",
+		"openInCbph": "Mở trong CBPH",
+		"uploadFailed": "CBPH không nhận video: {{message}}",
+		"signedOut": "Phiên đăng nhập CBPH của bạn đã hết. Hãy đăng nhập lại rồi tải lên.",
+		"offline": "Không kết nối được với CBPH. Kiểm tra kết nối và thử lại.",
+		"serverError": "CBPH hiện chưa nhận được video. Hãy thử lại sau giây lát.",
+		"unreadable": "BrewTube không đọc được tệp đó. Hãy chọn lại.",
+		"details": {
+			"duration": "Thời lượng",
+			"resolution": "Độ phân giải",
+			"size": "Dung lượng",
+			"sizeUpTo": "Tối đa khoảng {{size}}",
+			"format": "Định dạng",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

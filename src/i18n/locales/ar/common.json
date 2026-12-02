@@ -41,9 +41,9 @@
 		"zoomOut": "تصغير",
 		"toggleFullScreen": "ملء الشاشة",
 		"recordingStatus": "جاري التسجيل: {{source}}",
-		"about": "حول OpenScreen",
+		"about": "حول BrewTube",
 		"services": "خدمات",
-		"hide": "إخفاء OpenScreen",
+		"hide": "إخفاء BrewTube",
 		"hideOthers": "إخفاء الآخرين",
 		"unhide": "إظهار الكل",
 		"saveDiagnostics": "حفظ التشخيصات",
@@ -52,16 +52,16 @@
 		"closeNotification": "إغلاق الإشعار"
 	},
 	"updates": {
-		"available": "يتوفر OpenScreen {{latestVersion}}. الإصدار المثبت هو {{currentVersion}}.",
-		"current": "OpenScreen محدّث ({{currentVersion}}).",
-		"readyToInstall": "تم تنزيل OpenScreen {{latestVersion}}. أعد التشغيل لإكمال التثبيت.",
+		"available": "يتوفر BrewTube {{latestVersion}}. الإصدار المثبت هو {{currentVersion}}.",
+		"current": "BrewTube محدّث ({{currentVersion}}).",
+		"readyToInstall": "تم تنزيل BrewTube {{latestVersion}}. أعد التشغيل لإكمال التثبيت.",
 		"blockedRecording": "أنهِ التسجيل قبل تثبيت التحديث.",
-		"blockedLocation": "انقل OpenScreen إلى مجلد التطبيقات قبل التحديث.",
+		"blockedLocation": "انقل BrewTube إلى مجلد التطبيقات قبل التحديث.",
 		"failed": "تعذّر التحقق من وجود تحديثات.",
 		"downloadFailed": "تعذّر تنزيل التحديث."
 	},
 	"usagePing": {
-		"notSaved": "تعذّر على OpenScreen حفظ هذا الاختيار، لذا لم يتغيّر."
+		"notSaved": "تعذّر على BrewTube حفظ هذا الاختيار، لذا لم يتغيّر."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} بكسل/ثانية",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "قد يكون تسجيل الكاميرا غير مكتمل",
 		"interruptedDescription": "ربما قاطع تراكب مقدم العرض تسجيل الكاميرا. عطّله وسجّل من جديد."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "تسجيل الدخول إلى BrewTube",
+			"subtitle": "استخدم حسابك في CBPH.",
+			"email": "البريد الإلكتروني",
+			"password": "كلمة المرور",
+			"submit": "تسجيل الدخول",
+			"working": "جارٍ تسجيل الدخول…",
+			"signedIn": "تم تسجيل الدخول. جارٍ فتح BrewTube…"
+		},
+		"twoFactor": {
+			"title": "أكّد هويتك",
+			"hint": {
+				"totp": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.",
+				"email": "اطلب رمزًا عبر البريد الإلكتروني، ثم أدخله هنا.",
+				"recovery": "أدخل أحد رموز الاسترداد الخاصة بك."
+			},
+			"method": {
+				"totp": "تطبيق المصادقة",
+				"email": "البريد الإلكتروني",
+				"recovery": "رمز الاسترداد"
+			},
+			"code": "الرمز",
+			"sendCode": "أرسل لي رمزًا",
+			"codeSent": "تم إرسال الرمز. تحقق من بريدك الإلكتروني.",
+			"verify": "تحقق",
+			"startAgain": "البدء من جديد"
+		},
+		"errors": {
+			"offline": "تعذّر على BrewTube الوصول إلى CBPH. تحقق من اتصالك وحاول مرة أخرى.",
+			"server": "لم يستجب CBPH كما ينبغي. حاول مرة أخرى بعد قليل.",
+			"storage": "لا يستطيع BrewTube حفظ تسجيل دخولك بأمان على هذا الكمبيوتر: التخزين الآمن للنظام غير متاح."
+		},
+		"account": {
+			"signedInAs": "تم تسجيل الدخول باسم {{email}}",
+			"signOut": "تسجيل الخروج",
+			"signOutBlocked": {
+				"unsaved": "احفظ مشروعك قبل تسجيل الخروج.",
+				"recording": "أوقف التسجيل قبل تسجيل الخروج."
+			}
+		}
 	}
 }

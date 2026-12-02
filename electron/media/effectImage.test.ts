@@ -105,7 +105,7 @@ describe("storeEffectImage", () => {
 			);
 		expect(await refusal("logo.png")).toContain("must be absolute");
 		expect(await refusal(file(dir, "logo.webp"))).toContain("is not a PNG or a JPEG");
-		expect(await refusal(path.join(dir, "absent.png"))).toContain("not a file OpenScreen can read");
+		expect(await refusal(path.join(dir, "absent.png"))).toContain("not a file BrewTube can read");
 		// A text file renamed .png: its bytes say what it is, not its name.
 		expect(await refusal(file(dir, "notes.png", "these are not pixels"))).toContain(
 			"is not a PNG or a JPEG",

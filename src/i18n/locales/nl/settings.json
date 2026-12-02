@@ -140,7 +140,7 @@
 	"stylePresets": {
 		"button": "Presets",
 		"menuLabel": "Stijlpresets",
-		"factoryName": "OpenScreen",
+		"factoryName": "BrewTube",
 		"factoryBadge": "Ingebouwd",
 		"empty": "Nog geen opgeslagen presets",
 		"create": "Nieuwe preset maken…",

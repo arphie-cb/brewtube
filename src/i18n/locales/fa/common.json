@@ -41,9 +41,9 @@
 		"zoomOut": "کوچک‌نمایی",
 		"toggleFullScreen": "ورود به تمام‌صفحه یا خروج از آن",
 		"recordingStatus": "در حال ضبط {{source}}",
-		"about": "دربارهٔ OpenScreen",
+		"about": "دربارهٔ BrewTube",
 		"services": "خدمات",
-		"hide": "پنهان کردن OpenScreen",
+		"hide": "پنهان کردن BrewTube",
 		"hideOthers": "پنهان کردن سایر برنامه‌ها",
 		"unhide": "نمایش همه",
 		"saveDiagnostics": "ذخیرهٔ اطلاعات عیب‌یابی",
@@ -52,16 +52,16 @@
 		"closeNotification": "بستن اعلان"
 	},
 	"updates": {
-		"available": "نسخهٔ {{latestVersion}} از OpenScreen آمادهٔ دریافت است. نسخهٔ فعلی شما {{currentVersion}} است.",
-		"current": "OpenScreen به‌روز است (نسخهٔ {{currentVersion}}).",
-		"readyToInstall": "نسخهٔ {{latestVersion}} از OpenScreen دریافت شد. برای پایان نصب، برنامه را دوباره اجرا کنید.",
+		"available": "نسخهٔ {{latestVersion}} از BrewTube آمادهٔ دریافت است. نسخهٔ فعلی شما {{currentVersion}} است.",
+		"current": "BrewTube به‌روز است (نسخهٔ {{currentVersion}}).",
+		"readyToInstall": "نسخهٔ {{latestVersion}} از BrewTube دریافت شد. برای پایان نصب، برنامه را دوباره اجرا کنید.",
 		"blockedRecording": "پیش از نصب به‌روزرسانی، ضبط را تمام کنید.",
-		"blockedLocation": "پیش از به‌روزرسانی، OpenScreen را به پوشهٔ Applications منتقل کنید.",
+		"blockedLocation": "پیش از به‌روزرسانی، BrewTube را به پوشهٔ Applications منتقل کنید.",
 		"failed": "بررسی به‌روزرسانی ممکن نشد.",
 		"downloadFailed": "دریافت به‌روزرسانی ممکن نشد."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen نتوانست این انتخاب را ذخیره کند، بنابراین تغییری نکرد."
+		"notSaved": "BrewTube نتوانست این انتخاب را ذخیره کند، بنابراین تغییری نکرد."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} پیکسل بر ثانیه",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "ممکن است ضبط دوربین ناقص باشد",
 		"interruptedDescription": "ممکن است قابلیت Presenter Overlay ضبط دوربین را قطع کرده باشد. آن را خاموش کنید و دوباره ضبط کنید."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "ورود به BrewTube",
+			"subtitle": "از حساب CBPH خود استفاده کنید.",
+			"email": "ایمیل",
+			"password": "گذرواژه",
+			"submit": "ورود",
+			"working": "در حال ورود…",
+			"signedIn": "وارد شدید. در حال باز کردن BrewTube…"
+		},
+		"twoFactor": {
+			"title": "تأیید کنید که خودتان هستید",
+			"hint": {
+				"totp": "کد ۶ رقمی برنامهٔ احراز هویت خود را وارد کنید.",
+				"email": "یک کد از طریق ایمیل درخواست کنید و آن را اینجا وارد کنید.",
+				"recovery": "یکی از کدهای بازیابی خود را وارد کنید."
+			},
+			"method": {
+				"totp": "برنامهٔ احراز هویت",
+				"email": "ایمیل",
+				"recovery": "کد بازیابی"
+			},
+			"code": "کد",
+			"sendCode": "یک کد برایم بفرست",
+			"codeSent": "کد ارسال شد. ایمیل خود را بررسی کنید.",
+			"verify": "تأیید",
+			"startAgain": "شروع دوباره"
+		},
+		"errors": {
+			"offline": "BrewTube نتوانست به CBPH وصل شود. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+			"server": "CBPH پاسخ درستی نداد. کمی بعد دوباره تلاش کنید.",
+			"storage": "BrewTube نمی‌تواند ورود شما را به‌صورت امن روی این رایانه نگه دارد: فضای ذخیره‌سازی امن سیستم در دسترس نیست."
+		},
+		"account": {
+			"signedInAs": "واردشده با {{email}}",
+			"signOut": "خروج",
+			"signOutBlocked": {
+				"unsaved": "پیش از خروج، پروژهٔ خود را ذخیره کنید.",
+				"recording": "پیش از خروج، ضبط را متوقف کنید."
+			}
+		}
 	}
 }

@@ -41,9 +41,9 @@
 		"zoomOut": "Pomniejsz",
 		"toggleFullScreen": "Przełącz pełny ekran",
 		"recordingStatus": "Nagrywanie: {{source}}",
-		"about": "O programie OpenScreen",
+		"about": "O programie BrewTube",
 		"services": "Usługi",
-		"hide": "Ukryj OpenScreen",
+		"hide": "Ukryj BrewTube",
 		"hideOthers": "Ukryj inne",
 		"unhide": "Pokaż wszystko",
 		"saveDiagnostics": "Zapisz diagnostykę",
@@ -52,16 +52,16 @@
 		"closeNotification": "Zamknij powiadomienie"
 	},
 	"updates": {
-		"available": "Dostępna jest wersja OpenScreen {{latestVersion}}. Używasz wersji {{currentVersion}}.",
-		"current": "OpenScreen jest aktualny ({{currentVersion}}).",
-		"readyToInstall": "Pobrano OpenScreen {{latestVersion}}. Uruchom ponownie, aby dokończyć instalację.",
+		"available": "Dostępna jest wersja BrewTube {{latestVersion}}. Używasz wersji {{currentVersion}}.",
+		"current": "BrewTube jest aktualny ({{currentVersion}}).",
+		"readyToInstall": "Pobrano BrewTube {{latestVersion}}. Uruchom ponownie, aby dokończyć instalację.",
 		"blockedRecording": "Zakończ nagrywanie przed instalacją aktualizacji.",
-		"blockedLocation": "Przenieś OpenScreen do folderu Aplikacje przed aktualizacją.",
+		"blockedLocation": "Przenieś BrewTube do folderu Aplikacje przed aktualizacją.",
 		"failed": "Nie udało się sprawdzić aktualizacji.",
 		"downloadFailed": "Nie udało się pobrać aktualizacji."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen nie mógł zapisać tego wyboru, więc pozostaje bez zmian."
+		"notSaved": "BrewTube nie mógł zapisać tego wyboru, więc pozostaje bez zmian."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/s",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "Nagranie z kamery może być niepełne",
 		"interruptedDescription": "Nakładka prezentera mogła przerwać działanie kamery. Wyłącz ją i nagraj ponownie."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "Zaloguj się do BrewTube",
+			"subtitle": "Użyj swojego konta CBPH.",
+			"email": "E-mail",
+			"password": "Hasło",
+			"submit": "Zaloguj się",
+			"working": "Logowanie…",
+			"signedIn": "Zalogowano. Otwieranie BrewTube…"
+		},
+		"twoFactor": {
+			"title": "Potwierdź, że to ty",
+			"hint": {
+				"totp": "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.",
+				"email": "Poproś o kod e-mailem, a potem wpisz go tutaj.",
+				"recovery": "Wpisz jeden ze swoich kodów odzyskiwania."
+			},
+			"method": {
+				"totp": "Aplikacja",
+				"email": "E-mail",
+				"recovery": "Kod odzyskiwania"
+			},
+			"code": "Kod",
+			"sendCode": "Wyślij mi kod",
+			"codeSent": "Kod wysłany. Sprawdź pocztę.",
+			"verify": "Potwierdź",
+			"startAgain": "Zacznij od nowa"
+		},
+		"errors": {
+			"offline": "BrewTube nie może połączyć się z CBPH. Sprawdź połączenie i spróbuj ponownie.",
+			"server": "CBPH nie odpowiedział poprawnie. Spróbuj ponownie za chwilę.",
+			"storage": "BrewTube nie może bezpiecznie przechować logowania na tym komputerze: bezpieczny magazyn systemu jest niedostępny."
+		},
+		"account": {
+			"signedInAs": "Zalogowano jako {{email}}",
+			"signOut": "Wyloguj się",
+			"signOutBlocked": {
+				"unsaved": "Zapisz projekt przed wylogowaniem.",
+				"recording": "Zatrzymaj nagrywanie przed wylogowaniem."
+			}
+		}
 	}
 }

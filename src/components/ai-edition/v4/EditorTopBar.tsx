@@ -17,9 +17,11 @@ import {
 	Star,
 	Sun,
 	Undo2,
+	Upload,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import logoMark from "@/assets/openscreen-mark.png";
+import logoMark from "@/assets/brewtube-mark.png";
+import { AccountMenuRows } from "@/components/cbph/AccountMenuRows";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useI18n, useScopedT } from "@/contexts/I18nContext";
 import { useShortcuts } from "@/contexts/ShortcutsContext";
@@ -38,6 +40,8 @@ export interface TopBarActions {
 	newProject: () => void;
 	save: () => void;
 	export: () => void;
+	/** BrewTube: opens the Upload page (UploadPage.tsx). */
+	upload: () => void;
 	openSettings: () => void;
 	renameProject: (title: string) => void;
 	toggleChat: () => void;
@@ -198,6 +202,15 @@ export function EditorTopBar({
 					</button>
 				</Tooltip>
 			) : null}
+			<button
+				type="button"
+				className={styles.uploadBtn}
+				aria-label={t("topbar.upload")}
+				onClick={actions.upload}
+			>
+				<Upload size={15} />
+				<span className={styles.uploadLabel}>{t("topbar.upload")}</span>
+			</button>
 			<button
 				type="button"
 				className={styles.exportBtn}
@@ -401,13 +414,13 @@ function AppMenu({ actions }: { actions: TopBarActions }) {
 				className={`${styles.brand} ${styles.brandBtn}`}
 				aria-haspopup="menu"
 				aria-expanded={open}
-				aria-label="OpenScreen"
+				aria-label="BrewTube"
 				onClick={() => setOpen((v) => !v)}
 			>
 				{/* Decorative: the wordmark beside it already names the app — and, being the
 				    button's only text, is also its accessible name. */}
 				<img src={logoMark} alt="" draggable={false} />
-				<span className={styles.name}>OpenScreen</span>
+				<span className={styles.name}>BrewTube</span>
 				<ChevronDown size={13} className={styles.brandChevron} aria-hidden />
 			</button>
 			{open ? (
@@ -565,6 +578,7 @@ function AppMenu({ actions }: { actions: TopBarActions }) {
 						<Star size={15} />
 						{tCommon("actions.starOnGithub")}
 					</button>
+					<AccountMenuRows onDone={() => setOpen(false)} />
 				</div>
 			) : null}
 		</div>

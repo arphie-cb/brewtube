@@ -115,7 +115,7 @@ function revealExportedFile(filePath: string): void {
  *  `NativeCompositorOverlay`, so export/preview/scene all see the exact same clip stream),
  *  each with its asset's screen file + camera file (falls back to the screen when a clip has
  *  no camera — the no-webcam layout is a later step) and its source trim. */
-function buildNativeClipList(document: AxcutDocument): CompositorClipInput[] {
+export function buildNativeClipList(document: AxcutDocument): CompositorClipInput[] {
 	const assetById = new Map(document.assets.map((a) => [a.id, a]));
 	const hasAudio = !getEditorSettings(document).recordingMuted;
 	return resolveVisibleClips(document).flatMap((clip) => {
@@ -142,6 +142,26 @@ function buildNativeClipList(document: AxcutDocument): CompositorClipInput[] {
 			},
 		];
 	});
+}
+
+/** The MP4 output size for a quality tier: sized from the SMALLEST clip's (crop-aware)
+ *  footprint and normalised to the timeline's aspect ratio. The dialog's tiers and BrewTube's
+ *  upload export both read it, so an upload renders exactly what Export would. */
+export function mp4OutputDims(document: AxcutDocument, quality: ExportQuality, fps: Mp4FrameRate) {
+	const source =
+		pickExtremeDims(collectEffectiveClipDims(document), "smallest") ?? referenceClipDims(document);
+	return source
+		? calculateMp4ExportSettings({
+				quality,
+				sourceWidth: source.width,
+				sourceHeight: source.height,
+				aspectRatioValue: resolveAspectRatioValue(
+					document,
+					getEditorSettings(document).aspectRatio,
+				),
+				frameRate: fps,
+			})
+		: null;
 }
 
 const QUALITY_OPTIONS: Array<{
@@ -237,30 +257,14 @@ export function ExportDialog({ open, onClose, document }: ExportDialogProps) {
 		[effectiveClipDims, document],
 	);
 
-	// Aspect the export normalizes to: the timeline's selected ratio (mirrors documentExporter),
-	// so the sizes shown match what the export produces. Read through `getEditorSettings` — the
-	// same typed façade the ratio dropdown writes through and `buildSceneDescription` reads — so
-	// this dialog can't drift from the compositor if the storage ever moves. `resolveAspectRatioValue`
-	// owns the legacy "native" case (uncropped reference asset), previously hand-rolled here.
-	const EXPORT_ASPECT = useMemo(
-		() => resolveAspectRatioValue(document, getEditorSettings(document).aspectRatio),
-		[document],
-	);
 	// Output dimensions the export will produce for a given tier, from the (crop-aware)
 	// SMALLEST clip on the timeline — see `smallestSource` above for why. Only "Source"
 	// quality actually uses these as its target size; 720p/1080p target a fixed short side
 	// regardless (`calculateDimensionsForShortSide`), so this only changes what "Source"
-	// resolves to.
+	// resolves to. The aspect is the timeline's selected ratio, read through `getEditorSettings`
+	// as the ratio dropdown and `buildSceneDescription` do (see `mp4OutputDims`).
 	const tierOutputDims = (value: ExportQuality) =>
-		smallestSource
-			? calculateMp4ExportSettings({
-					quality: value,
-					sourceWidth: smallestSource.width,
-					sourceHeight: smallestSource.height,
-					aspectRatioValue: EXPORT_ASPECT,
-					frameRate: fps,
-				})
-			: null;
+		document ? mp4OutputDims(document, value, fps) : null;
 
 	// GIF is 8-bit indexed and grows fast with area, so the size preset caps the output
 	// height. It starts from the "Source" size, never from the quality tier: that control is
@@ -334,7 +338,7 @@ export function ExportDialog({ open, onClose, document }: ExportDialogProps) {
 			return;
 		}
 
-		const safeName = (document.project.title || "OpenScreen")
+		const safeName = (document.project.title || "BrewTube")
 			.replace(/[^a-z0-9-_]+/gi, "_")
 			.replace(/^_+|_+$/g, "")
 			.slice(0, 60);

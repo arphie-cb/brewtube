@@ -29,7 +29,7 @@ interface MaskGimbalProps {
 	zIndex: number;
 }
 
-const GREEN = "#34B27B";
+const ACCENT = "#FCB427";
 /** Le plus petit masque que laissent les poignées, en % du métrage. */
 const MIN_PCT = 1;
 /** Les poignées dans l'ordre des coins : TL, TR, BR, BL. */
@@ -156,7 +156,7 @@ export function MaskGimbal({
 			<polygon
 				points={points(outline)}
 				fill="transparent"
-				stroke={GREEN}
+				stroke={ACCENT}
 				strokeOpacity={0.8}
 				strokeWidth={2}
 				strokeLinejoin="round"
@@ -175,7 +175,7 @@ export function MaskGimbal({
 						cy={cy}
 						r={6}
 						fill="white"
-						stroke={GREEN}
+						stroke={ACCENT}
 						strokeWidth={2}
 						style={{ pointerEvents: "all", cursor: CORNER_CURSORS[k] }}
 						onPointerDown={(event) =>

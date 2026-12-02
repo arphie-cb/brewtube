@@ -43,7 +43,7 @@
 		"microphoneDefaulted": "Seçilen mikrofon belirlenemedi. Varsayılan giriş kaydediliyor.",
 		"microphoneUnavailable": "Bu macOS sürümü mikrofonu kaydedemiyor. Mikrofonsuz kaydediliyor.",
 		"restartFailed": "Yeni kayıt başlatılamadı. Önceki kayıt silindi.",
-		"accessibilityAllowAndRetry": "OpenScreen için Erişilebilirlik erişimine izin verin, ardından geri sayımı başlatmak için tekrar kayda basın.",
+		"accessibilityAllowAndRetry": "BrewTube için Erişilebilirlik erişimine izin verin, ardından geri sayımı başlatmak için tekrar kayda basın.",
 		"cursorAccessibilityUnavailable": "Erişilebilirlik erişimi kapalı. Kayıt devam edecek ancak imleç efektleri sınırlı olabilir. Tüm imleç efektlerini kullanmak için Sistem Ayarları'ndan erişimi açın.",
 		"selectSource": "Lütfen kayıt için bir kaynak seçin"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "Koyu temaya geç",
 		"toggleTheme": "Temayı değiştir",
 		"export": "Dışa aktar",
+		"upload": "Yükle",
 		"renameProject": "Projeyi yeniden adlandır",
 		"noProject": "Proje yok",
 		"changeLanguage": "Dili değiştir",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "Algılanan dil: {{language}}",
 		"noAudioTrack": "Ses parçası yok",
 		"noAudioTrackHint": "Bu medyada ses parçası yok — metne dökülecek bir şey bulunmuyor.",
-		"mediaUnreadableHint": "Bu medyanın sesi okunamadı. OpenScreen'in bulunduğu klasöre erişebildiğinden emin olun, ardından yeniden oluşturun.",
+		"mediaUnreadableHint": "Bu medyanın sesi okunamadı. BrewTube'in bulunduğu klasöre erişebildiğinden emin olun, ardından yeniden oluşturun.",
 		"noSpeechDetected": "Konuşma algılanmadı"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "Videonuzun transkripsiyonu seçtiğiniz sağlayıcıya gönderilecek. Bir sağlayıcı bağlamadan hiçbir şey paylaşılmaz."
 		},
 		"authorUser": "Siz",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "Bu mesaja geri sar",
 		"rewindTip": "Bu mesaja geri sar. Sonraki değişiklikler geri alınır.",
 		"copyMessage": "Mesajı kopyala",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "MCP sunucusu",
-		"description": "Claude Code veya Codex gibi kendi çalıştırdığınız MCP istemcilerinin, yalnızca düzenleyicide açık olan projede değil, projelerinizin herhangi birinde yapay zekâ düzenleme araçlarını kullanmasına izin verin. Kendi hesaplarıyla oturum açarlar; OpenScreen bunları hiçbir zaman görmez.",
+		"description": "Claude Code veya Codex gibi kendi çalıştırdığınız MCP istemcilerinin, yalnızca düzenleyicide açık olan projede değil, projelerinizin herhangi birinde yapay zekâ düzenleme araçlarını kullanmasına izin verin. Kendi hesaplarıyla oturum açarlar; BrewTube bunları hiçbir zaman görmez.",
 		"enableLabel": "Sunucu",
 		"enable": "MCP sunucusunu etkinleştir",
 		"editsLabel": "MCP düzenlemeleri",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "Uyumlu GPU yok — işleme CPU üzerinde yapılıyor, bu yüzden oynatma daha yavaş.",
 		"exportWarning": "Uyumlu GPU yok: bu dışa aktarma CPU üzerinde çalışır ve normalden çok daha uzun sürer."
+	},
+	"upload": {
+		"title": "CBPH'ye yükle",
+		"subtitle": "Ekibinizin paylaşım bağlantısıyla izleyebilmesi için bir videoyu CBPH'ye gönderin.",
+		"back": "Düzenleyiciye dön",
+		"file": "Video dosyası",
+		"chooseFile": "Video seç…",
+		"noFile": "Dosya seçilmedi",
+		"videoTitle": "Başlık",
+		"project": "Proje",
+		"task": "Görev",
+		"optional": "(isteğe bağlı)",
+		"noProject": "Proje yok",
+		"noTask": "Görev yok",
+		"chooseProjectFirst": "Önce bir proje seçin",
+		"loadingProjects": "Projeleriniz yükleniyor…",
+		"loadingTasks": "Görevler yükleniyor…",
+		"noTasks": "Bu projede görev yok.",
+		"projectsFailed": "CBPH projeleriniz yüklenemedi. Yine de proje olmadan yükleyebilirsiniz.",
+		"tasksFailed": "Bu projenin görevleri yüklenemedi. Yine de görev olmadan yükleyebilirsiniz.",
+		"retry": "Tekrar dene",
+		"submit": "CBPH'ye yükle",
+		"editorVideo": "Bu projedeki düzenlenmiş video",
+		"editorVideoHint": "BrewTube, yüklediğinizde videoyu düzenlemelerinizle birlikte dışa aktarır.",
+		"useOtherFile": "Bunun yerine başka bir dosya yükle",
+		"useEditorVideo": "Bunun yerine düzenleyicideki videoyu kullan",
+		"noEditorVideo": "Düzenleyicide video yok. Yüklemek için bir dosya seçin.",
+		"exporting": "Videonuz hazırlanıyor… %{{percent}}",
+		"cancel": "İptal",
+		"exportFailed": "BrewTube videoyu hazırlayamadı: {{message}}",
+		"description": "Açıklama",
+		"descriptionPlaceholder": "Ne oldu ve nasıl tekrarlanır.",
+		"uploading": "CBPH'ye yükleniyor…",
+		"uploaded": "CBPH'ye yüklendi.",
+		"openInCbph": "CBPH'de aç",
+		"uploadFailed": "CBPH videoyu kabul etmedi: {{message}}",
+		"signedOut": "CBPH oturumunuz sona erdi. Yeniden oturum açın, ardından yükleyin.",
+		"offline": "CBPH'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+		"serverError": "CBPH şu anda videoyu alamıyor. Birazdan tekrar deneyin.",
+		"unreadable": "BrewTube bu dosyayı okuyamadı. Dosyayı yeniden seçin.",
+		"details": {
+			"duration": "Süre",
+			"resolution": "Çözünürlük",
+			"size": "Boyut",
+			"sizeUpTo": "En fazla yaklaşık {{size}}",
+			"format": "Biçim",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

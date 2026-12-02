@@ -1,4 +1,10 @@
 import { contextBridge, ipcRenderer, sharedTexture, webUtils } from "electron";
+import { CBPH_AUTH_CHANNELS, type CbphAuthApi, type CbphAuthState } from "../src/lib/cbph/auth";
+import { CBPH_UPLOAD_CHANNELS, type CbphUploadApi } from "../src/lib/cbph/upload";
+import {
+	CBPH_UPLOAD_OPTIONS_CHANNELS,
+	type CbphUploadOptionsApi,
+} from "../src/lib/cbph/uploadOptions";
 import type { NativeLinuxRecordingRequest } from "../src/lib/nativeLinuxRecording";
 import type {
 	NativeMacPresenterOverlayEvent,
@@ -550,6 +556,31 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	/** The button's click. Resolves at once; the dialogs or the restart that follow are the main
 	 *  process's. */
 	applyUpdate: () => ipcRenderer.invoke("apply-update") as Promise<void>,
+	/** BrewTube: the CBPH sign-in (src/lib/cbph/auth.ts). The token never leaves the main process. */
+	cbphAuth: {
+		getState: () => ipcRenderer.invoke(CBPH_AUTH_CHANNELS.getState),
+		onStateChanged: (callback) => {
+			const listener = (_event: unknown, state: CbphAuthState) => callback(state);
+			ipcRenderer.on(CBPH_AUTH_CHANNELS.stateChanged, listener);
+			return () => ipcRenderer.removeListener(CBPH_AUTH_CHANNELS.stateChanged, listener);
+		},
+		login: (email, password) => ipcRenderer.invoke(CBPH_AUTH_CHANNELS.login, email, password),
+		sendEmailCode: (challenge) => ipcRenderer.invoke(CBPH_AUTH_CHANNELS.sendEmailCode, challenge),
+		verify: (challenge, method, code) =>
+			ipcRenderer.invoke(CBPH_AUTH_CHANNELS.verify, challenge, method, code),
+		logout: () => ipcRenderer.invoke(CBPH_AUTH_CHANNELS.logout),
+	} satisfies CbphAuthApi,
+	/** BrewTube: the CBPH projects and tasks an upload can be filed against. */
+	cbphUploadOptions: {
+		projects: () => ipcRenderer.invoke(CBPH_UPLOAD_OPTIONS_CHANNELS.projects),
+		tasks: (projectId) => ipcRenderer.invoke(CBPH_UPLOAD_OPTIONS_CHANNELS.tasks, projectId),
+	} satisfies CbphUploadOptionsApi,
+	/** BrewTube: sends a video to CBPH (src/lib/cbph/upload.ts). The main process reads the file. */
+	cbphUpload: {
+		upload: (request) => ipcRenderer.invoke(CBPH_UPLOAD_CHANNELS.upload, request),
+		cancel: (idempotencyKey) => ipcRenderer.invoke(CBPH_UPLOAD_CHANNELS.cancel, idempotencyKey),
+		describe: (filePath) => ipcRenderer.invoke(CBPH_UPLOAD_CHANNELS.describe, filePath),
+	} satisfies CbphUploadApi,
 	revealInFolder: (filePath: string) => {
 		return ipcRenderer.invoke("reveal-in-folder", filePath);
 	},

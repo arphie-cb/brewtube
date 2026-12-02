@@ -51,7 +51,7 @@
 		"microphoneDefaulted": "無法辨識所選麥克風，將錄製預設輸入裝置。",
 		"microphoneUnavailable": "此版本的 macOS 無法錄製麥克風，將在沒有麥克風的情況下錄製。",
 		"restartFailed": "無法開始新的錄製。先前的錄製已被刪除。",
-		"accessibilityAllowAndRetry": "允許 OpenScreen 使用輔助使用權限，然後再次按下錄製以開始倒數。",
+		"accessibilityAllowAndRetry": "允許 BrewTube 使用輔助使用權限，然後再次按下錄製以開始倒數。",
 		"cursorAccessibilityUnavailable": "輔助使用權限尚未開啟。錄影會繼續，但游標效果可能受限。請在系統設定中開啟此權限，以使用完整的游標效果。",
 		"selectSource": "請選擇要錄製的來源"
 	},
@@ -98,6 +98,7 @@
 		"switchToDarkTheme": "切換至深色主題",
 		"toggleTheme": "切換主題",
 		"export": "匯出",
+		"upload": "上傳",
 		"renameProject": "重新命名專案",
 		"noProject": "無專案",
 		"changeLanguage": "切換語言",
@@ -178,7 +179,7 @@
 		"detectedLanguage": "偵測到的語言：{{language}}",
 		"noAudioTrack": "無音訊軌道",
 		"noAudioTrackHint": "此媒體沒有音訊軌道，沒有可轉錄的內容。",
-		"mediaUnreadableHint": "無法讀取此媒體的音訊。請確認 OpenScreen 可以存取它所在的資料夾，然後重新產生。",
+		"mediaUnreadableHint": "無法讀取此媒體的音訊。請確認 BrewTube 可以存取它所在的資料夾，然後重新產生。",
 		"noSpeechDetected": "未偵測到語音"
 	},
 	"exportDialog": {
@@ -297,7 +298,7 @@
 			"disclaimer": "你影片的轉錄文字會送到你選擇的提供者。在你連接之前不會分享任何內容。"
 		},
 		"authorUser": "你",
-		"authorAssistant": "OpenScreen",
+		"authorAssistant": "BrewTube",
 		"rewindToMessage": "倒轉至此訊息",
 		"rewindTip": "倒轉至此訊息。之後的變更會被復原。",
 		"copyMessage": "複製訊息",
@@ -452,7 +453,7 @@
 	},
 	"mcpServer": {
 		"title": "MCP 伺服器",
-		"description": "讓你自行執行的 MCP 用戶端（例如 Claude Code 或 Codex）在你的任何專案上使用 AI 編輯工具，而不只是編輯器中開啟的專案。它們使用各自的帳號登入，OpenScreen 永遠不會看到這些帳號。",
+		"description": "讓你自行執行的 MCP 用戶端（例如 Claude Code 或 Codex）在你的任何專案上使用 AI 編輯工具，而不只是編輯器中開啟的專案。它們使用各自的帳號登入，BrewTube 永遠不會看到這些帳號。",
 		"enableLabel": "伺服器",
 		"enable": "啟用 MCP 伺服器",
 		"editsLabel": "MCP 編輯",
@@ -479,5 +480,53 @@
 	"cpuCompositor": {
 		"notice": "沒有相容的 GPU，正在使用 CPU 算繪，因此播放較慢。",
 		"exportWarning": "沒有相容的 GPU：這次匯出將在 CPU 上執行，耗時會比平常長很多。"
+	},
+	"upload": {
+		"title": "上傳到 CBPH",
+		"subtitle": "將影片傳送到 CBPH，團隊即可透過分享連結觀看。",
+		"back": "返回編輯器",
+		"file": "影片檔案",
+		"chooseFile": "選擇影片…",
+		"noFile": "未選擇檔案",
+		"videoTitle": "標題",
+		"project": "專案",
+		"task": "任務",
+		"optional": "（選填）",
+		"noProject": "不選專案",
+		"noTask": "不選任務",
+		"chooseProjectFirst": "請先選擇專案",
+		"loadingProjects": "正在載入你的專案…",
+		"loadingTasks": "正在載入任務…",
+		"noTasks": "此專案沒有任務。",
+		"projectsFailed": "無法載入你的 CBPH 專案。不選專案也可以上傳。",
+		"tasksFailed": "無法載入此專案的任務。不選任務也可以上傳。",
+		"retry": "重試",
+		"submit": "上傳到 CBPH",
+		"editorVideo": "此專案中的已編輯影片",
+		"editorVideoHint": "上傳時，BrewTube 會連同你的編輯一起匯出。",
+		"useOtherFile": "改為上傳其他檔案",
+		"useEditorVideo": "改用編輯器中的影片",
+		"noEditorVideo": "編輯器中沒有影片。請選擇要上傳的檔案。",
+		"exporting": "正在準備影片… {{percent}}%",
+		"cancel": "取消",
+		"exportFailed": "BrewTube 無法準備影片：{{message}}",
+		"description": "描述",
+		"descriptionPlaceholder": "發生了什麼，以及如何重現。",
+		"uploading": "正在上傳到 CBPH…",
+		"uploaded": "已上傳到 CBPH。",
+		"openInCbph": "在 CBPH 中開啟",
+		"uploadFailed": "CBPH 未接受此影片：{{message}}",
+		"signedOut": "你的 CBPH 登入已失效。請重新登入後再上傳。",
+		"offline": "無法連線到 CBPH。請檢查網路連線後再試一次。",
+		"serverError": "CBPH 目前無法接收此影片。請稍後再試。",
+		"unreadable": "BrewTube 無法讀取此檔案。請重新選擇。",
+		"details": {
+			"duration": "長度",
+			"resolution": "解析度",
+			"size": "大小",
+			"sizeUpTo": "最多約 {{size}}",
+			"format": "格式",
+			"formatEditor": "MP4 · H.264 · {{fps}} fps"
+		}
 	}
 }

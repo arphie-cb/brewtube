@@ -9,7 +9,7 @@
 	"tooltips": {
 		"hideHUD": "Ukryj pasek nagrywania",
 		"hideHUDTip": "Ukryj pasek nagrywania. Pokaż go ponownie z ikony w zasobniku.",
-		"closeApp": "Zakończ OpenScreen",
+		"closeApp": "Zakończ BrewTube",
 		"restartRecording": "Usuń to nagranie i rozpocznij nowe",
 		"cancelRecording": "Zatrzymaj i usuń to nagranie",
 		"pauseRecording": "Wstrzymaj nagrywanie",
@@ -69,8 +69,8 @@
 		"screens": "Ekrany ({{count}})",
 		"windows": "Okna ({{count}})",
 		"emptyTitle": "Nie znaleziono ekranów ani okien",
-		"emptyDescription": "Jeśli przed chwilą przyznano uprawnienie do nagrywania ekranu, przeładuj ten selektor. Na macOS może być konieczne ponowne otwarcie OpenScreen.",
-		"loadFailedDescription": "OpenScreen nie mógł wczytać Twoich ekranów i okien. Przeładuj ten selektor i spróbuj ponownie.",
+		"emptyDescription": "Jeśli przed chwilą przyznano uprawnienie do nagrywania ekranu, przeładuj ten selektor. Na macOS może być konieczne ponowne otwarcie BrewTube.",
+		"loadFailedDescription": "BrewTube nie mógł wczytać Twoich ekranów i okien. Przeładuj ten selektor i spróbuj ponownie.",
 		"defaultSourceName": "Ekran"
 	},
 	"recording": {
@@ -84,13 +84,13 @@
 	"languageWithName": "Język: {{language}}",
 	"systemLanguagePrompt": {
 		"title": "Użyć języka systemu?",
-		"description": "Wykryto, że językiem systemu jest {{language}}. Czy chcesz przełączyć OpenScreen na {{language}}?",
+		"description": "Wykryto, że językiem systemu jest {{language}}. Czy chcesz przełączyć BrewTube na {{language}}?",
 		"switch": "Przełącz na {{language}}",
 		"keepDefault": "Zachowaj obecny język"
 	},
 	"softwareEncoderFallback": {
 		"title": "Przełączono na zapasowy koder",
-		"description": "Koder karty graficznej nie uruchomił się, więc OpenScreen przełączył się na zapasowy. Nagranie jest w porządku, ale komputer może pracować trochę mocniej.",
+		"description": "Koder karty graficznej nie uruchomił się, więc BrewTube przełączył się na zapasowy. Nagranie jest w porządku, ale komputer może pracować trochę mocniej.",
 		"dismiss": "Rozumiem",
 		"dontShowAgain": "Nie pokazuj ponownie"
 	},
@@ -107,7 +107,7 @@
 		"checkingForUpdates": "Sprawdzanie…"
 	},
 	"permissions": {
-		"title": "OpenScreen potrzebuje kilku uprawnień",
+		"title": "BrewTube potrzebuje kilku uprawnień",
 		"subtitle": "macOS prosi o każde uprawnienie tylko raz. Możesz je zmienić w dowolnym momencie w Ustawieniach systemowych.",
 		"level": {
 			"required": "Wymagane",
@@ -144,17 +144,17 @@
 			"continue": "Dalej",
 			"allow": "Zezwól",
 			"openSettings": "Otwórz ustawienia",
-			"restart": "Uruchom ponownie OpenScreen",
+			"restart": "Uruchom ponownie BrewTube",
 			"start": "Zaczynajmy"
 		},
 		"help": {
-			"screenPrompt": "macOS poprosi następnie o włączenie OpenScreen w Ustawieniach systemowych.",
-			"screenSettings": "W Ustawieniach systemowych włącz OpenScreen. Jeśli macOS zaproponuje zamknięcie i ponowne otwarcie aplikacji, zaakceptuj: to okno wróci.",
-			"screenNotListed": "Nie ma OpenScreen na liście? Kliknij +, a następnie wybierz OpenScreen w Aplikacjach.",
-			"screenRestart": "Dozwolone. OpenScreen musi się uruchomić ponownie, zanim będzie mógł z tego korzystać.",
-			"screenRecurring": "Przy pierwszym nagraniu macOS zapyta, czy OpenScreen może bezpośrednio uzyskać dostęp do ekranu, bez systemowego selektora. Kliknij Zezwól. macOS czasem pyta ponownie; to normalne.",
-			"systemAudioPrompt": "macOS poprosi o zezwolenie OpenScreen na nagrywanie dźwięku odtwarzanego przez Mac.",
-			"systemAudioRequested": "Jeśli odmówiono, włącz OpenScreen w sekcji „Nagrywanie tylko dźwięku systemowego” w Ustawieniach systemowych."
+			"screenPrompt": "macOS poprosi następnie o włączenie BrewTube w Ustawieniach systemowych.",
+			"screenSettings": "W Ustawieniach systemowych włącz BrewTube. Jeśli macOS zaproponuje zamknięcie i ponowne otwarcie aplikacji, zaakceptuj: to okno wróci.",
+			"screenNotListed": "Nie ma BrewTube na liście? Kliknij +, a następnie wybierz BrewTube w Aplikacjach.",
+			"screenRestart": "Dozwolone. BrewTube musi się uruchomić ponownie, zanim będzie mógł z tego korzystać.",
+			"screenRecurring": "Przy pierwszym nagraniu macOS zapyta, czy BrewTube może bezpośrednio uzyskać dostęp do ekranu, bez systemowego selektora. Kliknij Zezwól. macOS czasem pyta ponownie; to normalne.",
+			"systemAudioPrompt": "macOS poprosi o zezwolenie BrewTube na nagrywanie dźwięku odtwarzanego przez Mac.",
+			"systemAudioRequested": "Jeśli odmówiono, włącz BrewTube w sekcji „Nagrywanie tylko dźwięku systemowego” w Ustawieniach systemowych."
 		},
 		"footer": {
 			"screenRequired": "Nagrywanie ekranu jest potrzebne do nagrywania.",

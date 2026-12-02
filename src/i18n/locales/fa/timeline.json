@@ -51,7 +51,7 @@
 		"zoomExistsAtLocation": "این نقطه از قبل بزرگ‌نمایی دارد یا فضای کافی برای افزودن آن نیست.",
 		"zoomSuggestionUnavailable": "پیشنهاد بزرگ‌نمایی در دسترس نیست",
 		"noCursorTelemetry": "این ضبط داده‌ای از نشانگر ندارد",
-		"noCursorTelemetryDescription": "صفحه را با OpenScreen ضبط کنید تا بزرگ‌نمایی بتواند نشانگر را دنبال کند.",
+		"noCursorTelemetryDescription": "صفحه را با BrewTube ضبط کنید تا بزرگ‌نمایی بتواند نشانگر را دنبال کند.",
 		"noUsableTelemetry": "حرکت نشانگر کافی نیست",
 		"noUsableTelemetryDescription": "در این ضبط دادهٔ کافی از حرکت نشانگر وجود ندارد.",
 		"noDwellMoments": "مکث مشخصی در حرکت نشانگر پیدا نشد",

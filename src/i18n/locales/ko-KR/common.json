@@ -41,9 +41,9 @@
 		"zoomOut": "축소",
 		"toggleFullScreen": "전체 화면 전환",
 		"recordingStatus": "녹화 중: {{source}}",
-		"about": "OpenScreen 정보",
+		"about": "BrewTube 정보",
 		"services": "서비스",
-		"hide": "OpenScreen 숨기기",
+		"hide": "BrewTube 숨기기",
 		"hideOthers": "다른 항목 숨기기",
 		"unhide": "모두 보기",
 		"saveDiagnostics": "진단 정보 저장",
@@ -52,16 +52,16 @@
 		"closeNotification": "알림 닫기"
 	},
 	"updates": {
-		"available": "OpenScreen {{latestVersion}} 버전을 사용할 수 있습니다. 현재 버전은 {{currentVersion}}입니다.",
-		"current": "OpenScreen이 최신 버전입니다({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}}을(를) 다운로드했습니다. 다시 시작하여 설치를 완료하세요.",
+		"available": "BrewTube {{latestVersion}} 버전을 사용할 수 있습니다. 현재 버전은 {{currentVersion}}입니다.",
+		"current": "BrewTube가 최신 버전입니다({{currentVersion}}).",
+		"readyToInstall": "BrewTube {{latestVersion}}을(를) 다운로드했습니다. 다시 시작하여 설치를 완료하세요.",
 		"blockedRecording": "업데이트를 설치하기 전에 녹화를 마치세요.",
-		"blockedLocation": "업데이트하기 전에 OpenScreen을 응용 프로그램 폴더로 옮기세요.",
+		"blockedLocation": "업데이트하기 전에 BrewTube를 응용 프로그램 폴더로 옮기세요.",
 		"failed": "업데이트를 확인할 수 없습니다.",
 		"downloadFailed": "업데이트를 다운로드하지 못했습니다."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen이 이 선택을 저장하지 못해 변경되지 않았습니다."
+		"notSaved": "BrewTube가 이 선택을 저장하지 못해 변경되지 않았습니다."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/초",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "카메라 녹화가 불완전할 수 있습니다",
 		"interruptedDescription": "발표자 오버레이가 카메라 녹화를 중단했을 수 있습니다. 끄고 다시 녹화하세요."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "BrewTube에 로그인",
+			"subtitle": "CBPH 계정을 사용하세요.",
+			"email": "이메일",
+			"password": "비밀번호",
+			"submit": "로그인",
+			"working": "로그인 중…",
+			"signedIn": "로그인했습니다. BrewTube를 여는 중…"
+		},
+		"twoFactor": {
+			"title": "본인 확인",
+			"hint": {
+				"totp": "인증 앱의 6자리 코드를 입력하세요.",
+				"email": "이메일로 코드를 받은 다음 여기에 입력하세요.",
+				"recovery": "복구 코드 중 하나를 입력하세요."
+			},
+			"method": {
+				"totp": "인증 앱",
+				"email": "이메일",
+				"recovery": "복구 코드"
+			},
+			"code": "코드",
+			"sendCode": "이메일로 코드 받기",
+			"codeSent": "코드를 보냈습니다. 이메일을 확인하세요.",
+			"verify": "확인",
+			"startAgain": "처음부터 다시"
+		},
+		"errors": {
+			"offline": "BrewTube가 CBPH에 연결하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+			"server": "CBPH가 제대로 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+			"storage": "이 컴퓨터에 로그인 정보를 안전하게 보관할 수 없습니다. 시스템의 보안 저장소를 사용할 수 없습니다."
+		},
+		"account": {
+			"signedInAs": "{{email}}(으)로 로그인됨",
+			"signOut": "로그아웃",
+			"signOutBlocked": {
+				"unsaved": "로그아웃하기 전에 프로젝트를 저장하세요.",
+				"recording": "로그아웃하기 전에 녹화를 중지하세요."
+			}
+		}
 	}
 }

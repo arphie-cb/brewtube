@@ -41,9 +41,9 @@
 		"zoomOut": "Thu nhỏ",
 		"toggleFullScreen": "Bật/tắt toàn màn hình",
 		"recordingStatus": "Đang ghi: {{source}}",
-		"about": "Giới thiệu OpenScreen",
+		"about": "Giới thiệu BrewTube",
 		"services": "Dịch vụ",
-		"hide": "Ẩn OpenScreen",
+		"hide": "Ẩn BrewTube",
 		"hideOthers": "Ẩn ứng dụng khác",
 		"unhide": "Hiển thị tất cả",
 		"saveDiagnostics": "Lưu thông tin chẩn đoán",
@@ -52,16 +52,16 @@
 		"closeNotification": "Đóng thông báo"
 	},
 	"updates": {
-		"available": "Đã có OpenScreen {{latestVersion}}. Bạn đang dùng phiên bản {{currentVersion}}.",
-		"current": "OpenScreen đang ở phiên bản mới nhất ({{currentVersion}}).",
-		"readyToInstall": "Đã tải xuống OpenScreen {{latestVersion}}. Khởi động lại để hoàn tất cài đặt.",
+		"available": "Đã có BrewTube {{latestVersion}}. Bạn đang dùng phiên bản {{currentVersion}}.",
+		"current": "BrewTube đang ở phiên bản mới nhất ({{currentVersion}}).",
+		"readyToInstall": "Đã tải xuống BrewTube {{latestVersion}}. Khởi động lại để hoàn tất cài đặt.",
 		"blockedRecording": "Hãy kết thúc bản ghi trước khi cài đặt bản cập nhật.",
-		"blockedLocation": "Hãy chuyển OpenScreen vào thư mục Applications trước khi cập nhật.",
+		"blockedLocation": "Hãy chuyển BrewTube vào thư mục Applications trước khi cập nhật.",
 		"failed": "Không thể kiểm tra bản cập nhật.",
 		"downloadFailed": "Không thể tải xuống bản cập nhật."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen không thể lưu lựa chọn này nên nó vẫn giữ nguyên."
+		"notSaved": "BrewTube không thể lưu lựa chọn này nên nó vẫn giữ nguyên."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} px/giây",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "Bản ghi camera có thể không đầy đủ",
 		"interruptedDescription": "Lớp phủ người thuyết trình có thể đã làm gián đoạn camera. Hãy tắt và ghi lại."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "Đăng nhập BrewTube",
+			"subtitle": "Dùng tài khoản CBPH của bạn.",
+			"email": "Email",
+			"password": "Mật khẩu",
+			"submit": "Đăng nhập",
+			"working": "Đang đăng nhập…",
+			"signedIn": "Đã đăng nhập. Đang mở BrewTube…"
+		},
+		"twoFactor": {
+			"title": "Xác nhận đó là bạn",
+			"hint": {
+				"totp": "Nhập mã 6 chữ số từ ứng dụng xác thực của bạn.",
+				"email": "Yêu cầu mã qua email, sau đó nhập vào đây.",
+				"recovery": "Nhập một trong các mã khôi phục của bạn."
+			},
+			"method": {
+				"totp": "Ứng dụng xác thực",
+				"email": "Email",
+				"recovery": "Mã khôi phục"
+			},
+			"code": "Mã",
+			"sendCode": "Gửi mã cho tôi",
+			"codeSent": "Đã gửi mã. Hãy kiểm tra email.",
+			"verify": "Xác minh",
+			"startAgain": "Bắt đầu lại"
+		},
+		"errors": {
+			"offline": "BrewTube không kết nối được với CBPH. Hãy kiểm tra kết nối và thử lại.",
+			"server": "CBPH không phản hồi đúng. Hãy thử lại sau giây lát.",
+			"storage": "BrewTube không thể lưu thông tin đăng nhập an toàn trên máy tính này: bộ nhớ bảo mật của hệ thống không khả dụng."
+		},
+		"account": {
+			"signedInAs": "Đã đăng nhập bằng {{email}}",
+			"signOut": "Đăng xuất",
+			"signOutBlocked": {
+				"unsaved": "Hãy lưu dự án trước khi đăng xuất.",
+				"recording": "Hãy dừng ghi trước khi đăng xuất."
+			}
+		}
 	}
 }

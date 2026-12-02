@@ -44,7 +44,7 @@ export async function storeEffectImage(
 	const notAnImage = new Error(`"${sourcePath}" is not a PNG or a JPEG.`);
 	if (!EXTENSIONS.has(path.extname(sourcePath).toLowerCase())) throw notAnImage;
 	const info = await stat(sourcePath).catch(() => null);
-	if (!info?.isFile()) throw new Error(`"${sourcePath}" is not a file OpenScreen can read.`);
+	if (!info?.isFile()) throw new Error(`"${sourcePath}" is not a file BrewTube can read.`);
 	const tooLarge = new Error(
 		`"${sourcePath}" is larger than 32 MB, the most an effect's image may be.`,
 	);

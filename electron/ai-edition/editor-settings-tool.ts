@@ -485,7 +485,7 @@ export const applyStylePresetArgs = z.object({
 });
 
 /** The menu's built-in row: the look a new project has before anything is changed. */
-const FACTORY_PRESET_NAME = "OpenScreen";
+const FACTORY_PRESET_NAME = "BrewTube";
 
 /** The menu's rows, built-in first, as it orders them. */
 function presetRows(presets: StylePreset[]) {

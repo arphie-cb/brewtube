@@ -41,9 +41,9 @@
 		"zoomOut": "Уменьшить",
 		"toggleFullScreen": "Полноэкранный режим",
 		"recordingStatus": "Запись: {{source}}",
-		"about": "О OpenScreen",
+		"about": "О BrewTube",
 		"services": "Сервисы",
-		"hide": "Скрыть OpenScreen",
+		"hide": "Скрыть BrewTube",
 		"hideOthers": "Скрыть остальные",
 		"unhide": "Показать все",
 		"saveDiagnostics": "Сохранить диагностику",
@@ -52,16 +52,16 @@
 		"closeNotification": "Закрыть уведомление"
 	},
 	"updates": {
-		"available": "Доступен OpenScreen {{latestVersion}}. Установлена версия {{currentVersion}}.",
-		"current": "Установлена последняя версия OpenScreen ({{currentVersion}}).",
-		"readyToInstall": "OpenScreen {{latestVersion}} загружен. Перезапустите, чтобы завершить установку.",
+		"available": "Доступен BrewTube {{latestVersion}}. Установлена версия {{currentVersion}}.",
+		"current": "Установлена последняя версия BrewTube ({{currentVersion}}).",
+		"readyToInstall": "BrewTube {{latestVersion}} загружен. Перезапустите, чтобы завершить установку.",
 		"blockedRecording": "Завершите запись перед установкой обновления.",
-		"blockedLocation": "Переместите OpenScreen в папку «Программы» перед обновлением.",
+		"blockedLocation": "Переместите BrewTube в папку «Программы» перед обновлением.",
 		"failed": "Не удалось проверить наличие обновлений.",
 		"downloadFailed": "Не удалось загрузить обновление."
 	},
 	"usagePing": {
-		"notSaved": "OpenScreen не удалось сохранить этот выбор, поэтому он не изменился."
+		"notSaved": "BrewTube не удалось сохранить этот выбор, поэтому он не изменился."
 	},
 	"units": {
 		"pixelsPerSecond": "{{value}} пикс/с",
@@ -80,5 +80,47 @@
 	"presenterOverlay": {
 		"interruptedTitle": "Запись камеры может быть неполной",
 		"interruptedDescription": "Наложение докладчика могло прервать запись камеры. Отключите его и запишите заново."
+	},
+	"cbph": {
+		"signIn": {
+			"title": "Вход в BrewTube",
+			"subtitle": "Используйте свою учётную запись CBPH.",
+			"email": "Эл. почта",
+			"password": "Пароль",
+			"submit": "Войти",
+			"working": "Выполняется вход…",
+			"signedIn": "Вход выполнен. Открываем BrewTube…"
+		},
+		"twoFactor": {
+			"title": "Подтвердите, что это вы",
+			"hint": {
+				"totp": "Введите 6-значный код из приложения-аутентификатора.",
+				"email": "Запросите код по эл. почте и введите его здесь.",
+				"recovery": "Введите один из резервных кодов."
+			},
+			"method": {
+				"totp": "Аутентификатор",
+				"email": "Эл. почта",
+				"recovery": "Резервный код"
+			},
+			"code": "Код",
+			"sendCode": "Отправить код на почту",
+			"codeSent": "Код отправлен. Проверьте почту.",
+			"verify": "Подтвердить",
+			"startAgain": "Начать заново"
+		},
+		"errors": {
+			"offline": "BrewTube не удалось связаться с CBPH. Проверьте подключение и повторите попытку.",
+			"server": "CBPH ответил некорректно. Повторите попытку чуть позже.",
+			"storage": "BrewTube не может безопасно сохранить вход на этом компьютере: защищённое хранилище системы недоступно."
+		},
+		"account": {
+			"signedInAs": "Вы вошли как {{email}}",
+			"signOut": "Выйти",
+			"signOutBlocked": {
+				"unsaved": "Сохраните проект перед выходом.",
+				"recording": "Остановите запись перед выходом."
+			}
+		}
 	}
 }

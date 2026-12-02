@@ -79,6 +79,7 @@ import { type EditorMode, EditorTopBar } from "./v4/EditorTopBar";
 import { type Facet, FloatingInspector } from "./v4/FloatingInspector";
 import { MediaStage } from "./v4/MediaStage";
 import { RecStage } from "./v4/RecStage";
+import { UploadPage } from "./v4/UploadPage";
 import { V4Timeline } from "./v4/V4Timeline";
 
 interface SeekTarget {
@@ -291,6 +292,7 @@ export function NewEditorShell() {
 	// mounted per trigger site.
 	const [editClipTarget, setEditClipTarget] = useState<AxcutClip | null>(null);
 	const [exportOpen, setExportOpen] = useState(false);
+	const [uploadOpen, setUploadOpen] = useState(false);
 	const [unsavedPrompt, setUnsavedPrompt] = useState<{
 		action: "close" | "new" | "open" | "record";
 		resolve: (choice: UnsavedChoice) => void;
@@ -1706,7 +1708,10 @@ export function NewEditorShell() {
 			/>
 			<EditorTopBar
 				mode={mode}
-				onModeChange={setMode}
+				onModeChange={(next) => {
+					setUploadOpen(false);
+					setMode(next);
+				}}
 				projectTitle={project?.title ?? null}
 				dirty={dirty}
 				canExport={hasAsset}
@@ -1720,6 +1725,7 @@ export function NewEditorShell() {
 					newProject: () => void requestProjectDialog("new"),
 					save: () => void handleSave(),
 					export: handleExport,
+					upload: () => setUploadOpen(true),
 					openSettings: handleOpenSettings,
 					renameProject: handleRenameProject,
 					toggleChat: () => setChatOpen((v) => !v),
@@ -1945,6 +1951,7 @@ export function NewEditorShell() {
 				action={unsavedPrompt?.action ?? "new"}
 				onChoose={handleConfirmUnsaved}
 			/>
+			{uploadOpen ? <UploadPage document={document} onClose={() => setUploadOpen(false)} /> : null}
 			<ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} document={document} />
 			<AddAudioLayerDialog
 				open={voiceoverFlow !== null}
