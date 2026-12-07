@@ -37,6 +37,7 @@ function renderPage(
 		loadRecordings: vi.fn(async () => overrides.recordings ?? noRecordings),
 		onBrowse: vi.fn(),
 		onClose: vi.fn(),
+		onDeleteSelected: vi.fn(async (_ids: string[]): Promise<string[]> => []),
 	};
 	render(
 		<I18nProvider>
@@ -59,6 +60,84 @@ describe("SessionsPage", () => {
 		expect(cards[0]).toHaveTextContent("1 file");
 		expect(cards[1]).toHaveTextContent("Checkout demo");
 		expect(cards[1]).toHaveTextContent("3 files");
+	});
+
+	// Scoped to the header: each confirming card has a Delete of its own.
+	function headerDelete() {
+		const header = screen.getByRole("heading", { name: "Sessions" }).parentElement?.parentElement;
+		if (!header) throw new Error("no header");
+		return within(header).getByRole("button", { name: /^Delete/ });
+	}
+
+	it("counts the sessions checked on their cards on the header's Delete", () => {
+		const { onSelect } = renderPage();
+		expect(headerDelete()).toBeDisabled();
+
+		fireEvent.click(screen.getByRole("checkbox", { name: "Login bug" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Checkout demo" }));
+		expect(headerDelete()).toHaveTextContent("Delete (2)");
+		// Checking a card doesn't open its session.
+		expect(onSelect).not.toHaveBeenCalled();
+	});
+
+	it("asks in a popup before deleting the checked sessions", async () => {
+		const { onDeleteSelected, onClose } = renderPage();
+		fireEvent.click(screen.getByRole("checkbox", { name: "Login bug" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Checkout demo" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Login bug" }));
+		fireEvent.click(headerDelete());
+
+		const popup = screen.getByRole("dialog", { name: "Delete 1 session?" });
+		expect(onDeleteSelected).not.toHaveBeenCalled();
+		fireEvent.click(within(popup).getByRole("button", { name: "Delete" }));
+
+		expect(onDeleteSelected).toHaveBeenCalledWith(["s_two"]);
+		await waitFor(() =>
+			expect(screen.queryByRole("dialog", { name: /^Delete/ })).not.toBeInTheDocument(),
+		);
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	it("keeps the sessions when the popup is cancelled or escaped", async () => {
+		const { onDeleteSelected, onClose } = renderPage();
+		fireEvent.click(screen.getByRole("checkbox", { name: "Login bug" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Checkout demo" }));
+
+		fireEvent.click(headerDelete());
+		const popup = screen.getByRole("dialog", { name: "Delete 2 sessions?" });
+		fireEvent.click(within(popup).getByRole("button", { name: "Cancel" }));
+		await waitFor(() => expect(popup).not.toBeInTheDocument());
+
+		// Escape closes only the popup, not the page under it.
+		fireEvent.click(headerDelete());
+		fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+		await waitFor(() =>
+			expect(screen.queryByRole("dialog", { name: /^Delete/ })).not.toBeInTheDocument(),
+		);
+		expect(onClose).not.toHaveBeenCalled();
+		expect(onDeleteSelected).not.toHaveBeenCalled();
+		expect(headerDelete()).toHaveTextContent("Delete (2)");
+	});
+
+	it("leaves the sessions it could not delete checked", async () => {
+		const { onDeleteSelected } = renderPage();
+		onDeleteSelected.mockResolvedValueOnce(["s_one"]);
+		fireEvent.click(screen.getByRole("checkbox", { name: "Login bug" }));
+		fireEvent.click(screen.getByRole("checkbox", { name: "Checkout demo" }));
+		fireEvent.click(headerDelete());
+		fireEvent.click(
+			within(screen.getByRole("dialog", { name: "Delete 2 sessions?" })).getByRole("button", {
+				name: "Delete",
+			}),
+		);
+		await waitFor(() => expect(headerDelete()).toHaveTextContent("Delete (1)"));
+		expect(screen.getByRole("checkbox", { name: "Login bug" })).toBeChecked();
+	});
+
+	it("offers no checkbox on the session open now", () => {
+		renderPage({ activeSessionId: "s_one" });
+		expect(screen.queryByRole("checkbox", { name: "Login bug" })).not.toBeInTheDocument();
+		expect(screen.getByRole("checkbox", { name: "Checkout demo" })).toBeInTheDocument();
 	});
 
 	it("opens a session from its card, and leaves the page", () => {
@@ -96,7 +175,7 @@ describe("SessionsPage", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Delete session: Login bug" }));
 		expect(onDelete).not.toHaveBeenCalled();
 		expect(screen.getByText(/Delete this session\?/)).toBeInTheDocument();
-		fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+		fireEvent.click(within(screen.getByRole("list")).getByRole("button", { name: "Delete" }));
 		await waitFor(() => expect(onDelete).toHaveBeenCalledWith("s_one", "keep"));
 	});
 
@@ -108,7 +187,7 @@ describe("SessionsPage", () => {
 		fireEvent.click(
 			await screen.findByRole("button", { name: /Also move its recordings to the Trash/ }),
 		);
-		fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+		fireEvent.click(within(screen.getByRole("list")).getByRole("button", { name: "Delete" }));
 		await waitFor(() => expect(onDelete).toHaveBeenCalledWith("s_one", "trash"));
 	});
 
@@ -123,12 +202,11 @@ describe("SessionsPage", () => {
 		expect(onDelete).not.toHaveBeenCalled();
 	});
 
-	it("browses for a saved file and goes back to the editor", () => {
+	it("browses for a saved file and stays on the page", () => {
 		const { onBrowse, onClose } = renderPage();
 		fireEvent.click(screen.getByRole("button", { name: /Browse files/ }));
 		expect(onBrowse).toHaveBeenCalledTimes(1);
-		fireEvent.click(screen.getByRole("button", { name: /Back to editor/ }));
-		expect(onClose).toHaveBeenCalledTimes(2);
+		expect(onClose).not.toHaveBeenCalled();
 	});
 
 	// The editor's shortcuts stand down while an aria-modal element is on screen (modalGuard):

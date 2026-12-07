@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AxcutDocument } from "@/lib/ai-edition/schema";
 
@@ -123,10 +123,41 @@ describe("UploadPage, with a video in the editor", () => {
 		});
 
 		await act(async () => cbph.answer({ ok: true, url: "https://hub.example.test/r/1" }));
-		expect(screen.getByRole("status")).toHaveTextContent("upload.uploaded");
-		fireEvent.click(screen.getByRole("button", { name: "upload.openInCbph" }));
+		const done = screen.getByRole("status");
+		expect(done).toHaveTextContent("upload.uploadedTitle");
+		expect(done).toHaveTextContent("upload.uploadedBody");
+		fireEvent.click(within(done).getByRole("button", { name: "upload.viewOnCbph" }));
 		expect(window.electronAPI.openExternalUrl).toHaveBeenCalledWith("https://hub.example.test/r/1");
-		expect(screen.getByRole("button", { name: "upload.submit" })).toBeDisabled();
+	});
+
+	// BrewTube: once the video is up, the form has done its job: only the notice and Close are left.
+	it("shows only the uploaded notice and Close once the upload is done", async () => {
+		const onClose = vi.fn();
+		render(<UploadPage document={editorDocument()} onClose={onClose} />);
+		fireEvent.click(screen.getByRole("button", { name: "upload.submit" }));
+		await act(async () => exportJob.finish("/rec/take-1.mp4"));
+		await act(async () => cbph.answer({ ok: true, url: "https://hub.example.test/r/1" }));
+
+		expect(screen.getByRole("status")).toHaveTextContent("upload.uploadedTitle");
+		expect(screen.queryByTestId("upload-editor-video")).not.toBeInTheDocument();
+		expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "upload.submit" })).not.toBeInTheDocument();
+		expect(screen.queryByText("upload.subtitle")).not.toBeInTheDocument();
+
+		// The footer's Close, by its text: the dialog's corner ✕ carries the same name.
+		fireEvent.click(screen.getByText("actions.close", { selector: "button" }));
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
+	it("says where to find the video when CBPH sends no link, and offers no button", async () => {
+		render(<UploadPage document={editorDocument()} onClose={noop} />);
+		fireEvent.click(screen.getByRole("button", { name: "upload.submit" }));
+		await act(async () => exportJob.finish("/rec/take-1.mp4"));
+		await act(async () => cbph.answer({ ok: true, url: null }));
+		const done = screen.getByRole("status");
+		expect(done).toHaveTextContent("upload.uploadedTitle");
+		expect(done).toHaveTextContent("upload.uploadedBodyNoLink");
+		expect(within(done).queryByRole("button")).not.toBeInTheDocument();
 	});
 
 	it("retries a failed upload with the same file and key, without exporting again", async () => {

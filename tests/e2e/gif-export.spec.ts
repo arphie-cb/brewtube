@@ -152,12 +152,14 @@ async function exportFromLoadedVideo(
 		await editorWindow.reload();
 		await editorWindow.waitForLoadState("domcontentloaded");
 
-		// Top bar: the Export control is disabled until the seeded recording has been
-		// imported into the project, so waiting for it to be enabled doubles as the
-		// "editor finished loading" gate. `exact` keeps it off the dialog's own
+		// Export is the first row of the top bar's Options menu (BrewTube). It stays
+		// aria-disabled until the seeded recording has been imported into the project, so
+		// waiting for it to clear doubles as the "editor finished loading" gate; the open
+		// menu re-renders as the project loads. `exact` keeps it off the dialog's own
 		// "Export MP4" / "Export GIF" button.
-		const openExport = editorWindow.getByRole("button", { name: "Export", exact: true });
-		await expect(openExport).toBeEnabled({ timeout: 30_000 });
+		await editorWindow.getByRole("button", { name: "Options", exact: true }).click();
+		const openExport = editorWindow.getByRole("menuitem", { name: "Export", exact: true });
+		await expect(openExport).not.toHaveAttribute("aria-disabled", "true", { timeout: 30_000 });
 		await openExport.click();
 
 		const dialog = editorWindow.getByRole("dialog");

@@ -92,6 +92,7 @@
 		"openProject": "Projekt öffnen",
 		"newProject": "Neues Projekt",
 		"saveProject": "Projekt speichern",
+		"options": "Optionen",
 		"unsaved": "Nicht gespeichert",
 		"saved": "Gespeichert",
 		"switchToLightTheme": "Zum hellen Design wechseln",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Sprache ändern",
 		"editorMode": "Editor-Modus",
 		"modes": {
+			"open": "Öffnen",
 			"media": "Medien",
 			"edit": "Schnitt",
 			"rec": "Aufnahme"
@@ -512,8 +514,10 @@
 		"description": "Beschreibung",
 		"descriptionPlaceholder": "Was ist passiert, und wie lässt es sich wiederholen?",
 		"uploading": "Wird zu CBPH hochgeladen…",
-		"uploaded": "Zu CBPH hochgeladen.",
-		"openInCbph": "In CBPH öffnen",
+		"uploadedTitle": "Zu CBPH hochgeladen",
+		"uploadedBody": "Dein Video ist bereit zum Ansehen und Teilen.",
+		"uploadedBodyNoLink": "Dein Video ist bereit. Du findest es auf CBPH bei deinen anderen Uploads.",
+		"viewOnCbph": "Auf CBPH ansehen",
 		"uploadFailed": "CBPH hat das Video nicht angenommen: {{message}}",
 		"signedOut": "Deine CBPH-Anmeldung ist abgelaufen. Melde dich erneut an und lade dann hoch.",
 		"offline": "CBPH ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Projekte",
-		"back": "Zurück zum Editor",
 		"empty": "Noch keine Projekte. Nimm ein Video auf oder importiere eines, um zu beginnen.",
 		"current": "Gerade geöffnet",
 		"oneFile": "1 Datei",
-		"fileCount": "{{count}} Dateien"
+		"fileCount": "{{count}} Dateien",
+		"deleteSelectedTitle": "{{count}} Sitzungen löschen?",
+		"deleteSelectedTitleOne": "1 Sitzung löschen?",
+		"deleteSelectedBody": "Dies kann nicht rückgängig gemacht werden. Ihre Aufnahmen bleiben erhalten."
 	}
 }

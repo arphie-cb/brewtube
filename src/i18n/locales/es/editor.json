@@ -92,6 +92,7 @@
 		"openProject": "Abrir proyecto",
 		"newProject": "Nuevo proyecto",
 		"saveProject": "Guardar proyecto",
+		"options": "Opciones",
 		"unsaved": "Sin guardar",
 		"saved": "Guardado",
 		"switchToLightTheme": "Cambiar a tema claro",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Cambiar idioma",
 		"editorMode": "Modo del editor",
 		"modes": {
+			"open": "Abrir",
 			"media": "Multimedia",
 			"edit": "Editar",
 			"rec": "Grabar"
@@ -512,8 +514,10 @@
 		"description": "Descripción",
 		"descriptionPlaceholder": "Qué pasó y cómo reproducirlo.",
 		"uploading": "Subiendo a CBPH…",
-		"uploaded": "Subido a CBPH.",
-		"openInCbph": "Abrir en CBPH",
+		"uploadedTitle": "Subido a CBPH",
+		"uploadedBody": "Tu vídeo está listo para ver y compartir.",
+		"uploadedBodyNoLink": "Tu vídeo está listo. Lo encontrarás en CBPH con tus otras subidas.",
+		"viewOnCbph": "Ver en CBPH",
 		"uploadFailed": "CBPH no aceptó el vídeo: {{message}}",
 		"signedOut": "Tu sesión de CBPH ha terminado. Vuelve a iniciar sesión y luego sube el vídeo.",
 		"offline": "No se pudo conectar con CBPH. Revisa tu conexión e inténtalo de nuevo.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Proyectos",
-		"back": "Volver al editor",
 		"empty": "Aún no hay proyectos. Graba o importa un vídeo para empezar uno.",
 		"current": "Abierto ahora",
 		"oneFile": "1 archivo",
-		"fileCount": "{{count}} archivos"
+		"fileCount": "{{count}} archivos",
+		"deleteSelectedTitle": "¿Eliminar {{count}} sesiones?",
+		"deleteSelectedTitleOne": "¿Eliminar 1 sesión?",
+		"deleteSelectedBody": "Esta acción no se puede deshacer. Sus grabaciones se conservan."
 	}
 }

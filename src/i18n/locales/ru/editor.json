@@ -92,6 +92,7 @@
 		"openProject": "Открыть проект",
 		"newProject": "Новый проект",
 		"saveProject": "Сохранить проект",
+		"options": "Параметры",
 		"unsaved": "Не сохранено",
 		"saved": "Сохранено",
 		"switchToLightTheme": "Переключить на светлую тему",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Сменить язык",
 		"editorMode": "Режим редактора",
 		"modes": {
+			"open": "Открыть",
 			"media": "Медиа",
 			"edit": "Редактирование",
 			"rec": "Запись"
@@ -512,8 +514,10 @@
 		"description": "Описание",
 		"descriptionPlaceholder": "Что произошло и как это повторить.",
 		"uploading": "Загрузка в CBPH…",
-		"uploaded": "Загружено в CBPH.",
-		"openInCbph": "Открыть в CBPH",
+		"uploadedTitle": "Загружено в CBPH",
+		"uploadedBody": "Видео готово к просмотру и отправке.",
+		"uploadedBodyNoLink": "Видео готово. Оно в CBPH вместе с другими вашими загрузками.",
+		"viewOnCbph": "Открыть в CBPH",
 		"uploadFailed": "CBPH не принял видео: {{message}}",
 		"signedOut": "Ваш вход в CBPH истёк. Войдите снова, затем загрузите видео.",
 		"offline": "Не удалось связаться с CBPH. Проверьте подключение и повторите попытку.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Проекты",
-		"back": "Назад в редактор",
 		"empty": "Проектов пока нет. Запишите или импортируйте видео, чтобы начать.",
 		"current": "Открыт сейчас",
 		"oneFile": "1 файл",
-		"fileCount": "Файлов: {{count}}"
+		"fileCount": "Файлов: {{count}}",
+		"deleteSelectedTitle": "Удалить сеансы ({{count}})?",
+		"deleteSelectedTitleOne": "Удалить 1 сеанс?",
+		"deleteSelectedBody": "Это действие нельзя отменить. Записи сохранятся."
 	}
 }

@@ -115,6 +115,7 @@
 			"storage": "BrewTube kann deine Anmeldung auf diesem Computer nicht sicher speichern: Der sichere Speicher des Systems ist nicht verfügbar."
 		},
 		"account": {
+			"title": "Konto",
 			"signedInAs": "Angemeldet als {{email}}",
 			"signOut": "Abmelden",
 			"signOutBlocked": {

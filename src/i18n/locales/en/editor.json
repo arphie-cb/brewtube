@@ -92,6 +92,7 @@
 		"openProject": "Open session",
 		"newProject": "New session",
 		"saveProject": "Save session",
+		"options": "Options",
 		"unsaved": "Unsaved",
 		"saved": "Saved",
 		"switchToLightTheme": "Switch to light theme",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Change language",
 		"editorMode": "Editor mode",
 		"modes": {
+			"open": "Open",
 			"media": "Media",
 			"edit": "Edit",
 			"rec": "Record"
@@ -512,8 +514,10 @@
 		"description": "Description",
 		"descriptionPlaceholder": "What happened, and how to make it happen again.",
 		"uploading": "Uploading to CBPH…",
-		"uploaded": "Uploaded to CBPH.",
-		"openInCbph": "Open in CBPH",
+		"uploadedTitle": "Uploaded to CBPH",
+		"uploadedBody": "Your video is ready to watch and share.",
+		"uploadedBodyNoLink": "Your video is ready. Find it on CBPH with your other uploads.",
+		"viewOnCbph": "View on CBPH",
 		"uploadFailed": "CBPH didn't take the video: {{message}}",
 		"signedOut": "Your CBPH sign-in has ended. Sign in again, then upload.",
 		"offline": "Couldn't reach CBPH. Check your connection and try again.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Sessions",
-		"back": "Back to editor",
 		"empty": "No sessions yet. Record or import a video to start one.",
 		"current": "Open now",
 		"oneFile": "1 file",
-		"fileCount": "{{count}} files"
+		"fileCount": "{{count}} files",
+		"deleteSelectedTitle": "Delete {{count}} sessions?",
+		"deleteSelectedTitleOne": "Delete 1 session?",
+		"deleteSelectedBody": "This can't be undone. Their recordings are kept."
 	}
 }

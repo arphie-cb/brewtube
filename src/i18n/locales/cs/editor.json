@@ -92,6 +92,7 @@
 		"openProject": "Otevřít projekt",
 		"newProject": "Nový projekt",
 		"saveProject": "Uložit projekt",
+		"options": "Možnosti",
 		"unsaved": "Neuloženo",
 		"saved": "Uloženo",
 		"switchToLightTheme": "Přepnout na světlý motiv",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Změnit jazyk",
 		"editorMode": "Režim editoru",
 		"modes": {
+			"open": "Otevřít",
 			"media": "Média",
 			"edit": "Upravit",
 			"rec": "Nahrávání"
@@ -512,8 +514,10 @@
 		"description": "Popis",
 		"descriptionPlaceholder": "Co se stalo a jak to zopakovat.",
 		"uploading": "Nahrávání do CBPH…",
-		"uploaded": "Nahráno do CBPH.",
-		"openInCbph": "Otevřít v CBPH",
+		"uploadedTitle": "Nahráno do CBPH",
+		"uploadedBody": "Video je připravené ke zhlédnutí a sdílení.",
+		"uploadedBodyNoLink": "Video je připravené. Najdete ho na CBPH mezi ostatními nahranými soubory.",
+		"viewOnCbph": "Zobrazit na CBPH",
 		"uploadFailed": "CBPH video nepřijal: {{message}}",
 		"signedOut": "Vaše přihlášení do CBPH skončilo. Přihlaste se znovu a pak nahrajte.",
 		"offline": "Nepodařilo se spojit s CBPH. Zkontrolujte připojení a zkuste to znovu.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Projekty",
-		"back": "Zpět do editoru",
 		"empty": "Zatím žádné projekty. Nahrajte nebo importujte video a začněte.",
 		"current": "Právě otevřeno",
 		"oneFile": "1 soubor",
-		"fileCount": "Souborů: {{count}}"
+		"fileCount": "Souborů: {{count}}",
+		"deleteSelectedTitle": "Smazat {{count}} relací?",
+		"deleteSelectedTitleOne": "Smazat 1 relaci?",
+		"deleteSelectedBody": "Tuto akci nelze vrátit zpět. Jejich nahrávky zůstanou zachovány."
 	}
 }

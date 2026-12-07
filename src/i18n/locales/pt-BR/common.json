@@ -115,6 +115,7 @@
 			"storage": "O BrewTube não consegue guardar seu login com segurança neste computador: o armazenamento seguro do sistema não está disponível."
 		},
 		"account": {
+			"title": "Conta",
 			"signedInAs": "Conectado como {{email}}",
 			"signOut": "Sair",
 			"signOutBlocked": {

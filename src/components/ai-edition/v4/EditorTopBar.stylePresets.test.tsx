@@ -27,6 +27,7 @@ type Fn = (...args: unknown[]) => unknown;
 
 const state = vi.hoisted(() => ({
 	platform: "darwin" as string,
+	hasDocument: true,
 	settings: null as EditorSettingsSnapshot | null,
 	set: null as unknown as Mock<Fn>,
 	presets: {
@@ -55,7 +56,7 @@ vi.mock("@/utils/platformUtils", () => ({
 vi.mock("@/lib/ai-edition/store/useEditorSettings", () => ({
 	useEditorSettings: () => ({
 		settings: state.settings,
-		hasDocument: true,
+		hasDocument: state.hasDocument,
 		set: state.set,
 		setLive: vi.fn(),
 		commit: vi.fn(async () => undefined),
@@ -101,8 +102,7 @@ function renderPane() {
 					<EditorTopBar
 						mode="edit"
 						onModeChange={noop}
-						projectTitle="Project"
-						dirty={false}
+						sessionsOpen={false}
 						canExport={false}
 						canUndo={false}
 						canRedo={false}
@@ -141,6 +141,7 @@ function openRowActions(name: string) {
 }
 
 beforeEach(() => {
+	state.hasDocument = true;
 	localStorage.clear();
 	state.platform = "darwin";
 	state.settings = DEFAULT_EDITOR_SETTINGS;
@@ -160,6 +161,25 @@ afterEach(() => {
 });
 
 describe("Presets menu in the editor top bar", () => {
+	// BrewTube: an icon with a tooltip, like Save; the word is its name, not its text.
+	it("shows only an icon, named Presets", () => {
+		renderPane();
+		const trigger = screen.getByRole("button", { name: "Presets" });
+		expect(trigger).toHaveTextContent("");
+		expect(trigger.querySelector("svg")).not.toBeNull();
+	});
+
+	it("does nothing with no project, yet stays reachable for its tooltip", async () => {
+		state.hasDocument = false;
+		renderPane();
+		const trigger = screen.getByRole("button", { name: "Presets" });
+		expect(trigger).toHaveAttribute("aria-disabled", "true");
+		expect(trigger).not.toBeDisabled();
+		fireEvent.click(trigger);
+		expect(screen.queryByRole("menu", { name: "Style presets" })).not.toBeInTheDocument();
+		expect(state.presets.list).not.toHaveBeenCalled();
+	});
+
 	it("lists the built-in preset first, then the saved ones", async () => {
 		renderPane();
 		const menu = await openMenu();

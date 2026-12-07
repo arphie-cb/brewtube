@@ -2,8 +2,8 @@ import {
 	ChevronDown,
 	CircleArrowDown,
 	Download,
-	FolderOpen,
-	FolderPlus,
+	Ellipsis,
+	FilePlus,
 	Info,
 	Keyboard,
 	Languages,
@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logoMark from "@/assets/brewtube-mark.png";
-import { AccountMenuRows } from "@/components/cbph/AccountMenuRows";
+import { AccountMenu } from "@/components/cbph/AccountMenu";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useI18n, useScopedT } from "@/contexts/I18nContext";
 import { useShortcuts } from "@/contexts/ShortcutsContext";
@@ -27,7 +27,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useUpdateBadge } from "@/hooks/useUpdateBadge";
 import { getAvailableLocales, getLocaleName } from "@/i18n/loader";
 import { moveMenuFocus } from "@/lib/menuKeyboard";
-import { formatFirstFixedBinding } from "@/lib/shortcuts";
+import { formatBinding, formatFirstFixedBinding } from "@/lib/shortcuts";
 import { StylePresetsMenu } from "../StylePresetsMenu";
 import styles from "./EditorShellV4.module.css";
 
@@ -53,8 +53,8 @@ export interface TopBarActions {
 interface EditorTopBarProps {
 	mode: EditorMode;
 	onModeChange: (mode: EditorMode) => void;
-	projectTitle: string | null;
-	dirty: boolean;
+	/** BrewTube: the Sessions page is up, so the Open tab, not a mode, is the selected one. */
+	sessionsOpen: boolean;
 	canExport: boolean;
 	canUndo: boolean;
 	canRedo: boolean;
@@ -70,8 +70,9 @@ function applyUpdate() {
 	});
 }
 
+// BrewTube: no Media tab, only Open, Edit and Record. The Media stage is still in the shell,
+// just not reachable from here. Open is not a mode: it is Open session, the Sessions page.
 const MODES: Array<{ id: EditorMode; labelKey: string }> = [
-	{ id: "media", labelKey: "topbar.modes.media" },
 	{ id: "edit", labelKey: "topbar.modes.edit" },
 	{ id: "rec", labelKey: "topbar.modes.rec" },
 ];
@@ -79,8 +80,7 @@ const MODES: Array<{ id: EditorMode; labelKey: string }> = [
 export function EditorTopBar({
 	mode,
 	onModeChange,
-	projectTitle,
-	dirty,
+	sessionsOpen,
 	canExport,
 	canUndo,
 	canRedo,
@@ -91,7 +91,6 @@ export function EditorTopBar({
 	const tShortcuts = useScopedT("shortcuts");
 	const tCommon = useScopedT("common");
 	const { isMac } = useShortcuts();
-	const savedLabel = dirty ? t("topbar.unsaved") : t("topbar.saved");
 	const updateBadge = useUpdateBadge();
 
 	// ponytail: the left side panel only renders in "edit" mode (see
@@ -120,27 +119,70 @@ export function EditorTopBar({
 					</>
 				) : null}
 			</span>
-			<AppMenu actions={actions} />
-			<span className={styles.sep} aria-hidden />
-			<span className={styles.projectSlot}>
-				<ProjectNameField title={projectTitle} onRename={actions.renameProject} />
-				{/* The saved state, as one dot right after the name it is about. Mounted with no
-				    project too, hidden, so loading one moves nothing. Save itself is in the
-				    OpenScreen menu, and on Ctrl+S. */}
-				<Tooltip content={savedLabel} open={!projectTitle ? false : undefined}>
-					<span className={styles.saveDot} data-dirty={dirty} data-hidden={!projectTitle}>
-						<span className="sr-only">{savedLabel}</span>
-					</span>
-				</Tooltip>
+			{/* BrewTube: the brand is only a logo. The menu it used to open hangs off the Options
+			    button after Save. */}
+			<span className={styles.brand}>
+				<img src={logoMark} alt="" draggable={false} />
+				<span className={styles.name}>BrewTube</span>
 			</span>
+			<span className={styles.sep} aria-hidden />
+			{/* BrewTube: New and Save are icons in the bar, not rows in the Options menu (Open is
+			    the Open tab). Ctrl+N / Ctrl+S reach the same actions. */}
+			<Tooltip
+				content={t("topbar.newProject")}
+				shortcut={formatBinding({ key: "n", ctrl: true }, isMac)}
+			>
+				<button
+					type="button"
+					className={styles.iconBtn}
+					aria-label={t("topbar.newProject")}
+					onClick={actions.newProject}
+				>
+					<FilePlus size={16} />
+				</button>
+			</Tooltip>
+			<Tooltip
+				content={t("topbar.saveProject")}
+				shortcut={formatBinding({ key: "s", ctrl: true }, isMac)}
+			>
+				<button
+					type="button"
+					className={styles.iconBtn}
+					aria-label={t("topbar.saveProject")}
+					onClick={actions.save}
+				>
+					<Save size={16} />
+				</button>
+			</Tooltip>
+			{/* BrewTube: Upload sits with New and Save, the session's own actions. */}
+			<Tooltip content={t("topbar.upload")}>
+				<button
+					type="button"
+					className={styles.iconBtn}
+					aria-label={t("topbar.upload")}
+					onClick={actions.upload}
+				>
+					<Upload size={16} />
+				</button>
+			</Tooltip>
+			<AppMenu actions={actions} canExport={canExport} />
 
 			<div className={styles.modeSwitch} role="tablist" aria-label={t("topbar.editorMode")}>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={sessionsOpen}
+					data-label={t("topbar.modes.open")}
+					onClick={actions.openProject}
+				>
+					<span className={styles.modeLabel}>{t("topbar.modes.open")}</span>
+				</button>
 				{MODES.map((m) => (
 					<button
 						key={m.id}
 						type="button"
 						role="tab"
-						aria-selected={mode === m.id}
+						aria-selected={!sessionsOpen && mode === m.id}
 						// Feeds the hidden bold copy that reserves the selected width — see
 						// .modeSwitch button::before.
 						data-label={t(m.labelKey)}
@@ -200,85 +242,9 @@ export function EditorTopBar({
 					</button>
 				</Tooltip>
 			) : null}
-			<button
-				type="button"
-				className={styles.uploadBtn}
-				aria-label={t("topbar.upload")}
-				onClick={actions.upload}
-			>
-				<Upload size={15} />
-				<span className={styles.uploadLabel}>{t("topbar.upload")}</span>
-			</button>
-			<button
-				type="button"
-				className={styles.exportBtn}
-				aria-label={t("topbar.export")}
-				onClick={actions.export}
-				disabled={!canExport}
-			>
-				<Download size={15} />
-				<span className={styles.exportLabel}>{t("topbar.export")}</span>
-			</button>
+			{/* BrewTube: the CBPH account, at the right end of the bar. */}
+			<AccountMenu />
 		</header>
-	);
-}
-
-function ProjectNameField({
-	title,
-	onRename,
-}: {
-	title: string | null;
-	onRename: (title: string) => void;
-}) {
-	const t = useScopedT("editor");
-	const [editing, setEditing] = useState(false);
-	const [draft, setDraft] = useState(title ?? "");
-
-	const startEditing = () => {
-		setDraft(title ?? "");
-		setEditing(true);
-	};
-
-	const commit = () => {
-		setEditing(false);
-		const next = draft.trim();
-		if (next) onRename(next);
-	};
-
-	if (editing) {
-		return (
-			<input
-				className={styles.projectNameInput}
-				autoFocus
-				value={draft}
-				onFocus={(e) => e.currentTarget.select()}
-				onChange={(e) => setDraft(e.target.value)}
-				onBlur={commit}
-				onKeyDown={(e) => {
-					if (e.key === "Enter") {
-						e.preventDefault();
-						commit();
-					} else if (e.key === "Escape") {
-						setEditing(false);
-					}
-				}}
-			/>
-		);
-	}
-
-	return (
-		<button
-			type="button"
-			className={`${styles.ghostBtn} ${styles.projectNameBtn}`}
-			aria-label={t("topbar.renameProject")}
-			// The label is truncated to keep the slot fixed, so the full name has to
-			// stay reachable on hover.
-			title={title ?? undefined}
-			disabled={!title}
-			onClick={startEditing}
-		>
-			<span className={styles.projectNameLabel}>{title ?? t("topbar.noProject")}</span>
-		</button>
 	);
 }
 
@@ -314,7 +280,7 @@ async function readUpdateVeto(cancelled: () => boolean, apply: (allowed: boolean
 	}
 }
 
-function AppMenu({ actions }: { actions: TopBarActions }) {
+function AppMenu({ actions, canExport }: { actions: TopBarActions; canExport: boolean }) {
 	const tCommon = useScopedT("common");
 	const tEditor = useScopedT("editor");
 	const tShortcuts = useScopedT("shortcuts");
@@ -406,52 +372,34 @@ function AppMenu({ actions }: { actions: TopBarActions }) {
 
 	return (
 		<div ref={ref} className={styles.appMenuAnchor}>
-			<button
-				ref={triggerRef}
-				type="button"
-				className={`${styles.brand} ${styles.brandBtn}`}
-				aria-haspopup="menu"
-				aria-expanded={open}
-				aria-label="BrewTube"
-				onClick={() => setOpen((v) => !v)}
-			>
-				{/* Decorative: the wordmark beside it already names the app — and, being the
-				    button's only text, is also its accessible name. */}
-				<img src={logoMark} alt="" draggable={false} />
-				<span className={styles.name}>BrewTube</span>
-				<ChevronDown size={13} className={styles.brandChevron} aria-hidden />
-			</button>
+			{/* No tooltip while open: it would sit on top of the menu it names. */}
+			<Tooltip content={tEditor("topbar.options")} open={open ? false : undefined}>
+				<button
+					ref={triggerRef}
+					type="button"
+					className={`${styles.iconBtn}${open ? ` ${styles.on}` : ""}`}
+					aria-haspopup="menu"
+					aria-expanded={open}
+					aria-label={tEditor("topbar.options")}
+					onClick={() => setOpen((v) => !v)}
+				>
+					<Ellipsis size={17} />
+				</button>
+			</Tooltip>
 			{open ? (
 				<div ref={menuRef} className={styles.appMenu} role="menu" onKeyDown={moveMenuFocus}>
-					{/* The file actions that used to be three icons in the bar. Their labels are the
-					    keys those icons carried as tooltips; Ctrl+N / Ctrl+O / Ctrl+S still reach them
-					    through the native menu's accelerators. */}
+					{/* BrewTube: Export lives here, not as a button in the bar. `aria-disabled`, not
+					    `disabled`, with nothing to export: a disabled button takes no focus, so the
+					    arrow keys would stall on it. */}
 					<button
 						type="button"
 						role="menuitem"
 						className={styles.appMenuRow}
-						onClick={run(actions.newProject)}
+						aria-disabled={!canExport || undefined}
+						onClick={canExport ? run(actions.export) : undefined}
 					>
-						<FolderPlus size={15} />
-						{tEditor("topbar.newProject")}
-					</button>
-					<button
-						type="button"
-						role="menuitem"
-						className={styles.appMenuRow}
-						onClick={run(actions.openProject)}
-					>
-						<FolderOpen size={15} />
-						{tEditor("topbar.openProject")}
-					</button>
-					<button
-						type="button"
-						role="menuitem"
-						className={styles.appMenuRow}
-						onClick={run(actions.save)}
-					>
-						<Save size={15} />
-						{tEditor("topbar.saveProject")}
+						<Download size={15} />
+						{tEditor("topbar.export")}
 					</button>
 					<div className={styles.appMenuSep} aria-hidden />
 					<button
@@ -545,7 +493,6 @@ function AppMenu({ actions }: { actions: TopBarActions }) {
 						{tCommon("actions.about")}
 						{version ? <span className={styles.appMenuVersion}>{version}</span> : null}
 					</button>
-					<AccountMenuRows onDone={() => setOpen(false)} />
 				</div>
 			) : null}
 		</div>

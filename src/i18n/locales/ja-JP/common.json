@@ -115,6 +115,7 @@
 			"storage": "このコンピューターではサインイン情報を安全に保存できません。システムの安全なストレージを利用できません。"
 		},
 		"account": {
+			"title": "アカウント",
 			"signedInAs": "{{email}} としてサインイン中",
 			"signOut": "サインアウト",
 			"signOutBlocked": {

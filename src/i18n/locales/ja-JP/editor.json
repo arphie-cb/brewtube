@@ -92,6 +92,7 @@
 		"openProject": "プロジェクトを開く",
 		"newProject": "新規プロジェクト",
 		"saveProject": "プロジェクトを保存",
+		"options": "オプション",
 		"unsaved": "未保存",
 		"saved": "保存済み",
 		"switchToLightTheme": "ライトテーマに切り替え",
@@ -104,6 +105,7 @@
 		"changeLanguage": "言語を変更",
 		"editorMode": "エディターモード",
 		"modes": {
+			"open": "開く",
 			"media": "メディア",
 			"edit": "編集",
 			"rec": "録画"
@@ -512,8 +514,10 @@
 		"description": "説明",
 		"descriptionPlaceholder": "何が起きたか、どうすれば再現できるか。",
 		"uploading": "CBPH にアップロード中…",
-		"uploaded": "CBPH にアップロードしました。",
-		"openInCbph": "CBPH で開く",
+		"uploadedTitle": "CBPH にアップロードしました",
+		"uploadedBody": "動画を視聴・共有できるようになりました。",
+		"uploadedBodyNoLink": "動画の準備ができました。CBPH のほかのアップロードと一緒に表示されます。",
+		"viewOnCbph": "CBPH で見る",
 		"uploadFailed": "CBPH が動画を受け付けませんでした: {{message}}",
 		"signedOut": "CBPH のサインインが切れました。もう一度サインインしてからアップロードしてください。",
 		"offline": "CBPH に接続できませんでした。接続を確認して、もう一度お試しください。",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "プロジェクト",
-		"back": "エディターに戻る",
 		"empty": "プロジェクトはまだありません。動画を録画するか読み込んで始めましょう。",
 		"current": "開いています",
 		"oneFile": "1 ファイル",
-		"fileCount": "{{count}} ファイル"
+		"fileCount": "{{count}} ファイル",
+		"deleteSelectedTitle": "{{count}} 件のセッションを削除しますか？",
+		"deleteSelectedTitleOne": "1 件のセッションを削除しますか？",
+		"deleteSelectedBody": "この操作は元に戻せません。録画は保持されます。"
 	}
 }

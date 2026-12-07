@@ -54,7 +54,11 @@ interface Window {
 		switchToEditor: () => Promise<void>;
 		switchToHud: () => Promise<void>;
 		/** `sessionId`: the editor session the take joins (BrewTube); a new one when absent. */
-		startNewRecording: (sessionId?: string) => Promise<{ success: boolean; error?: string }>;
+		/** Over to the HUD. It starts the take by itself unless `autoStart` is false. */
+		startNewRecording: (
+			sessionId?: string,
+			options?: { autoStart?: boolean },
+		) => Promise<{ success: boolean; error?: string }>;
 		/** The session the next take joins, once: the editor takes it as it opens. */
 		takeRecordingTarget: () => Promise<string | null>;
 		openSourceSelector: () => Promise<{

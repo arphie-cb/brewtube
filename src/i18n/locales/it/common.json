@@ -115,6 +115,7 @@
 			"storage": "BrewTube non può conservare il tuo accesso in modo sicuro su questo computer: l’archivio sicuro del sistema non è disponibile."
 		},
 		"account": {
+			"title": "Account",
 			"signedInAs": "Accesso effettuato come {{email}}",
 			"signOut": "Esci",
 			"signOutBlocked": {

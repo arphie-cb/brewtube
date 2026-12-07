@@ -2662,13 +2662,15 @@ export function registerIpcHandlers(
 		return { success: true };
 	});
 
-	/** The editor's Record button: over to the HUD, which starts the take by itself. */
-	function startNewRecording(sessionId?: unknown) {
+	/** The editor's Record button: over to the HUD, which starts the take by itself.
+	 *  BrewTube: the Record tab passes `autoStart: false`, and the HUD just waits. */
+	function startNewRecording(sessionId?: unknown, autoStart = true) {
 		assertWindowsUpdateIdle();
 		// BrewTube: the take joins the session open in the editor, not a new one.
 		recordingTargetSessionId =
 			typeof sessionId === "string" && SESSION_ID.test(sessionId) ? sessionId : null;
 		_switchToHud?.();
+		if (!autoStart) return;
 		const hudWindow = getMainWindow();
 		if (hudWindow && !hudWindow.isDestroyed()) {
 			const sendAutoStart = () => hudWindow.webContents.send("hud-auto-start-recording");
@@ -2679,8 +2681,8 @@ export function registerIpcHandlers(
 			}
 		}
 	}
-	ipcMain.handle("start-new-recording", (_event, sessionId?: unknown) => {
-		startNewRecording(sessionId);
+	ipcMain.handle("start-new-recording", (_event, sessionId?: unknown, autoStart?: unknown) => {
+		startNewRecording(sessionId, autoStart !== false);
 		return { success: true };
 	});
 	// BrewTube: the editor takes the target once as it opens, whether a take came back or not,

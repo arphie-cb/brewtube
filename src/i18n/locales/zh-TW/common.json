@@ -115,6 +115,7 @@
 			"storage": "BrewTube 無法在這台電腦上安全保存你的登入資訊：系統的安全儲存空間無法使用。"
 		},
 		"account": {
+			"title": "帳戶",
 			"signedInAs": "已登入為 {{email}}",
 			"signOut": "登出",
 			"signOutBlocked": {

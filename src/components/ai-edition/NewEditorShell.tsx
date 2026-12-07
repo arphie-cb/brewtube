@@ -389,7 +389,16 @@ export function NewEditorShell() {
 	const projectRequestPendingRef = useRef(false);
 	const requestProjectDialog = useCallback(
 		async (action: "new" | "open") => {
-			if (projectRequestPendingRef.current || isModalOpen()) return;
+			if (projectRequestPendingRef.current) return;
+			// BrewTube: the Sessions page is aria-modal, to keep the editor's shortcuts off the
+			// timeline under it, but the top bar above it stays usable. So it is no reason to
+			// refuse: New session closes it, and Open session is already on screen.
+			const sessionsPage = window.document.querySelector("[data-sessions-page]");
+			const otherModal = Array.from(window.document.querySelectorAll('[aria-modal="true"]')).some(
+				(el) => el !== sessionsPage,
+			);
+			if (otherModal || (sessionsPage && action === "open")) return;
+			if (sessionsPage) setOpenProjectOpen(false);
 			projectRequestPendingRef.current = true;
 			try {
 				if ((await promptUnsaved(action)) === "cancel") return;
@@ -410,15 +419,11 @@ export function NewEditorShell() {
 	const visibleClips = useMemo(() => (document ? resolveVisibleClips(document) : []), [document]);
 	const hasProject = Boolean(document);
 	const hasAsset = projectId !== null && (document?.assets.length ?? 0) > 0;
-	const project = document?.project
-		? {
-				id: document.project.id,
-				title: document.project.title,
-				updatedAt: new Date().toISOString(),
-			}
-		: null;
 
-	// refresh project list when the Open Project modal is open
+	// refresh project list when the Open Project modal is open, and again when the open session
+	// changes under it (BrewTube: Browse files keeps the Sessions page up, so a file it opens has
+	// to appear in the grid).
+	// biome-ignore lint/correctness/useExhaustiveDependencies: projectId is a refresh trigger, not read
 	useEffect(() => {
 		if (!openProjectOpen) return;
 		void (async () => {
@@ -429,7 +434,7 @@ export function NewEditorShell() {
 				// ponytail: silent
 			}
 		})();
-	}, [openProjectOpen]);
+	}, [openProjectOpen, projectId]);
 
 	// Auto-load project recording session on mount
 	useEffect(() => {
@@ -920,12 +925,13 @@ export function NewEditorShell() {
 	);
 
 	// The dialog's starting point picks the tab the fresh project opens on:
-	// "import" → Media (browse/drop assets), "screen-recording" → Rec (capture).
+	// "import" → Edit (its empty state imports), "screen-recording" → Rec (capture).
+	// BrewTube: "import" used to open Media, which has no tab in the top bar any more.
 	const handleCreateProject = useCallback(
 		async (title: string, startingPoint: StartingPoint) => {
 			try {
 				await createProject(title);
-				setMode(startingPoint === "screen-recording" ? "rec" : "media");
+				setMode(startingPoint === "screen-recording" ? "rec" : "edit");
 			} catch (err) {
 				toast.error("Could not create project", {
 					description: err instanceof Error ? err.message : String(err),
@@ -959,6 +965,38 @@ export function NewEditorShell() {
 		},
 		[],
 	);
+
+	// BrewTube: the Sessions page's header Delete, after its confirm popup. One at a time, the
+	// way the card's delete goes, and the recordings are kept. Returns the ids that failed.
+	const handleDeleteSessions = useCallback(async (ids: string[]) => {
+		const failed: string[] = [];
+		let lastError = "";
+		for (const id of ids) {
+			try {
+				const result = await nativeBridgeClient.aiEdition.delete(id, "keep");
+				if (!result.success) throw new Error(result.error ?? "Failed to delete session");
+				setProjectSummaries((prev) => prev.filter((p) => p.id !== id));
+				// The page offers no checkbox on the open session; kept for safety all the same.
+				if (useProjectStore.getState().projectId === id) useProjectStore.getState().clear();
+			} catch (err) {
+				failed.push(id);
+				lastError = err instanceof Error ? err.message : String(err);
+			}
+		}
+		const deleted = ids.length - failed.length;
+		if (deleted > 0) {
+			toast.success(deleted === 1 ? "Session deleted" : `${deleted} sessions deleted`);
+		}
+		if (failed.length > 0) {
+			toast.error(
+				failed.length === 1
+					? "Could not delete a session"
+					: `Could not delete ${failed.length} sessions`,
+				{ description: lastError },
+			);
+		}
+		return failed;
+	}, []);
 
 	const handleSave = useCallback(async () => {
 		const doc = useProjectStore.getState().document;
@@ -1007,7 +1045,7 @@ export function NewEditorShell() {
 		(choice: UnsavedChoice) => {
 			if (!unsavedPrompt) return;
 			const prompt = unsavedPrompt;
-			const { action, resolve } = unsavedPrompt;
+			const { resolve } = unsavedPrompt;
 			const settle = (result: UnsavedChoice) => {
 				if (unsavedPromptRef.current === prompt) unsavedPromptRef.current = null;
 				resolve(result);
@@ -1033,13 +1071,8 @@ export function NewEditorShell() {
 					}
 				}
 				if (unsavedPromptRef.current !== prompt) return;
-				if (action === "record") {
-					void window.electronAPI
-						?.startNewRecording?.(useProjectStore.getState().projectId ?? undefined)
-						.catch((err) => {
-							console.warn("[editor] failed to start a new recording:", err);
-						});
-				}
+				// "record" is carried on by its caller (handleNewRecording, handleOpenRecorder) once
+				// this settles. Starting it here too switched to the HUD twice.
 				settle(choice);
 			})();
 		},
@@ -1055,6 +1088,20 @@ export function NewEditorShell() {
 					console.warn("[editor] failed to start a new recording:", err);
 				});
 		}
+	}, [promptUnsaved]);
+
+	// BrewTube: the Record tab. Over to the small HUD, without starting a take; what it records
+	// joins the session open here, as Start recording's does.
+	const handleOpenRecorder = useCallback(async () => {
+		const choice = await promptUnsaved("record");
+		if (choice === "cancel") return;
+		void window.electronAPI
+			?.startNewRecording?.(useProjectStore.getState().projectId ?? undefined, {
+				autoStart: false,
+			})
+			.catch((err) => {
+				console.warn("[editor] failed to open the recorder:", err);
+			});
 	}, [promptUnsaved]);
 
 	const handleExport = useCallback(() => {
@@ -1715,12 +1762,16 @@ export function NewEditorShell() {
 			<EditorTopBar
 				mode={mode}
 				onModeChange={(next) => {
+					// BrewTube: Record is no stage in the editor any more; it opens the small HUD.
+					if (next === "rec") {
+						void handleOpenRecorder();
+						return;
+					}
 					setUploadOpen(false);
 					setOpenProjectOpen(false);
 					setMode(next);
 				}}
-				projectTitle={project?.title ?? null}
-				dirty={dirty}
+				sessionsOpen={openProjectOpen}
 				canExport={hasAsset}
 				// The stacks are plain arrays, not state; every push or pop comes with a document
 				// write, which re-renders this shell, so reading them here is never stale.
@@ -1728,7 +1779,11 @@ export function NewEditorShell() {
 				canRedo={redoStack.length > 0}
 				chatOpen={chatOpen}
 				actions={{
-					openProject: () => void requestProjectDialog("open"),
+					// The Open tab and the menu's Open session; the Upload page would sit over it.
+					openProject: () => {
+						setUploadOpen(false);
+						void requestProjectDialog("open");
+					},
 					newProject: () => void requestProjectDialog("new"),
 					save: () => void handleSave(),
 					export: handleExport,
@@ -1959,6 +2014,7 @@ export function NewEditorShell() {
 					loadRecordings={nativeBridgeClient.aiEdition.recordings}
 					onBrowse={handleBrowseProject}
 					onClose={closeSessionsPage}
+					onDeleteSelected={handleDeleteSessions}
 				/>
 			) : null}
 			<ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} document={document} />

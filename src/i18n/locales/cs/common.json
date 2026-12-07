@@ -115,6 +115,7 @@
 			"storage": "BrewTube nemůže na tomto počítači bezpečně uložit vaše přihlášení: zabezpečené úložiště systému není k dispozici."
 		},
 		"account": {
+			"title": "Účet",
 			"signedInAs": "Přihlášen(a) jako {{email}}",
 			"signOut": "Odhlásit se",
 			"signOutBlocked": {

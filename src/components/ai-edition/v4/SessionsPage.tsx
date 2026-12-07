@@ -7,8 +7,16 @@
 //
 // Kept in its own files, away from upstream OpenScreen's editor code, so upstream updates keep
 // merging cleanly.
-import { ArrowLeft, Film, FolderOpen, Search, Trash2 } from "lucide-react";
+import { Film, FolderOpen, Search, Trash2 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
 import { useScopedT } from "@/contexts/I18nContext";
 import type {
 	AiEditionProjectRecordingsResult,
@@ -32,6 +40,9 @@ interface SessionsPageProps {
 	loadRecordings: (id: string) => Promise<AiEditionProjectRecordingsResult>;
 	onBrowse: () => void;
 	onClose: () => void;
+	/** The header's Delete, once confirmed, with the sessions checked on their cards. Their
+	 * recordings are kept. Resolves to the ids it could not delete, which stay checked. */
+	onDeleteSelected: (ids: string[]) => Promise<string[]>;
 }
 
 export function SessionsPage({
@@ -42,6 +53,7 @@ export function SessionsPage({
 	loadRecordings,
 	onBrowse,
 	onClose,
+	onDeleteSelected,
 }: SessionsPageProps) {
 	const t = useScopedT("editor");
 	const tc = useScopedT("common");
@@ -52,6 +64,9 @@ export function SessionsPage({
 	const [trashRecordings, setTrashRecordings] = useState(false);
 	const [trashFailed, setTrashFailed] = useState(false);
 	const [deleting, setDeleting] = useState(false);
+	const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
+	const [bulkConfirmOpen, setBulkConfirmOpen] = useState(false);
+	const [bulkDeleting, setBulkDeleting] = useState(false);
 	const armedIdRef = useRef<string | null>(null);
 	const recycleBin = getPlatform() === "win32";
 
@@ -95,6 +110,8 @@ export function SessionsPage({
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key !== "Escape") return;
+			// The bulk-delete popup (Radix) closed itself on this press and marked it handled.
+			if (event.defaultPrevented) return;
 			if (armedIdRef.current) {
 				armedIdRef.current = null;
 				setConfirmId(null);
@@ -111,6 +128,31 @@ export function SessionsPage({
 		onClose();
 	};
 
+	const toggleChecked = (sessionId: string) => {
+		setChecked((prev) => {
+			const next = new Set(prev);
+			if (next.has(sessionId)) next.delete(sessionId);
+			else next.add(sessionId);
+			return next;
+		});
+	};
+	// Only sessions that still exist, and never the open one (it has no checkbox): one deleted
+	// from its card, or opened meanwhile, drops out of the selection.
+	const checkedIds = sessions
+		.filter((s) => checked.has(s.id) && s.id !== activeSessionId)
+		.map((s) => s.id);
+
+	const confirmBulkDelete = async () => {
+		setBulkDeleting(true);
+		try {
+			const failed = await onDeleteSelected(checkedIds);
+			setChecked(new Set(failed));
+			setBulkConfirmOpen(false);
+		} finally {
+			setBulkDeleting(false);
+		}
+	};
+
 	const needle = query.trim().toLowerCase();
 	const shown = needle ? sessions.filter((s) => s.title.toLowerCase().includes(needle)) : sessions;
 
@@ -119,16 +161,13 @@ export function SessionsPage({
 		// timeline hidden under the page.
 		<section
 			className={styles.page}
+			// Lets the editor tell this page from a real popup (requestProjectDialog).
+			data-sessions-page
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby={`${id}-heading`}
 		>
 			<div className={styles.inner}>
-				<button type="button" className={styles.back} onClick={onClose}>
-					<ArrowLeft size={15} aria-hidden />
-					{t("sessionsPage.back")}
-				</button>
-
 				<div className={styles.header}>
 					<div>
 						<h1 id={`${id}-heading`} className={styles.heading}>
@@ -136,17 +175,27 @@ export function SessionsPage({
 						</h1>
 						<p className={styles.subtitle}>{t("openProjectDialog.subtitle")}</p>
 					</div>
-					<button
-						type="button"
-						className={styles.secondaryBtn}
-						onClick={() => {
-							onBrowse();
-							onClose();
-						}}
-					>
-						<FolderOpen size={15} aria-hidden />
-						{t("openProjectDialog.browseFiles")}
-					</button>
+					<div className={styles.headerActions}>
+						<button
+							type="button"
+							className={styles.dangerBtn}
+							disabled={checkedIds.length === 0}
+							onClick={() => setBulkConfirmOpen(true)}
+						>
+							<Trash2 size={15} aria-hidden />
+							{tc("actions.delete")}
+							{checkedIds.length > 0 ? ` (${checkedIds.length})` : null}
+						</button>
+						<button
+							type="button"
+							className={styles.secondaryBtn}
+							// The page stays: the file opens as a session, which then shows in the grid.
+							onClick={onBrowse}
+						>
+							<FolderOpen size={15} aria-hidden />
+							{t("openProjectDialog.browseFiles")}
+						</button>
+					</div>
 				</div>
 
 				<label className={styles.search}>
@@ -170,6 +219,7 @@ export function SessionsPage({
 					<ul className={styles.grid}>
 						{shown.map((session) => {
 							const isActive = session.id === activeSessionId;
+							const isChecked = checked.has(session.id);
 							if (session.id === confirmId) {
 								return (
 									<li key={session.id} className={`${styles.card} ${styles.cardConfirm}`}>
@@ -245,8 +295,19 @@ export function SessionsPage({
 							return (
 								<li
 									key={session.id}
-									className={`${styles.card} ${isActive ? styles.cardActive : ""}`}
+									className={`${styles.card} ${isActive ? styles.cardActive : ""} ${isChecked ? styles.cardChecked : ""}`}
 								>
+									{/* The open session can't be picked: the preview holds its recordings. */}
+									{isActive ? null : (
+										<label className={styles.check}>
+											<input
+												type="checkbox"
+												checked={isChecked}
+												onChange={() => toggleChecked(session.id)}
+												aria-label={session.title}
+											/>
+										</label>
+									)}
 									<button
 										type="button"
 										className={styles.cardOpen}
@@ -285,6 +346,45 @@ export function SessionsPage({
 					</ul>
 				)}
 			</div>
+
+			<Dialog
+				open={bulkConfirmOpen}
+				onOpenChange={(next) => {
+					if (!bulkDeleting) setBulkConfirmOpen(next);
+				}}
+			>
+				<DialogContent className={styles.bulkDialog}>
+					<DialogHeader>
+						<DialogTitle>
+							{checkedIds.length === 1
+								? t("sessionsPage.deleteSelectedTitleOne")
+								: t("sessionsPage.deleteSelectedTitle", { count: String(checkedIds.length) })}
+						</DialogTitle>
+						<DialogDescription className={styles.bulkDialogText}>
+							{t("sessionsPage.deleteSelectedBody")}
+						</DialogDescription>
+					</DialogHeader>
+					<DialogFooter>
+						<button
+							type="button"
+							className={styles.secondaryBtn}
+							disabled={bulkDeleting}
+							onClick={() => setBulkConfirmOpen(false)}
+						>
+							{tc("actions.cancel")}
+						</button>
+						<button
+							type="button"
+							className={styles.dangerBtn}
+							disabled={bulkDeleting || checkedIds.length === 0}
+							onClick={() => void confirmBulkDelete()}
+						>
+							<Trash2 size={14} aria-hidden />
+							{tc("actions.delete")}
+						</button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
 		</section>
 	);
 }

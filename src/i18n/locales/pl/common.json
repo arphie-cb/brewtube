@@ -115,6 +115,7 @@
 			"storage": "BrewTube nie może bezpiecznie przechować logowania na tym komputerze: bezpieczny magazyn systemu jest niedostępny."
 		},
 		"account": {
+			"title": "Konto",
 			"signedInAs": "Zalogowano jako {{email}}",
 			"signOut": "Wyloguj się",
 			"signOutBlocked": {

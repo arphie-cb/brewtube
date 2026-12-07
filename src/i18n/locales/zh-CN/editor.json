@@ -92,6 +92,7 @@
 		"openProject": "打开项目",
 		"newProject": "新建项目",
 		"saveProject": "保存项目",
+		"options": "选项",
 		"unsaved": "未保存",
 		"saved": "已保存",
 		"switchToLightTheme": "切换到浅色主题",
@@ -104,6 +105,7 @@
 		"changeLanguage": "切换语言",
 		"editorMode": "编辑器模式",
 		"modes": {
+			"open": "打开",
 			"media": "媒体",
 			"edit": "编辑",
 			"rec": "录制"
@@ -512,8 +514,10 @@
 		"description": "描述",
 		"descriptionPlaceholder": "发生了什么，以及如何复现。",
 		"uploading": "正在上传到 CBPH…",
-		"uploaded": "已上传到 CBPH。",
-		"openInCbph": "在 CBPH 中打开",
+		"uploadedTitle": "已上传到 CBPH",
+		"uploadedBody": "你的视频已可观看和分享。",
+		"uploadedBodyNoLink": "你的视频已准备好，可在 CBPH 中与其他上传内容一起找到。",
+		"viewOnCbph": "在 CBPH 中查看",
 		"uploadFailed": "CBPH 未接受该视频：{{message}}",
 		"signedOut": "你的 CBPH 登录已失效。请重新登录后再上传。",
 		"offline": "无法连接到 CBPH。请检查网络连接后重试。",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "项目",
-		"back": "返回编辑器",
 		"empty": "还没有项目。录制或导入一个视频即可开始。",
 		"current": "当前打开",
 		"oneFile": "1 个文件",
-		"fileCount": "{{count}} 个文件"
+		"fileCount": "{{count}} 个文件",
+		"deleteSelectedTitle": "删除 {{count}} 个会话？",
+		"deleteSelectedTitleOne": "删除 1 个会话？",
+		"deleteSelectedBody": "此操作无法撤销。录制内容将会保留。"
 	}
 }

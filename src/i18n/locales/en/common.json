@@ -115,6 +115,7 @@
 			"storage": "BrewTube can't keep your sign-in safely on this computer: the system's secure storage isn't available."
 		},
 		"account": {
+			"title": "Account",
 			"signedInAs": "Signed in as {{email}}",
 			"signOut": "Sign out",
 			"signOutBlocked": {

@@ -92,6 +92,7 @@
 		"openProject": "Mở dự án",
 		"newProject": "Dự án mới",
 		"saveProject": "Lưu dự án",
+		"options": "Tùy chọn",
 		"unsaved": "Chưa lưu",
 		"saved": "Đã lưu",
 		"switchToLightTheme": "Chuyển sang giao diện sáng",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Đổi ngôn ngữ",
 		"editorMode": "Chế độ trình chỉnh sửa",
 		"modes": {
+			"open": "Mở",
 			"media": "Media",
 			"edit": "Chỉnh sửa",
 			"rec": "Ghi hình"
@@ -512,8 +514,10 @@
 		"description": "Mô tả",
 		"descriptionPlaceholder": "Chuyện gì đã xảy ra và cách tái hiện.",
 		"uploading": "Đang tải lên CBPH…",
-		"uploaded": "Đã tải lên CBPH.",
-		"openInCbph": "Mở trong CBPH",
+		"uploadedTitle": "Đã tải lên CBPH",
+		"uploadedBody": "Video của bạn đã sẵn sàng để xem và chia sẻ.",
+		"uploadedBodyNoLink": "Video của bạn đã sẵn sàng. Bạn sẽ thấy nó trên CBPH cùng các video đã tải lên khác.",
+		"viewOnCbph": "Xem trên CBPH",
 		"uploadFailed": "CBPH không nhận video: {{message}}",
 		"signedOut": "Phiên đăng nhập CBPH của bạn đã hết. Hãy đăng nhập lại rồi tải lên.",
 		"offline": "Không kết nối được với CBPH. Kiểm tra kết nối và thử lại.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Dự án",
-		"back": "Quay lại trình chỉnh sửa",
 		"empty": "Chưa có dự án nào. Hãy quay hoặc nhập một video để bắt đầu.",
 		"current": "Đang mở",
 		"oneFile": "1 tệp",
-		"fileCount": "{{count}} tệp"
+		"fileCount": "{{count}} tệp",
+		"deleteSelectedTitle": "Xóa {{count}} phiên?",
+		"deleteSelectedTitleOne": "Xóa 1 phiên?",
+		"deleteSelectedBody": "Không thể hoàn tác thao tác này. Các bản ghi vẫn được giữ lại."
 	}
 }

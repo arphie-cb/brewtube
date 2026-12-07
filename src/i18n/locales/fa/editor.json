@@ -92,6 +92,7 @@
 		"openProject": "باز کردن پروژه",
 		"newProject": "پروژهٔ جدید",
 		"saveProject": "ذخیرهٔ پروژه",
+		"options": "گزینه‌ها",
 		"unsaved": "ذخیره‌نشده",
 		"saved": "ذخیره‌شده",
 		"switchToLightTheme": "تغییر به پوستهٔ روشن",
@@ -104,6 +105,7 @@
 		"changeLanguage": "تغییر زبان",
 		"editorMode": "حالت ویرایشگر",
 		"modes": {
+			"open": "باز کردن",
 			"media": "رسانه",
 			"edit": "ویرایش",
 			"rec": "ضبط"
@@ -512,8 +514,10 @@
 		"description": "توضیحات",
 		"descriptionPlaceholder": "چه اتفاقی افتاد و چگونه می‌توان آن را تکرار کرد.",
 		"uploading": "در حال بارگذاری در CBPH…",
-		"uploaded": "در CBPH بارگذاری شد.",
-		"openInCbph": "باز کردن در CBPH",
+		"uploadedTitle": "در CBPH بارگذاری شد",
+		"uploadedBody": "ویدیوی شما برای تماشا و اشتراک‌گذاری آماده است.",
+		"uploadedBodyNoLink": "ویدیوی شما آماده است. آن را در CBPH کنار دیگر بارگذاری‌هایتان پیدا کنید.",
+		"viewOnCbph": "مشاهده در CBPH",
 		"uploadFailed": "CBPH ویدیو را نپذیرفت: {{message}}",
 		"signedOut": "ورود شما به CBPH پایان یافته است. دوباره وارد شوید و سپس بارگذاری کنید.",
 		"offline": "دسترسی به CBPH ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "پروژه‌ها",
-		"back": "بازگشت به ویرایشگر",
 		"empty": "هنوز پروژه‌ای نیست. برای شروع، ویدیویی ضبط یا وارد کنید.",
 		"current": "باز است",
 		"oneFile": "۱ فایل",
-		"fileCount": "{{count}} فایل"
+		"fileCount": "{{count}} فایل",
+		"deleteSelectedTitle": "{{count}} جلسه حذف شود؟",
+		"deleteSelectedTitleOne": "۱ جلسه حذف شود؟",
+		"deleteSelectedBody": "این کار قابل بازگشت نیست. ضبط‌های آن‌ها حفظ می‌شوند."
 	}
 }

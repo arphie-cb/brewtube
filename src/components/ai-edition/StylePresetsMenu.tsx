@@ -12,6 +12,7 @@ import { Check, Loader2, MoreHorizontal, SwatchBook } from "lucide-react";
 import { type KeyboardEvent, useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Tooltip } from "@/components/ui/tooltip";
 import { useScopedT } from "@/contexts/I18nContext";
 import { getEditorSettings, patchEditorSettings } from "@/lib/ai-edition/store/editorSettings";
 import { useProjectStore } from "@/lib/ai-edition/store/projectStore";
@@ -166,6 +167,9 @@ export function StylePresetsMenu() {
 	};
 
 	const onOpenChange = (next: boolean) => {
+		// The trigger is aria-disabled, not disabled, with no project (see below), so the click
+		// still arrives here and has to be refused.
+		if (next && !hasDocument) return;
 		setOpen(next);
 		if (next) {
 			resetInline();
@@ -423,17 +427,22 @@ export function StylePresetsMenu() {
 
 	return (
 		<Popover open={open} onOpenChange={onOpenChange}>
-			<PopoverTrigger asChild>
-				<button
-					type="button"
-					className={topbarStyles.ghostBtn}
-					aria-expanded={open}
-					disabled={!hasDocument}
-				>
-					<SwatchBook size={15} />
-					{ts("stylePresets.button")}
-				</button>
-			</PopoverTrigger>
+			{/* BrewTube: an icon with a tooltip, like Save beside it. `aria-disabled`, not
+			    `disabled`, with no project: a natively disabled button takes no pointer events, so
+			    its tooltip could never open. No tooltip while open: it would cover the menu. */}
+			<Tooltip content={ts("stylePresets.button")} open={open ? false : undefined}>
+				<PopoverTrigger asChild>
+					<button
+						type="button"
+						className={topbarStyles.iconBtn}
+						aria-label={ts("stylePresets.button")}
+						aria-expanded={open}
+						aria-disabled={!hasDocument || undefined}
+					>
+						<SwatchBook size={16} />
+					</button>
+				</PopoverTrigger>
+			</Tooltip>
 			<PopoverContent
 				align="end"
 				sideOffset={6}

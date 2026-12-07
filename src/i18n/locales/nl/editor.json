@@ -92,6 +92,7 @@
 		"openProject": "Project openen",
 		"newProject": "Nieuw project",
 		"saveProject": "Project opslaan",
+		"options": "Opties",
 		"unsaved": "Niet opgeslagen",
 		"saved": "Opgeslagen",
 		"switchToLightTheme": "Overschakelen naar licht thema",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Taal wijzigen",
 		"editorMode": "Editormodus",
 		"modes": {
+			"open": "Openen",
 			"media": "Media",
 			"edit": "Bewerken",
 			"rec": "Opnemen"
@@ -512,8 +514,10 @@
 		"description": "Beschrijving",
 		"descriptionPlaceholder": "Wat er gebeurde, en hoe je het opnieuw laat gebeuren.",
 		"uploading": "Uploaden naar CBPH…",
-		"uploaded": "Geüpload naar CBPH.",
-		"openInCbph": "Openen in CBPH",
+		"uploadedTitle": "Geüpload naar CBPH",
+		"uploadedBody": "Je video is klaar om te bekijken en te delen.",
+		"uploadedBodyNoLink": "Je video is klaar. Je vindt hem op CBPH bij je andere uploads.",
+		"viewOnCbph": "Bekijken op CBPH",
 		"uploadFailed": "CBPH heeft de video niet aangenomen: {{message}}",
 		"signedOut": "Je CBPH-aanmelding is verlopen. Meld je opnieuw aan en upload dan.",
 		"offline": "Kan CBPH niet bereiken. Controleer je verbinding en probeer het opnieuw.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Projecten",
-		"back": "Terug naar de editor",
 		"empty": "Nog geen projecten. Neem een video op of importeer er een om te beginnen.",
 		"current": "Nu geopend",
 		"oneFile": "1 bestand",
-		"fileCount": "{{count}} bestanden"
+		"fileCount": "{{count}} bestanden",
+		"deleteSelectedTitle": "{{count}} sessies verwijderen?",
+		"deleteSelectedTitleOne": "1 sessie verwijderen?",
+		"deleteSelectedBody": "Dit kan niet ongedaan worden gemaakt. De opnames blijven bewaard."
 	}
 }

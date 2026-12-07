@@ -58,6 +58,7 @@ import { NewEditorShell } from "./NewEditorShell";
 let nativeOpen: () => void = () => undefined;
 let nativeNew: () => void = () => undefined;
 let nativeClose: () => void = () => undefined;
+const startNewRecording = vi.fn(() => Promise.resolve({ success: true }));
 const originalSave = useProjectStore.getState().saveDocument;
 
 function renderShell() {
@@ -113,7 +114,9 @@ beforeEach(() => {
 		// than a crash that reads as a failure of the thing under test.
 		findRecordingCamera: () => Promise.resolve(null),
 		preparePreviewAudioTrack: () => Promise.resolve(null),
+		startNewRecording,
 	};
+	startNewRecording.mockClear();
 	Element.prototype.scrollTo = () => {
 		/* no scrolling in jsdom */
 	};
@@ -365,6 +368,72 @@ describe("NewEditorShell shortcuts, with a dialog over the editor", () => {
 			pressOnBody({ key: "n", ctrlKey: true });
 		});
 
+		expect(screen.getAllByRole("dialog")).toHaveLength(1);
+	});
+
+	// BrewTube: the Record tab is no stage in the editor; it hands over to the small HUD,
+	// which waits for the user rather than starting a take by itself.
+	it("opens the small recorder from the Record tab, without starting a take", async () => {
+		const document = createEmptyDocument({ projectId: "proj_record_tab", title: "Demo" });
+		useProjectStore.setState({ document, projectId: document.project.id, dirty: false });
+		renderShell();
+
+		await act(async () => {
+			fireEvent.click(screen.getByRole("tab", { name: "topbar.modes.rec" }));
+		});
+
+		expect(startNewRecording).toHaveBeenCalledTimes(1);
+		expect(startNewRecording).toHaveBeenCalledWith(document.project.id, { autoStart: false });
+		expect(screen.getByRole("tab", { name: "topbar.modes.edit" })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
+	});
+
+	it("asks about unsaved changes before opening the recorder, and opens it once", async () => {
+		const document = createEmptyDocument({ projectId: "proj_record_dirty", title: "Demo" });
+		useProjectStore.setState({ document, projectId: document.project.id, dirty: true });
+		renderShell();
+
+		await act(async () => {
+			fireEvent.click(screen.getByRole("tab", { name: "topbar.modes.rec" }));
+		});
+		expect(startNewRecording).not.toHaveBeenCalled();
+		await act(async () => {
+			fireEvent.click(screen.getByRole("button", { name: "unsavedChanges.modal.discard" }));
+		});
+		// Once: the prompt used to start the handover itself as well as its caller.
+		expect(startNewRecording).toHaveBeenCalledTimes(1);
+		expect(startNewRecording).toHaveBeenCalledWith(document.project.id, { autoStart: false });
+	});
+
+	it("stays in the editor when the unsaved-changes prompt is cancelled", async () => {
+		const document = createEmptyDocument({ projectId: "proj_record_cancel", title: "Demo" });
+		useProjectStore.setState({ document, projectId: document.project.id, dirty: true });
+		renderShell();
+
+		await act(async () => {
+			fireEvent.click(screen.getByRole("tab", { name: "topbar.modes.rec" }));
+		});
+		await act(async () => {
+			fireEvent.click(screen.getByRole("button", { name: "actions.cancel" }));
+		});
+		expect(startNewRecording).not.toHaveBeenCalled();
+	});
+
+	// BrewTube: Ctrl+O opens the Sessions page, which is aria-modal but leaves the top bar
+	// usable. Its New session used to be refused as "a modal is open" and did nothing.
+	it("swaps the Sessions page for the New session dialog from the top bar", async () => {
+		renderShell();
+
+		await openShellModal();
+		expect(document.querySelector("[data-sessions-page]")).toBeInTheDocument();
+
+		await act(async () => {
+			fireEvent.click(screen.getByRole("button", { name: "topbar.newProject" }));
+		});
+
+		expect(document.querySelector("[data-sessions-page]")).not.toBeInTheDocument();
 		expect(screen.getAllByRole("dialog")).toHaveLength(1);
 	});
 });

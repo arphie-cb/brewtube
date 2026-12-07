@@ -43,7 +43,6 @@
 	gap: var(--topbar-gap);
 	--topbar-gap: 14px;
 	--topbar-icon: 32px;
-	--topbar-project-w: 180px;
 	/* The topbar doubles as the window titlebar, so it keeps clear of the native
 	   window controls: the macOS traffic lights (--titlebar-inset-left, injected
 	   per-platform by the main process) on the left, and the Windows/Linux Window
@@ -112,32 +111,6 @@
 	letter-spacing: -0.015em;
 	color: var(--fg-emphasis);
 }
-/* The brand doubles as the app-menu trigger, so it has to read as a button on hover without
-   gaining any width: .modeSwitch is the only flex-shrink:1 element in the bar, so every pixel
-   a new control costs is paid out of the mode labels in the most verbose of 13 locales. The
-   negative margin lets the hover plate bleed past the logo without moving it. */
-.brandBtn {
-	border: 0;
-	background: transparent;
-	cursor: pointer;
-	padding: 4px 7px;
-	margin: 0 -7px;
-	border-radius: 9px;
-	transition: background var(--motion-fast) var(--ease);
-}
-.brandBtn:hover,
-.brandBtn[aria-expanded="true"] {
-	background: var(--surface-2);
-}
-/* Rotates to point up while the menu is open, the standard disclosure affordance. Hidden from
-   assistive tech: aria-expanded on the button already carries the state. */
-.brandChevron {
-	color: var(--muted);
-	transition: transform var(--motion-fast) var(--ease);
-}
-.brandBtn[aria-expanded="true"] .brandChevron {
-	transform: rotate(180deg);
-}
 /* Anchor for the menu. Not a portal: a portalled surface leaves the .topbar subtree and with
    it the `.topbar button { app-region: no-drag }` rule that is the ONLY thing keeping controls
    in this bar clickable — the OS would eat the click as a window drag. LangButton in this same
@@ -171,6 +144,18 @@
 	box-shadow: var(--elev-pop);
 	z-index: 60;
 }
+/* BrewTube: the account menu hangs off the bar's right end, so it opens leftwards. */
+.accountMenu {
+	left: auto;
+	right: 0;
+}
+/* Who is signed in: a line of text, not a row to click. */
+.accountMenuEmail {
+	padding: 7px 9px;
+	color: var(--fg-2);
+	font: 500 12.5px var(--font-body);
+	white-space: nowrap;
+}
 .appMenuRow {
 	display: flex;
 	align-items: center;
@@ -187,6 +172,10 @@
 	/* One line per row, in every locale: the menu grows to fit instead (see .appMenu). */
 	white-space: nowrap;
 	transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+}
+.appMenuRow[aria-disabled="true"] {
+	opacity: 0.45;
+	cursor: not-allowed;
 }
 .appMenuRow:hover,
 .appMenuRow:focus-visible {
@@ -287,65 +276,6 @@
 	opacity: 0.45;
 	cursor: not-allowed;
 }
-/* The project name keeps one width whatever it is called — and the read view and
-   the edit input keep the SAME width, so clicking to rename doesn't nudge the
-   bar either. A long title truncates rather than pushing its neighbours. */
-/* The name and its saved dot share one fixed-width slot: the dot follows a short name instead
-   of waiting at the far end, and the slot keeps the bar still when the name or its state changes. */
-.projectSlot {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	width: var(--topbar-project-w);
-	min-width: 0;
-	flex-shrink: 0;
-}
-.projectNameBtn {
-	/* Room for the 7px dot and the slot's gap. */
-	max-width: calc(100% - 11px);
-	justify-content: flex-start;
-	box-sizing: border-box;
-}
-.projectNameLabel {
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-.projectNameInput {
-	height: 30px;
-	width: 100%;
-	box-sizing: border-box;
-	padding: 0 10px;
-	border-radius: 9px;
-	border: 1px solid var(--accent);
-	background: var(--surface);
-	color: var(--fg);
-	font: 500 13px var(--font-display);
-	outline: none;
-}
-/* The saved state, one dot beside the project name (EditorTopBar). Mint when the file on
-   disk matches the screen, amber when it does not; visibility, not display, with no project,
-   so loading one moves nothing in the bar. */
-.saveDot {
-	/* This status span needs pointer events inside the draggable titlebar. */
-	-webkit-app-region: no-drag;
-	app-region: no-drag;
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	flex-shrink: 0;
-	background: var(--accent);
-	box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.saveDot[data-dirty="true"] {
-	background: var(--warn);
-	box-shadow: 0 0 0 3px var(--warn-soft);
-}
-.saveDot[data-hidden="true"] {
-	visibility: hidden;
-}
-
 /* mode switch (Media / Edit / Rec) */
 /* Three EQUAL columns, not three content-sized buttons. `1fr` tracks in an
    intrinsically-sized grid all take the width of the widest one, so the trio
@@ -414,51 +344,7 @@
 	font-weight: 600;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
-.exportBtn {
-	display: inline-flex;
-	align-items: center;
-	gap: 7px;
-	height: var(--topbar-icon);
-	padding: 0 14px;
-	border-radius: 10px;
-	background: var(--accent);
-	color: var(--accent-on);
-	border: 1px solid var(--accent);
-	font-size: 13px;
-	font-weight: 600;
-	cursor: pointer;
-	flex-shrink: 0;
-	box-shadow: 0 4px 14px -4px var(--brand-glow);
-	transition: background var(--motion-fast) var(--ease);
-}
-.exportBtn:hover {
-	background: var(--brand-lo);
-}
-.exportBtn:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-}
-/* BrewTube: Upload sits beside Export and is quieter than it: an outline, not a fill. */
-.uploadBtn {
-	display: inline-flex;
-	align-items: center;
-	gap: 7px;
-	height: var(--topbar-icon);
-	padding: 0 14px;
-	border-radius: 10px;
-	background: transparent;
-	color: var(--fg);
-	border: 1px solid var(--border-hi);
-	font-size: 13px;
-	font-weight: 600;
-	cursor: pointer;
-	flex-shrink: 0;
-	transition: border-color var(--motion-fast) var(--ease);
-}
-.uploadBtn:hover {
-	border-color: var(--accent);
-}
-/* Present only while an update waits, so it is quieter than Export: a tint, not a fill. */
+/* Present only while an update waits: a tint, not a fill. */
 .updateBtn {
 	display: inline-flex;
 	align-items: center;
@@ -483,7 +369,6 @@
 @media (max-width: 1240px) {
 	.topbar {
 		--topbar-gap: 10px;
-		--topbar-project-w: 130px;
 	}
 	.modeSwitch button {
 		padding: 4px 10px;
@@ -494,7 +379,6 @@
 	.topbar {
 		--topbar-gap: 8px;
 		--topbar-icon: 30px;
-		--topbar-project-w: 100px;
 		padding-left: calc(12px + var(--titlebar-inset-left, 0px));
 		padding-right: calc(
 			12px + 100vw - env(titlebar-area-width, 100vw) - env(titlebar-area-x, 0px)
@@ -503,26 +387,16 @@
 	.brand .name {
 		display: none;
 	}
-	.brandBtn {
-		margin: 0;
-		padding: 4px;
-	}
 	.modeSwitch button {
 		padding: 4px 8px;
 		font-size: 12px;
 		max-width: 90px;
-	}
-	.exportBtn {
-		padding: 0 10px;
-		gap: 5px;
-		font-size: 12px;
 	}
 }
 
 @media (max-width: 960px) {
 	.topbar {
 		--topbar-gap: 6px;
-		--topbar-project-w: 80px;
 		padding-left: calc(8px + var(--titlebar-inset-left, 0px));
 		padding-right: calc(
 			8px + 100vw - env(titlebar-area-width, 100vw) - env(titlebar-area-x, 0px)
@@ -540,20 +414,15 @@
 @media (max-width: 850px) {
 	.topbar {
 		--topbar-gap: 4px;
-		--topbar-project-w: 70px;
 	}
 	.modeSwitch button {
 		padding: 3px 6px;
 		font-size: 11px;
 		max-width: 70px;
 	}
-	.exportLabel,
-	.uploadLabel,
 	.updateLabel {
 		display: none;
 	}
-	.exportBtn,
-	.uploadBtn,
 	.updateBtn {
 		padding: 0;
 		width: var(--topbar-icon);

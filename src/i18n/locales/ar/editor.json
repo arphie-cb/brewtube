@@ -92,6 +92,7 @@
 		"openProject": "فتح مشروع",
 		"newProject": "مشروع جديد",
 		"saveProject": "حفظ المشروع",
+		"options": "خيارات",
 		"unsaved": "غير محفوظ",
 		"saved": "تم الحفظ",
 		"switchToLightTheme": "التبديل إلى المظهر الفاتح",
@@ -104,6 +105,7 @@
 		"changeLanguage": "تغيير اللغة",
 		"editorMode": "وضع المحرر",
 		"modes": {
+			"open": "فتح",
 			"media": "الوسائط",
 			"edit": "تحرير",
 			"rec": "تسجيل"
@@ -512,8 +514,10 @@
 		"description": "الوصف",
 		"descriptionPlaceholder": "ما الذي حدث، وكيف يمكن تكراره.",
 		"uploading": "جارٍ الرفع إلى CBPH…",
-		"uploaded": "تم الرفع إلى CBPH.",
-		"openInCbph": "فتح في CBPH",
+		"uploadedTitle": "تم الرفع إلى CBPH",
+		"uploadedBody": "الفيديو جاهز للمشاهدة والمشاركة.",
+		"uploadedBodyNoLink": "الفيديو جاهز. ستجده على CBPH مع باقي ملفاتك المرفوعة.",
+		"viewOnCbph": "عرض على CBPH",
 		"uploadFailed": "لم يقبل CBPH الفيديو: {{message}}",
 		"signedOut": "انتهى تسجيل دخولك إلى CBPH. سجّل الدخول مجددًا، ثم ارفع.",
 		"offline": "تعذّر الوصول إلى CBPH. تحقّق من اتصالك وحاول مجددًا.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "المشاريع",
-		"back": "العودة إلى المحرر",
 		"empty": "لا توجد مشاريع بعد. سجّل فيديو أو استورده لبدء مشروع.",
 		"current": "مفتوح الآن",
 		"oneFile": "ملف واحد",
-		"fileCount": "{{count}} ملفات"
+		"fileCount": "{{count}} ملفات",
+		"deleteSelectedTitle": "حذف {{count}} جلسات؟",
+		"deleteSelectedTitleOne": "حذف جلسة واحدة؟",
+		"deleteSelectedBody": "لا يمكن التراجع عن ذلك. سيتم الاحتفاظ بتسجيلاتها."
 	}
 }

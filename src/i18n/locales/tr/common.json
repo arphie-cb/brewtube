@@ -115,6 +115,7 @@
 			"storage": "BrewTube oturumunuzu bu bilgisayarda güvenle saklayamıyor: sistemin güvenli depolama alanı kullanılamıyor."
 		},
 		"account": {
+			"title": "Hesap",
 			"signedInAs": "{{email}} olarak oturum açıldı",
 			"signOut": "Oturumu kapat",
 			"signOutBlocked": {

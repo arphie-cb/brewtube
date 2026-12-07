@@ -115,6 +115,7 @@
 			"storage": "BrewTube ne peut pas conserver votre connexion en toute sécurité sur cet ordinateur : le stockage sécurisé du système n’est pas disponible."
 		},
 		"account": {
+			"title": "Compte",
 			"signedInAs": "Connecté en tant que {{email}}",
 			"signOut": "Se déconnecter",
 			"signOutBlocked": {

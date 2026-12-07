@@ -92,6 +92,7 @@
 		"openProject": "開啟專案",
 		"newProject": "新專案",
 		"saveProject": "儲存專案",
+		"options": "選項",
 		"unsaved": "未儲存",
 		"saved": "已儲存",
 		"switchToLightTheme": "切換至淺色主題",
@@ -104,6 +105,7 @@
 		"changeLanguage": "切換語言",
 		"editorMode": "編輯器模式",
 		"modes": {
+			"open": "開啟",
 			"media": "媒體",
 			"edit": "編輯",
 			"rec": "錄製"
@@ -512,8 +514,10 @@
 		"description": "描述",
 		"descriptionPlaceholder": "發生了什麼，以及如何重現。",
 		"uploading": "正在上傳到 CBPH…",
-		"uploaded": "已上傳到 CBPH。",
-		"openInCbph": "在 CBPH 中開啟",
+		"uploadedTitle": "已上傳到 CBPH",
+		"uploadedBody": "你的影片已可觀看和分享。",
+		"uploadedBodyNoLink": "你的影片已準備好，可在 CBPH 中與其他上傳內容一起找到。",
+		"viewOnCbph": "在 CBPH 中查看",
 		"uploadFailed": "CBPH 未接受此影片：{{message}}",
 		"signedOut": "你的 CBPH 登入已失效。請重新登入後再上傳。",
 		"offline": "無法連線到 CBPH。請檢查網路連線後再試一次。",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "專案",
-		"back": "返回編輯器",
 		"empty": "還沒有專案。錄製或匯入影片即可開始。",
 		"current": "目前開啟",
 		"oneFile": "1 個檔案",
-		"fileCount": "{{count}} 個檔案"
+		"fileCount": "{{count}} 個檔案",
+		"deleteSelectedTitle": "刪除 {{count}} 個工作階段？",
+		"deleteSelectedTitleOne": "刪除 1 個工作階段？",
+		"deleteSelectedBody": "此操作無法復原。錄製內容會保留。"
 	}
 }

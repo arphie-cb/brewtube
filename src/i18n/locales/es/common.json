@@ -115,6 +115,7 @@
 			"storage": "BrewTube no puede guardar tu sesión de forma segura en este equipo: el almacenamiento seguro del sistema no está disponible."
 		},
 		"account": {
+			"title": "Cuenta",
 			"signedInAs": "Sesión iniciada como {{email}}",
 			"signOut": "Cerrar sesión",
 			"signOutBlocked": {

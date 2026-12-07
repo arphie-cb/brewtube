@@ -115,6 +115,7 @@
 			"storage": "BrewTube không thể lưu thông tin đăng nhập an toàn trên máy tính này: bộ nhớ bảo mật của hệ thống không khả dụng."
 		},
 		"account": {
+			"title": "Tài khoản",
 			"signedInAs": "Đã đăng nhập bằng {{email}}",
 			"signOut": "Đăng xuất",
 			"signOutBlocked": {

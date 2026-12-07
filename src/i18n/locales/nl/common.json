@@ -115,6 +115,7 @@
 			"storage": "BrewTube kan je aanmelding niet veilig op deze computer bewaren: de beveiligde opslag van het systeem is niet beschikbaar."
 		},
 		"account": {
+			"title": "Account",
 			"signedInAs": "Aangemeld als {{email}}",
 			"signOut": "Afmelden",
 			"signOutBlocked": {

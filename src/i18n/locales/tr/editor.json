@@ -92,6 +92,7 @@
 		"openProject": "Proje aç",
 		"newProject": "Yeni proje",
 		"saveProject": "Projeyi kaydet",
+		"options": "Seçenekler",
 		"unsaved": "Kaydedilmedi",
 		"saved": "Kaydedildi",
 		"switchToLightTheme": "Açık temaya geç",
@@ -104,6 +105,7 @@
 		"changeLanguage": "Dili değiştir",
 		"editorMode": "Düzenleyici modu",
 		"modes": {
+			"open": "Aç",
 			"media": "Medya",
 			"edit": "Düzenle",
 			"rec": "Kayıt"
@@ -512,8 +514,10 @@
 		"description": "Açıklama",
 		"descriptionPlaceholder": "Ne oldu ve nasıl tekrarlanır.",
 		"uploading": "CBPH'ye yükleniyor…",
-		"uploaded": "CBPH'ye yüklendi.",
-		"openInCbph": "CBPH'de aç",
+		"uploadedTitle": "CBPH'ye yüklendi",
+		"uploadedBody": "Videonuz izlenmeye ve paylaşılmaya hazır.",
+		"uploadedBodyNoLink": "Videonuz hazır. CBPH'de diğer yüklemelerinizle birlikte bulabilirsiniz.",
+		"viewOnCbph": "CBPH'de görüntüle",
 		"uploadFailed": "CBPH videoyu kabul etmedi: {{message}}",
 		"signedOut": "CBPH oturumunuz sona erdi. Yeniden oturum açın, ardından yükleyin.",
 		"offline": "CBPH'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
@@ -530,10 +534,12 @@
 	},
 	"sessionsPage": {
 		"title": "Projeler",
-		"back": "Düzenleyiciye dön",
 		"empty": "Henüz proje yok. Başlamak için bir video kaydedin veya içe aktarın.",
 		"current": "Şu an açık",
 		"oneFile": "1 dosya",
-		"fileCount": "{{count}} dosya"
+		"fileCount": "{{count}} dosya",
+		"deleteSelectedTitle": "{{count}} oturum silinsin mi?",
+		"deleteSelectedTitleOne": "1 oturum silinsin mi?",
+		"deleteSelectedBody": "Bu işlem geri alınamaz. Kayıtları saklanır."
 	}
 }
