@@ -415,7 +415,7 @@ describe("Presets menu in the editor top bar", () => {
 		renderPane();
 		await openMenu();
 		openRowActions("Warm");
-		fireEvent.click(screen.getByRole("menuitem", { name: "Update from current project" }));
+		fireEvent.click(screen.getByRole("menuitem", { name: "Update from current session" }));
 		await waitFor(() =>
 			expect(state.presets.update).toHaveBeenCalledWith(
 				"Warm",
@@ -433,7 +433,7 @@ describe("Presets menu in the editor top bar", () => {
 		renderPane();
 		await openMenu();
 		openRowActions("Warm");
-		fireEvent.click(screen.getByRole("menuitem", { name: "Update from current project" }));
+		fireEvent.click(screen.getByRole("menuitem", { name: "Update from current session" }));
 		expect(await screen.findByRole("alert")).toHaveTextContent(
 			"Could not save the preset: Unsupported wallpaper",
 		);

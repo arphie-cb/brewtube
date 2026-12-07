@@ -31,12 +31,12 @@
 		"exportedSuccessfully": "{{format}} exported successfully"
 	},
 	"project": {
-		"saveCanceled": "Project save canceled",
-		"failedToSave": "Failed to save project",
-		"savedTo": "Project saved to {{path}}",
-		"failedToLoad": "Failed to load project",
-		"invalidFormat": "Invalid project file format",
-		"loadedFrom": "Project loaded from {{path}}"
+		"saveCanceled": "Session save canceled",
+		"failedToSave": "Failed to save session",
+		"savedTo": "Session saved to {{path}}",
+		"failedToLoad": "Failed to load session",
+		"invalidFormat": "Invalid session file format",
+		"loadedFrom": "Session loaded from {{path}}"
 	},
 	"recording": {
 		"failedCameraAccess": "Failed to request camera access.",
@@ -63,15 +63,15 @@
 		"recordButton": "Record your screen",
 		"newProjectButton": "Import a video",
 		"importVideoButton": "Import video",
-		"loadProjectButton": "Open project",
+		"loadProjectButton": "Open session",
 		"supportedFormats": "Supported formats: MP4, MOV, WebM, MKV, AVI, M4V, WMV",
-		"dragDropHint": "or drop a saved project here",
-		"dropOverlay": "Drop project file to open",
+		"dragDropHint": "or drop a saved session here",
+		"dropOverlay": "Drop session file to open",
 		"dropErrors": {
 			"unsupportedFormatTitle": "Unsupported file",
-			"unsupportedFormatMessage": "Only saved projects (.openscreen) can be dropped here. To add a video, use the import button on this screen.",
-			"couldNotOpenTitle": "Couldn't open this project",
-			"couldNotOpenMessage": "The project file could not be opened. The video it references may have been moved or deleted."
+			"unsupportedFormatMessage": "Only saved sessions (.openscreen) can be dropped here. To add a video, use the import button on this screen.",
+			"couldNotOpenTitle": "Couldn't open this session",
+			"couldNotOpenMessage": "The session file could not be opened. The video it references may have been moved or deleted."
 		}
 	},
 	"regionClipboard": {
@@ -79,7 +79,7 @@
 		"pasted": "{{region}} attributes pasted",
 		"nothingToCopy": "Select a region to copy its attributes",
 		"nothingToPaste": "No attributes copied yet",
-		"pasteAssetMissing": "That audio track's file isn't in this project",
+		"pasteAssetMissing": "That audio track's file isn't in this session",
 		"pasteEffectOverlap": "Another effect already plays there: one effect at a time",
 		"kinds": {
 			"zoom": "Zoom",
@@ -89,9 +89,9 @@
 	},
 	"topbar": {
 		"toggleChatPanel": "Chat panel",
-		"openProject": "Open project",
-		"newProject": "New project",
-		"saveProject": "Save project",
+		"openProject": "Open session",
+		"newProject": "New session",
+		"saveProject": "Save session",
 		"unsaved": "Unsaved",
 		"saved": "Saved",
 		"switchToLightTheme": "Switch to light theme",
@@ -99,8 +99,8 @@
 		"toggleTheme": "Toggle theme",
 		"export": "Export",
 		"upload": "Upload",
-		"renameProject": "Rename project",
-		"noProject": "No project",
+		"renameProject": "Rename session",
+		"noProject": "No session",
 		"changeLanguage": "Change language",
 		"editorMode": "Editor mode",
 		"modes": {
@@ -149,7 +149,7 @@
 		"recordingsFolderFailed": "Couldn't switch to that folder"
 	},
 	"mediaStage": {
-		"openProjectFirst": "Open a project first",
+		"openProjectFirst": "Open a session first",
 		"couldNotAddAsset": "Could not add asset",
 		"searchPlaceholder": "Search media…",
 		"dragHint": "Drag a clip onto the timeline below to add it",
@@ -264,7 +264,7 @@
 		"selectModelFailed": "Could not select model",
 		"providerSettings": "Provider settings…",
 		"applyEditsFailed": "Could not apply the agent's edits",
-		"agentEditConflict": "Agent edits were not applied because the project changed while it was working.",
+		"agentEditConflict": "Agent edits were not applied because the session changed while it was working.",
 		"applyAnyway": "Apply anyway",
 		"chatFailed": "Chat failed",
 		"rewindFailed": "Rewind failed",
@@ -312,12 +312,12 @@
 		"reasoningEffortLabel": "Reasoning effort",
 		"send": "Send",
 		"rewindConfirmTitle": "Rewind here?",
-		"rewindConfirmBody": "The agent's edits and follow-up turns after this point get rolled back. Project, conversation, and agent state will be restored. Any edits you made since then are replaced too.",
+		"rewindConfirmBody": "The agent's edits and follow-up turns after this point get rolled back. Session, conversation, and agent state will be restored. Any edits you made since then are replaced too.",
 		"rewindConfirm": "Rewind",
 		"configureModel": "Configure AI Model",
 		"historyDialog": {
 			"title": "Conversation history",
-			"subtitle": "Switch or create sessions",
+			"subtitle": "Switch or create conversations",
 			"empty": "No conversations yet.",
 			"msgsCount": "{{count}} msgs · {{date}}"
 		},
@@ -344,12 +344,12 @@
 		"stepReasoning": "Reasoning"
 	},
 	"newProjectDialog": {
-		"title": "New project",
+		"title": "New session",
 		"subtitle": "Choose a starting point and give it a name",
-		"nameLabel": "Project name",
+		"nameLabel": "Session name",
 		"startingPointLabel": "Starting point",
-		"create": "Create project",
-		"defaultTitle": "Untitled project",
+		"create": "Create session",
+		"defaultTitle": "Untitled session",
 		"templates": {
 			"screenRecordingTitle": "Screen recording",
 			"screenRecordingDesc": "Start system capture",
@@ -357,20 +357,20 @@
 		}
 	},
 	"openProjectDialog": {
-		"title": "Open project",
-		"subtitle": "Pick up an existing project or browse your files",
-		"searchPlaceholder": "Search projects…",
-		"noMatches": "No projects match \"{{query}}\".",
+		"title": "Open session",
+		"subtitle": "Pick up an existing session or browse your files",
+		"searchPlaceholder": "Search sessions…",
+		"noMatches": "No sessions match \"{{query}}\".",
 		"navigateHint": "to navigate ·",
 		"openHint": "to open",
 		"browseFiles": "Browse files…",
-		"deleteProject": "Delete project",
-		"confirmDelete": "Delete this project? Your recordings are kept.",
-		"confirmDeleteProject": "Delete this project?",
+		"deleteProject": "Delete session",
+		"confirmDelete": "Delete this session? Your recordings are kept.",
+		"confirmDeleteProject": "Delete this session?",
 		"alsoTrash": "Also move its recordings to the Trash ({{size}})",
 		"alsoRecycle": "Also move its recordings to the Recycle Bin ({{size}})",
 		"recordingsKeptFor": "Recordings used by {{projects}} are kept.",
-		"recordingsKeptUnreadable": "Some projects couldn't be read, so this project's recordings are kept.",
+		"recordingsKeptUnreadable": "Some sessions couldn't be read, so this session's recordings are kept.",
 		"trashFailed": "Couldn't move the recordings to the Trash. Delete them permanently?",
 		"recycleFailed": "Couldn't move the recordings to the Recycle Bin. Delete them permanently?",
 		"deletePermanently": "Delete permanently"
@@ -411,7 +411,7 @@
 		"webcamPreview": "Camera preview",
 		"mediaError": {
 			"title": "Preview stopped",
-			"description": "The video couldn't be decoded. The file may be damaged, still being written, or no longer where the project expects it — your project itself is intact.",
+			"description": "The video couldn't be decoded. The file may be damaged, still being written, or no longer where the session expects it — your session itself is intact.",
 			"retry": "Try again",
 			"detail": "Details: {{detail}}"
 		}
@@ -445,7 +445,7 @@
 		"apiKeyHintStored": "Stored securely on this computer. Leave blank to keep the current key.",
 		"projectEditsLabel": "Agent edits",
 		"projectEditsHint": "When off, the agent must ask before changing the timeline. Edits are always undoable.",
-		"allowAgentEdits": "Allow the agent to edit the project",
+		"allowAgentEdits": "Allow the agent to edit the session",
 		"disconnect": "Disconnect",
 		"cancel": "Cancel",
 		"save": "Save",
@@ -453,12 +453,12 @@
 	},
 	"mcpServer": {
 		"title": "MCP server",
-		"description": "Let MCP clients you run yourself, such as Claude Code or Codex, use the AI editing tools on any of your projects, not only the one open in the editor. They sign in with their own accounts; BrewTube never sees them.",
+		"description": "Let MCP clients you run yourself, such as Claude Code or Codex, use the AI editing tools on any of your sessions, not only the one open in the editor. They sign in with their own accounts; BrewTube never sees them.",
 		"enableLabel": "Server",
 		"enable": "Enable MCP server",
 		"editsLabel": "MCP edits",
-		"allowEdits": "Allow MCP clients to edit your projects, record and export",
-		"editsHint": "Off by default: clients can read your projects, and every edit, recording or export they try is refused. When on, each edit is saved as it lands; an edit to the project open in the editor can be undone there.",
+		"allowEdits": "Allow MCP clients to edit your sessions, record and export",
+		"editsHint": "Off by default: clients can read your sessions, and every edit, recording or export they try is refused. When on, each edit is saved as it lands; an edit to the session open in the editor can be undone there.",
 		"statusRunning": "Running",
 		"statusOff": "Off",
 		"statusError": "Not running",
@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "Upload to CBPH",
 		"subtitle": "Send a video to CBPH so your team can watch it from a share link.",
-		"back": "Back to editor",
 		"file": "Video file",
 		"chooseFile": "Choose a video…",
 		"noFile": "No file chosen",
@@ -502,7 +501,7 @@
 		"tasksFailed": "Couldn't load this project's tasks. You can still upload without one.",
 		"retry": "Try again",
 		"submit": "Upload to CBPH",
-		"editorVideo": "Edited video from this project",
+		"editorVideo": "Edited video from this session",
 		"editorVideoHint": "BrewTube exports it with your edits when you upload.",
 		"useOtherFile": "Upload a different file instead",
 		"useEditorVideo": "Use the video in the editor instead",
@@ -528,5 +527,13 @@
 			"format": "Format",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "Sessions",
+		"back": "Back to editor",
+		"empty": "No sessions yet. Record or import a video to start one.",
+		"current": "Open now",
+		"oneFile": "1 file",
+		"fileCount": "{{count}} files"
 	}
 }

@@ -158,6 +158,7 @@ function createShimElectronAPI() {
 		switchToHud: () => Promise.resolve({ success: true }),
 		switchToEditor: () => Promise.resolve({ success: true }),
 		startNewRecording: () => Promise.resolve({ success: true }),
+		takeRecordingTarget: () => Promise.resolve(null),
 		openSourceSelector: () => Promise.resolve({ success: true }),
 		setHasUnsavedChanges: () => undefined,
 		sendCloseConfirmResponse: () => undefined,

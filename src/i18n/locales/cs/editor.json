@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "Nahrát do CBPH",
 		"subtitle": "Pošlete video do CBPH, aby se na něj tým mohl podívat přes odkaz ke sdílení.",
-		"back": "Zpět do editoru",
 		"file": "Videosoubor",
 		"chooseFile": "Vybrat video…",
 		"noFile": "Není vybrán žádný soubor",
@@ -528,5 +527,13 @@
 			"format": "Formát",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "Projekty",
+		"back": "Zpět do editoru",
+		"empty": "Zatím žádné projekty. Nahrajte nebo importujte video a začněte.",
+		"current": "Právě otevřeno",
+		"oneFile": "1 soubor",
+		"fileCount": "Souborů: {{count}}"
 	}
 }

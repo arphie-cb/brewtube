@@ -352,9 +352,20 @@ export async function maybeSaveFreshRecordingAutoZooms(
 	});
 }
 
+/** Opens the session a take joins; false when it can't be (deleted, unreadable). */
+async function openSession(sessionId: string): Promise<boolean> {
+	try {
+		await useProjectStore.getState().loadProject(sessionId);
+		return useProjectStore.getState().projectId === sessionId;
+	} catch {
+		return false;
+	}
+}
+
 /**
- * Imports the recording the HUD handed over into a new project, and consumes the
- * hand-off so it is imported exactly once.
+ * Imports the recording the HUD handed over, and consumes the hand-off so it is imported
+ * exactly once. It goes into the session the editor's Record button started it from
+ * (BrewTube), or into a new project when it was started from the HUD.
  *
  * Returns false when there is nothing pending — the caller then falls back to
  * reopening the most recent project. Throws if the import itself fails, leaving
@@ -371,6 +382,10 @@ export async function importPendingRecording(
 	const api = window.electronAPI;
 	if (!api) return false;
 
+	// BrewTube: the session open when the editor's Record button started this take, if it did.
+	// Taken before anything else, take or no take, so it can't outlive this editor window.
+	const target = (await api.takeRecordingTarget?.().catch(() => null)) ?? null;
+
 	const result = await api.getCurrentRecordingSession();
 	const screenPath = result.success ? result.session?.screenVideoPath : undefined;
 	if (!screenPath) return false;
@@ -383,10 +398,13 @@ export async function importPendingRecording(
 		const warning = result.success ? result.warning : undefined;
 
 		const label = screenPath.split(/[\\/]/).pop() || "Recording";
-		const created = await useProjectStore
-			.getState()
-			.createProject(`Recording ${new Date().toLocaleString()}`);
-		if (pending) pending.projectId = created.project.id;
+		// Into the session it was started from, beside the recordings already there; a take
+		// started from the HUD, or whose session is gone, gets a session of its own.
+		const joined = target !== null && (await openSession(target));
+		if (!joined) {
+			await useProjectStore.getState().createProject(`Recording ${new Date().toLocaleString()}`);
+		}
+		if (pending) pending.projectId = useProjectStore.getState().projectId;
 		await useProjectStore.getState().addAsset(screenPath, label);
 		// Mark before the video element can fire `loadedmetadata`. The asset path is
 		// already on the document; waiting until the 60s seed finished let the first

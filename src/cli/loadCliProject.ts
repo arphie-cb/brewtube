@@ -153,7 +153,7 @@ async function loadLegacyProject(project: EditorProjectData): Promise<ExportProj
 export async function loadCliProject(projectPath: string): Promise<ExportProject> {
 	const loaded = await nativeBridgeClient.project.loadProjectFileFromPath(projectPath);
 	if (!loaded.success || loaded.project === undefined) {
-		throw new Error(loaded.error ?? loaded.message ?? "Failed to load project file");
+		throw new Error(loaded.error ?? loaded.message ?? "Failed to load session file");
 	}
 	if (isAxcutDocumentFile(loaded.project)) {
 		return loadDocumentProject(loaded.project, (videoPath) =>

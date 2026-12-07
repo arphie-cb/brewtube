@@ -83,16 +83,11 @@ export function AnnotationLayer({
 
 	const overlay = (annotation: AxcutAnnotationRegion) => (
 		<AnnotationOverlay
-			// La clé ne porte plus les champs de `blurData` : ils forçaient un remontage à chaque
-			// réglage du flou, pour resynchroniser un canvas de mosaïque qui n'existe plus. La
-			// taille du conteneur y reste, elle, parce qu'elle change le rect en px.
 			key={`${annotation.id}-${frameWidth}-${frameHeight}`}
 			annotation={annotation}
 			isSelected={annotation.id === selectedAnnotationId}
 			containerWidth={frameWidth}
 			containerHeight={frameHeight}
-			// Still on the footage but moving in the frame: its stored rect reads from there
-			// until its first gesture moves it into the frame.
 			box={annotation.space === "frame" ? frameBox : footage}
 			toFrame={toFrameSpace(annotation, footageInFrame)}
 			fitText={annotation.type === "text" ? fitText : undefined}

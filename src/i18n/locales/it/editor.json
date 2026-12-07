@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "Carica su CBPH",
 		"subtitle": "Invia un video a CBPH così il tuo team può guardarlo da un link di condivisione.",
-		"back": "Torna all’editor",
 		"file": "File video",
 		"chooseFile": "Scegli un video…",
 		"noFile": "Nessun file scelto",
@@ -528,5 +527,13 @@
 			"format": "Formato",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "Progetti",
+		"back": "Torna all’editor",
+		"empty": "Ancora nessun progetto. Registra o importa un video per iniziarne uno.",
+		"current": "Aperto ora",
+		"oneFile": "1 file",
+		"fileCount": "{{count}} file"
 	}
 }

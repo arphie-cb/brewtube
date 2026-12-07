@@ -261,41 +261,15 @@ describe("AppMenu", () => {
 		expect(screen.queryByRole("menu")).not.toBeInTheDocument();
 	});
 
-	it("saves diagnostics through main, the editor having no menu bar on Windows and Linux", () => {
-		const saveDiagnostics = vi.fn(() => Promise.resolve());
-		(window as unknown as { electronAPI?: unknown }).electronAPI = { saveDiagnostics };
-		try {
-			renderTopBar("Demo Project");
-			fireEvent.click(screen.getByRole("button", { name: /BrewTube/ }));
-			fireEvent.click(screen.getByRole("menuitem", { name: /actions\.saveDiagnostics/ }));
-			expect(saveDiagnostics).toHaveBeenCalledTimes(1);
-			expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-		} finally {
-			(window as unknown as { electronAPI?: unknown }).electronAPI = undefined;
-		}
-	});
-
-	it("offers the repo permanently and routes it through main, on every channel", async () => {
-		// The counterpart to the one-time ask after an export: this row is always there. It is
-		// deliberately NOT behind the update veto — a link to the repo root is the one thing a
-		// Store/Flathub/Snap copy may show, since it can walk nobody into a parallel install.
-		const openRepoPage = vi.fn(() => Promise.resolve());
-		(window as unknown as { electronAPI?: unknown }).electronAPI = { openRepoPage };
-		try {
-			renderTopBar("Demo Project");
-			fireEvent.click(screen.getByRole("button", { name: /BrewTube/ }));
-			// Present next to About even though Check for Updates is absent here (no channel
-			// answer in jsdom), which is the pairing that would break if the two ever shared a veto.
-			expect(
-				screen.queryByRole("menuitem", { name: /actions\.checkForUpdates/ }),
-			).not.toBeInTheDocument();
-			fireEvent.click(screen.getByRole("menuitem", { name: /actions\.starOnGithub/ }));
-			// No URL argument: the renderer holds no link, main owns the one it opens.
-			expect(openRepoPage).toHaveBeenCalledWith();
-			expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-		} finally {
-			(window as unknown as { electronAPI?: unknown }).electronAPI = undefined;
-		}
+	it("offers neither Save Diagnostics nor Star on GitHub", () => {
+		renderTopBar("Demo Project");
+		fireEvent.click(screen.getByRole("button", { name: /BrewTube/ }));
+		expect(
+			screen.queryByRole("menuitem", { name: /actions\.saveDiagnostics/ }),
+		).not.toBeInTheDocument();
+		expect(
+			screen.queryByRole("menuitem", { name: /actions\.starOnGithub/ }),
+		).not.toBeInTheDocument();
 	});
 
 	it("carries the file actions the bar used to show as three icons", () => {

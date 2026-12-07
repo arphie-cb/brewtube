@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "CBPH'ye yükle",
 		"subtitle": "Ekibinizin paylaşım bağlantısıyla izleyebilmesi için bir videoyu CBPH'ye gönderin.",
-		"back": "Düzenleyiciye dön",
 		"file": "Video dosyası",
 		"chooseFile": "Video seç…",
 		"noFile": "Dosya seçilmedi",
@@ -528,5 +527,13 @@
 			"format": "Biçim",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "Projeler",
+		"back": "Düzenleyiciye dön",
+		"empty": "Henüz proje yok. Başlamak için bir video kaydedin veya içe aktarın.",
+		"current": "Şu an açık",
+		"oneFile": "1 dosya",
+		"fileCount": "{{count}} dosya"
 	}
 }

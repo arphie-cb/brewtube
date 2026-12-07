@@ -192,7 +192,7 @@ describe("NewEditorShell shortcuts, with a dialog over the editor", () => {
 		expect(useProjectStore.getState().dirty).toBe(true);
 		expect(saveDocument).toHaveBeenCalledTimes(choice === "save" ? 1 : 0);
 		if (choice === "discard")
-			expect(screen.getByRole("dialog")).toHaveTextContent("openProjectDialog.title");
+			expect(screen.getByRole("dialog")).toHaveTextContent("sessionsPage.title");
 		else expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 	});
 
@@ -228,7 +228,7 @@ describe("NewEditorShell shortcuts, with a dialog over the editor", () => {
 			finishSave?.(true);
 		});
 		expect(screen.getAllByRole("dialog")).toHaveLength(1);
-		expect(screen.getByRole("dialog")).toHaveTextContent("openProjectDialog.title");
+		expect(screen.getByRole("dialog")).toHaveTextContent("sessionsPage.title");
 	});
 
 	it.each([
@@ -302,7 +302,7 @@ describe("NewEditorShell shortcuts, with a dialog over the editor", () => {
 		});
 		expect(saveDocument).toHaveBeenCalledOnce();
 		expect(saveDocument).toHaveBeenCalledWith(document, { history: true, protectLiveEdits: true });
-		expect(screen.getByRole("dialog")).toHaveTextContent("openProjectDialog.title");
+		expect(screen.getByRole("dialog")).toHaveTextContent("sessionsPage.title");
 	});
 	it.each([
 		"open",

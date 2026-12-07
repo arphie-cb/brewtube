@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "上傳到 CBPH",
 		"subtitle": "將影片傳送到 CBPH，團隊即可透過分享連結觀看。",
-		"back": "返回編輯器",
 		"file": "影片檔案",
 		"chooseFile": "選擇影片…",
 		"noFile": "未選擇檔案",
@@ -528,5 +527,13 @@
 			"format": "格式",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "專案",
+		"back": "返回編輯器",
+		"empty": "還沒有專案。錄製或匯入影片即可開始。",
+		"current": "目前開啟",
+		"oneFile": "1 個檔案",
+		"fileCount": "{{count}} 個檔案"
 	}
 }

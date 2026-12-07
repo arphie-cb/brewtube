@@ -118,7 +118,7 @@
 			"signedInAs": "Signed in as {{email}}",
 			"signOut": "Sign out",
 			"signOutBlocked": {
-				"unsaved": "Save your project before signing out.",
+				"unsaved": "Save your session before signing out.",
 				"recording": "Stop the recording before signing out."
 			}
 		}

@@ -349,23 +349,23 @@ function setupApplicationMenu() {
 			label: mainT("common", "actions.file") || "File",
 			submenu: [
 				{
-					label: mainT("dialogs", "unsavedChanges.newProject") || "New Project",
+					label: mainT("dialogs", "unsavedChanges.newProject") || "New Session",
 					accelerator: "CmdOrCtrl+N",
 					click: () => sendEditorMenuAction("menu-new-project"),
 				},
 				{ type: "separator" as const },
 				{
-					label: mainT("dialogs", "unsavedChanges.loadProject") || "Load Project…",
+					label: mainT("dialogs", "unsavedChanges.loadProject") || "Load Session…",
 					accelerator: "CmdOrCtrl+O",
 					click: () => sendEditorMenuAction("menu-load-project"),
 				},
 				{
-					label: mainT("dialogs", "unsavedChanges.saveProject") || "Save Project…",
+					label: mainT("dialogs", "unsavedChanges.saveProject") || "Save Session…",
 					accelerator: "CmdOrCtrl+S",
 					click: () => sendEditorMenuAction("menu-save-project"),
 				},
 				{
-					label: mainT("dialogs", "unsavedChanges.saveProjectAs") || "Save Project As…",
+					label: mainT("dialogs", "unsavedChanges.saveProjectAs") || "Save Session As…",
 					accelerator: "CmdOrCtrl+Shift+S",
 					click: () => sendEditorMenuAction("menu-save-project-as"),
 				},

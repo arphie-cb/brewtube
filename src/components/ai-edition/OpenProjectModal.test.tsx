@@ -72,7 +72,7 @@ describe("OpenProjectModal delete", () => {
 	it("asks before deleting instead of deleting on the first click", () => {
 		const { onDelete } = renderModal();
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 
 		expect(onDelete).not.toHaveBeenCalled();
 		expect(screen.getByText(/recordings are kept/i)).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe("OpenProjectModal delete", () => {
 	it("deletes the project the confirm was armed on", () => {
 		const { onDelete } = renderModal();
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[1]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[1]);
 		fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
 
 		expect(onDelete).toHaveBeenCalledWith("proj_two", "keep");
@@ -90,7 +90,7 @@ describe("OpenProjectModal delete", () => {
 	it("offers to trash the project's recordings, off by default", async () => {
 		const { onDelete, loadRecordings } = renderModal({ recordings: ownRecordings });
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 		expect(loadRecordings).toHaveBeenCalledWith("proj_one");
 		const toggle = await screen.findByRole("button", {
 			name: /move its recordings to the trash \(24 MB\)/i,
@@ -110,7 +110,7 @@ describe("OpenProjectModal delete", () => {
 			activeProjectId: "proj_one",
 		});
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 		expect(loadRecordings).not.toHaveBeenCalled();
 		expect(screen.getByText(/recordings are kept/i)).toBeInTheDocument();
 		fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
@@ -122,7 +122,7 @@ describe("OpenProjectModal delete", () => {
 		platform.current = "win32";
 		renderModal({ recordings: ownRecordings });
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 
 		expect(await screen.findByText(/recycle bin \(24 MB\)/i)).toBeInTheDocument();
 	});
@@ -130,7 +130,7 @@ describe("OpenProjectModal delete", () => {
 	it("names the projects whose recordings are kept", async () => {
 		renderModal({ recordings: { ...ownRecordings, keptFor: ["Demo v2"] } });
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 
 		expect(await screen.findByText(/used by Demo v2 are kept/i)).toBeInTheDocument();
 	});
@@ -138,7 +138,7 @@ describe("OpenProjectModal delete", () => {
 	it("offers no Trash and says why when a project file could not be read", async () => {
 		const { onDelete } = renderModal({ recordings: { ...noRecordings, unreadable: 1 } });
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 
 		expect(await screen.findByText(/couldn't be read/i)).toBeInTheDocument();
 		expect(screen.queryByRole("button", { name: /move its recordings/i })).not.toBeInTheDocument();
@@ -152,7 +152,7 @@ describe("OpenProjectModal delete", () => {
 			onDelete: async (_id, disposal) => (disposal === "trash" ? { trashFailed: true } : undefined),
 		});
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 		fireEvent.click(await screen.findByRole("button", { name: /move its recordings/i }));
 		fireEvent.click(screen.getByRole("button", { name: /^delete$/i }));
 
@@ -166,7 +166,7 @@ describe("OpenProjectModal delete", () => {
 	it("cancels back to the row", () => {
 		const { onDelete } = renderModal();
 
-		fireEvent.click(screen.getAllByRole("button", { name: /delete project/i })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: /delete session/i })[0]);
 		fireEvent.click(screen.getByRole("button", { name: /cancel/i }));
 
 		expect(onDelete).not.toHaveBeenCalled();

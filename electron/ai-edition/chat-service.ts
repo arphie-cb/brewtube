@@ -817,7 +817,7 @@ export function getSessionContextUsage(
 // We still hand it an empty (schema-valid) document so the LangGraph thread
 // can run, and the model simply won't call write tools against it.
 function emptyDocumentForTextOnly(projectId: string): AxcutDocument {
-	return createEmptyDocument({ title: "Untitled project", projectId });
+	return createEmptyDocument({ title: "Untitled session", projectId });
 }
 
 // --- Compaction (P3.7) ---------------------------------------------------

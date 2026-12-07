@@ -121,7 +121,7 @@ describe("EditorEmptyState (new editor)", () => {
 		expect(screen.getByText(/add a video to get started/i)).toBeInTheDocument();
 		// ponytail: no "Open project" button when a project is already loaded —
 		// the import button does the job.
-		expect(screen.queryByText(/open project/i)).not.toBeInTheDocument();
+		expect(screen.queryByText(/open session/i)).not.toBeInTheDocument();
 	});
 
 	it("shows both import + open-project buttons when no project is loaded", () => {
@@ -129,7 +129,7 @@ describe("EditorEmptyState (new editor)", () => {
 
 		expect(screen.getByText(/start with a recording/i)).toBeInTheDocument();
 		expect(screen.getByRole("button", { name: /import a video/i })).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: /open project/i })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /open session/i })).toBeInTheDocument();
 	});
 
 	it("leads with recording on a first run, and keeps import and open beside it", () => {
@@ -142,7 +142,7 @@ describe("EditorEmptyState (new editor)", () => {
 		fireEvent.click(buttons[0]);
 		expect(onRecord).toHaveBeenCalledTimes(1);
 		expect(screen.getByRole("button", { name: /import a video/i })).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: /open project/i })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /open session/i })).toBeInTheDocument();
 	});
 
 	it("does not offer to record into a project that only lacks media", () => {
@@ -272,7 +272,7 @@ describe("EditorEmptyState (new editor)", () => {
 		renderWithI18n(<EditorEmptyState hasProject={false} />);
 
 		await act(async () => {
-			fireEvent.click(screen.getByRole("button", { name: /open project/i }));
+			fireEvent.click(screen.getByRole("button", { name: /open session/i }));
 		});
 
 		await waitFor(() => {

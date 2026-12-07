@@ -725,6 +725,9 @@ let lastEnumeratedSources = new Map<string, DesktopCapturerSource>();
 const selectSourceGeneration = { value: 0 };
 let currentProjectPath: string | null = null;
 let currentRecordingSession: RecordingSession | null = null;
+/** BrewTube: the editor session a take started from the editor's Record button joins. */
+let recordingTargetSessionId: string | null = null;
+const SESSION_ID = /^[A-Za-z0-9_-]{1,128}$/;
 
 // Durable source of truth for the mic/camera/system-audio/cursor/source
 // choices a user makes in the editor's Rec-mode stage, so the HUD window's
@@ -2660,8 +2663,11 @@ export function registerIpcHandlers(
 	});
 
 	/** The editor's Record button: over to the HUD, which starts the take by itself. */
-	function startNewRecording() {
+	function startNewRecording(sessionId?: unknown) {
 		assertWindowsUpdateIdle();
+		// BrewTube: the take joins the session open in the editor, not a new one.
+		recordingTargetSessionId =
+			typeof sessionId === "string" && SESSION_ID.test(sessionId) ? sessionId : null;
 		_switchToHud?.();
 		const hudWindow = getMainWindow();
 		if (hudWindow && !hudWindow.isDestroyed()) {
@@ -2673,9 +2679,16 @@ export function registerIpcHandlers(
 			}
 		}
 	}
-	ipcMain.handle("start-new-recording", () => {
-		startNewRecording();
+	ipcMain.handle("start-new-recording", (_event, sessionId?: unknown) => {
+		startNewRecording(sessionId);
 		return { success: true };
+	});
+	// BrewTube: the editor takes the target once as it opens, whether a take came back or not,
+	// so a target left by a take that was cancelled can't pull a later HUD take into it.
+	ipcMain.handle("take-recording-target", () => {
+		const target = recordingTargetSessionId;
+		recordingTargetSessionId = null;
+		return target;
 	});
 
 	// Counts the countdowns that showed the overlay, so a Linux hide still waiting on its cleared
@@ -4986,7 +4999,7 @@ export function registerIpcHandlers(
 				return {
 					success: true,
 					path: trustedExistingProjectPath,
-					message: "Project saved successfully",
+					message: "Session saved successfully",
 				};
 			}
 
@@ -5013,7 +5026,7 @@ export function registerIpcHandlers(
 				return {
 					success: false,
 					canceled: true,
-					message: "Save project canceled",
+					message: "Save session canceled",
 				};
 			}
 
@@ -5023,13 +5036,13 @@ export function registerIpcHandlers(
 			return {
 				success: true,
 				path: result.filePath,
-				message: "Project saved successfully",
+				message: "Session saved successfully",
 			};
 		} catch (error) {
 			console.error("Failed to save project file:", error);
 			return {
 				success: false,
-				message: "Failed to save project file",
+				message: "Failed to save session file",
 				error: String(error),
 			};
 		}
@@ -5090,7 +5103,7 @@ export function registerIpcHandlers(
 			const result = await showOpenDialogOver(parent, dialogOptions);
 
 			if (result.canceled || result.filePaths.length === 0) {
-				return { success: false, canceled: true, message: "Open project canceled" };
+				return { success: false, canceled: true, message: "Open session canceled" };
 			}
 
 			const filePath = result.filePaths[0];
@@ -5118,7 +5131,7 @@ export function registerIpcHandlers(
 			console.error("Failed to load project file:", error);
 			return {
 				success: false,
-				message: "Failed to load project file",
+				message: "Failed to load session file",
 				error: String(error),
 			};
 		}
@@ -5135,7 +5148,7 @@ export function registerIpcHandlers(
 			}
 			// Validate extension and readability
 			if (path.extname(filePath).toLowerCase() !== `.${PROJECT_FILE_EXTENSION}`) {
-				return { success: false, message: "Not a BrewTube project file" };
+				return { success: false, message: "Not a BrewTube session file" };
 			}
 			const stats = await fs.stat(filePath).catch(() => null);
 			if (!stats?.isFile()) {
@@ -5180,7 +5193,7 @@ export function registerIpcHandlers(
 			console.error("Failed to load project file from path:", error);
 			return {
 				success: false,
-				message: "Failed to load project file",
+				message: "Failed to load session file",
 				error: String(error),
 			};
 		}
@@ -5193,7 +5206,7 @@ export function registerIpcHandlers(
 	async function loadCurrentProjectFile(): Promise<ProjectFileResult> {
 		try {
 			if (!currentProjectPath) {
-				return { success: false, message: "No active project" };
+				return { success: false, message: "No active session" };
 			}
 
 			const content = await fs.readFile(currentProjectPath, "utf-8");
@@ -5208,7 +5221,7 @@ export function registerIpcHandlers(
 			console.error("Failed to load current project file:", error);
 			return {
 				success: false,
-				message: "Failed to load current project file",
+				message: "Failed to load current session file",
 				error: String(error),
 			};
 		}

@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "CBPH にアップロード",
 		"subtitle": "動画を CBPH に送ると、チームが共有リンクから視聴できます。",
-		"back": "エディターに戻る",
 		"file": "動画ファイル",
 		"chooseFile": "動画を選択…",
 		"noFile": "ファイルが選択されていません",
@@ -528,5 +527,13 @@
 			"format": "形式",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "プロジェクト",
+		"back": "エディターに戻る",
+		"empty": "プロジェクトはまだありません。動画を録画するか読み込んで始めましょう。",
+		"current": "開いています",
+		"oneFile": "1 ファイル",
+		"fileCount": "{{count}} ファイル"
 	}
 }

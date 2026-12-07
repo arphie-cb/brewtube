@@ -50,6 +50,7 @@ const realActions = {
 	addAsset: useProjectStore.getState().addAsset,
 	replaceTimeline: useProjectStore.getState().replaceTimeline,
 	saveDocument: useProjectStore.getState().saveDocument,
+	loadProject: useProjectStore.getState().loadProject,
 };
 
 /** Stands in for the main-process recording slot: one value, set and read. */
@@ -96,9 +97,11 @@ describe("importPendingRecording", () => {
 		consumeFreshRecordingAutoZoomPending();
 		useProjectStore.setState({
 			document: null,
+			projectId: null,
 			createProject,
 			addAsset,
 			replaceTimeline,
+			loadProject: realActions.loadProject,
 		});
 	});
 
@@ -143,6 +146,52 @@ describe("importPendingRecording", () => {
 		expect(createProject).toHaveBeenCalledTimes(1);
 		expect(addAsset).toHaveBeenCalledWith("C:\\recordings\\recording-1.mp4", "recording-1.mp4");
 		expect(api.setCurrentRecordingSession).toHaveBeenCalledWith(null);
+	});
+
+	// BrewTube: a second take started from the editor's Record button belongs beside the first
+	// one, not in a session of its own that hides it.
+	it("adds a take started from an open session to that session", async () => {
+		const api = stubElectronApi("/recordings/recording-2.mp4");
+		const target = vi.fn(async () => "proj_open");
+		Object.assign(api, { takeRecordingTarget: target });
+		const loadProject = vi.fn(async (id: string) => {
+			useProjectStore.setState({ projectId: id });
+		});
+		useProjectStore.setState({ loadProject });
+
+		await expect(importPendingRecording()).resolves.toBe(true);
+
+		expect(loadProject).toHaveBeenCalledWith("proj_open");
+		expect(createProject).not.toHaveBeenCalled();
+		expect(addAsset).toHaveBeenCalledWith("/recordings/recording-2.mp4", "recording-2.mp4");
+	});
+
+	it("falls back to a new session when the one it was started from can't be opened", async () => {
+		const api = stubElectronApi("/recordings/recording-2.mp4");
+		Object.assign(api, { takeRecordingTarget: vi.fn(async () => "proj_gone") });
+		useProjectStore.setState({
+			projectId: null,
+			loadProject: vi.fn(async () => {
+				throw new Error("Project not found");
+			}),
+		});
+
+		await expect(importPendingRecording()).resolves.toBe(true);
+
+		expect(createProject).toHaveBeenCalledTimes(1);
+		expect(addAsset).toHaveBeenCalledTimes(1);
+	});
+
+	// The target is spent as the editor opens, so a take cancelled after the Record button
+	// can't pull a later take from the HUD into that session.
+	it("spends the target even when no take came back", async () => {
+		const api = stubElectronApi(null);
+		const target = vi.fn(async () => "proj_open");
+		Object.assign(api, { takeRecordingTarget: target });
+
+		await expect(importPendingRecording()).resolves.toBe(false);
+
+		expect(target).toHaveBeenCalledTimes(1);
 	});
 
 	// The regression: the editor window is destroyed and recreated on every open,

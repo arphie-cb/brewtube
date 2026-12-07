@@ -109,7 +109,7 @@ describe("UploadPage, with a video in the editor", () => {
 
 		act(() => exportJob.progress(0.42));
 		expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "42");
-		expect(screen.queryByRole("button", { name: "upload.submit" })).toBeNull();
+		expect(screen.getByRole("button", { name: "upload.submit" })).toBeDisabled();
 
 		await act(async () => exportJob.finish("/rec/Login_bug-20261201-120000.mp4"));
 		expect(screen.getByRole("status")).toHaveTextContent("upload.uploading");
@@ -232,11 +232,30 @@ describe("UploadPage, with nothing in the editor", () => {
 	});
 });
 
-it("goes back to the editor", () => {
-	const onClose = vi.fn();
-	render(<UploadPage document={null} onClose={onClose} />);
-	fireEvent.click(screen.getByRole("button", { name: "upload.back" }));
-	expect(onClose).toHaveBeenCalledTimes(1);
+describe("UploadPage, as a popup", () => {
+	it("is a dialog titled for CBPH", () => {
+		render(<UploadPage document={null} onClose={noop} />);
+		expect(screen.getByRole("dialog")).toHaveTextContent("upload.title");
+	});
+
+	it("closes from Cancel, the close button and Escape", () => {
+		const onClose = vi.fn();
+		render(<UploadPage document={null} onClose={onClose} />);
+		fireEvent.click(screen.getByRole("button", { name: "upload.cancel" }));
+		fireEvent.click(screen.getByRole("button", { name: "actions.close" }));
+		fireEvent.keyDown(document, { key: "Escape" });
+		expect(onClose).toHaveBeenCalledTimes(3);
+	});
+
+	it("keeps a render under way when the click lands beside the card", () => {
+		const onClose = vi.fn();
+		const { container } = render(<UploadPage document={editorDocument()} onClose={onClose} />);
+		fireEvent.click(screen.getByRole("button", { name: "upload.submit" }));
+		const backdrop = container.ownerDocument.querySelector('[role="dialog"] > [aria-hidden]');
+		if (!backdrop) throw new Error("no backdrop");
+		fireEvent.click(backdrop);
+		expect(onClose).not.toHaveBeenCalled();
+	});
 });
 
 describe("UploadPage, the video's details", () => {

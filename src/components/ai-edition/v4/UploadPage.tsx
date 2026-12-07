@@ -1,15 +1,17 @@
-// BrewTube: the Upload page the editor's top bar opens, for sending a video to CBPH.
+// BrewTube: the Upload popup the editor's top bar opens, for sending a video to CBPH. A ModalShell,
+// like the Export dialog; closing it stops a render or an upload under way.
 //
 // By default it uploads the video in the editor, edits and all: Upload first renders it through
 // the same exporter as Export (uploadExport.ts), then sends that MP4. A file from elsewhere can
-// still be picked instead, behind a link. The main process does the sending (src/lib/cbph/upload.ts).
+// still be picked instead, with the button beside the "Video file" label. The main process does
+// the sending (src/lib/cbph/upload.ts).
 //
 // A failed upload keeps the rendered file and its idempotency key, so "Upload" again resends the
 // same video without rendering it twice, and CBPH files it once however many tries it takes.
 //
 // Kept in its own files, away from upstream OpenScreen's editor code, so upstream updates keep
 // merging cleanly.
-import { ArrowLeft, ExternalLink, FileVideo, RefreshCw, Upload } from "lucide-react";
+import { ExternalLink, FileVideo, Loader2, RefreshCw, Upload } from "lucide-react";
 import {
 	type ChangeEvent,
 	type FormEvent,
@@ -24,6 +26,7 @@ import type { AxcutDocument } from "@/lib/ai-edition/schema";
 import type { CbphUploadResult, CbphVideoInfo } from "@/lib/cbph/upload";
 import { buildNativeClipList } from "../ExportDialog";
 import { exportErrorMessage } from "../exportError";
+import { ModalShell } from "../Modals";
 import styles from "./UploadPage.module.css";
 import { type UploadTarget, UploadTargetPicker } from "./UploadTargetPicker";
 import {
@@ -91,6 +94,7 @@ function safeEstimate(document: AxcutDocument | null): UploadExportEstimate | nu
 
 export function UploadPage({ document, onClose }: UploadPageProps) {
 	const t = useScopedT("editor");
+	const tc = useScopedT("common");
 	const id = useId();
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	const hasEditorVideo = useMemo(
@@ -118,7 +122,7 @@ export function UploadPage({ document, onClose }: UploadPageProps) {
 	// The upload under way, by key; cleared when it ends or is stopped.
 	const sending = useRef<string | null>(null);
 
-	// Leaving the page stops a render or an upload nobody is waiting for.
+	// Closing the popup stops a render or an upload nobody is waiting for.
 	useEffect(
 		() => () => {
 			job.current?.cancel();
@@ -274,190 +278,190 @@ export function UploadPage({ document, onClose }: UploadPageProps) {
 		</button>
 	) : null;
 
+	const footer = (
+		<div className={styles.actions}>
+			<button type="button" className={styles.secondaryBtn} onClick={busy ? cancel : onClose}>
+				{phase.kind === "uploaded" ? tc("actions.close") : t("upload.cancel")}
+			</button>
+			<button type="submit" form={`${id}-form`} className={styles.primaryBtn} disabled={!canSubmit}>
+				{busy ? (
+					<Loader2 size={15} aria-hidden className="animate-spin" />
+				) : (
+					<Upload size={15} aria-hidden />
+				)}
+				{t("upload.submit")}
+			</button>
+		</div>
+	);
+
 	return (
-		<section className={styles.page} aria-labelledby={`${id}-heading`}>
-			<div className={styles.inner}>
-				<button type="button" className={styles.back} onClick={onClose}>
-					<ArrowLeft size={15} aria-hidden />
-					{t("upload.back")}
-				</button>
-
-				<h1 id={`${id}-heading`} className={styles.heading}>
-					{t("upload.title")}
-				</h1>
-				<p className={styles.subtitle}>{t("upload.subtitle")}</p>
-
-				<form className={styles.card} onSubmit={submit}>
-					<div className={styles.field}>
-						<div className={styles.fieldHeader}>
-							<span className={styles.label} id={`${id}-file-label`}>
-								{t("upload.file")}
-							</span>
-							{switchButton}
-						</div>
-
-						{source === "editor" ? (
-							<div className={styles.editorVideo} data-testid="upload-editor-video">
-								<FileVideo size={18} aria-hidden className={styles.editorVideoIcon} />
-								<div className={styles.editorVideoText}>
-									<span className={styles.editorVideoName}>{t("upload.editorVideo")}</span>
-									<span className={styles.hint}>{t("upload.editorVideoHint")}</span>
-								</div>
-							</div>
-						) : (
-							<>
-								{!hasEditorVideo ? (
-									<p className={styles.hint}>{t("upload.noEditorVideo")}</p>
-								) : null}
-								<div className={styles.fileRow}>
-									<button
-										type="button"
-										className={styles.secondaryBtn}
-										aria-describedby={`${id}-file-label`}
-										onClick={() => fileInputRef.current?.click()}
-									>
-										<FileVideo size={15} aria-hidden />
-										{t("upload.chooseFile")}
-									</button>
-									<span className={styles.fileName} data-testid="upload-file-name">
-										{file ? `${file.name} · ${formatMegabytes(file.size)}` : t("upload.noFile")}
-									</span>
-									<input
-										ref={fileInputRef}
-										type="file"
-										accept="video/*"
-										className={styles.hiddenInput}
-										aria-labelledby={`${id}-file-label`}
-										onChange={pickFile}
-									/>
-								</div>
-							</>
-						)}
-
-						{source === "editor" && estimate ? (
-							<VideoDetails
-								durationSeconds={videoInfo?.durationSeconds ?? estimate.durationSeconds}
-								width={videoInfo?.width ?? estimate.width}
-								height={videoInfo?.height ?? estimate.height}
-								size={
-									videoInfo
-										? formatSize(videoInfo.sizeBytes)
-										: estimate.maxBytes
-											? t("upload.details.sizeUpTo", { size: formatSize(estimate.maxBytes) })
-											: null
-								}
-								format={t("upload.details.formatEditor", { fps: String(UPLOAD_EXPORT_FPS) })}
-							/>
-						) : null}
-						{source === "file" && file ? (
-							<VideoDetails
-								durationSeconds={videoInfo?.durationSeconds ?? null}
-								width={videoInfo?.width ?? null}
-								height={videoInfo?.height ?? null}
-								size={formatSize(videoInfo?.sizeBytes ?? file.size)}
-								format={null}
-							/>
-						) : null}
+		<ModalShell
+			open
+			onClose={onClose}
+			// A stray click beside the card must not throw away a render or an upload under way.
+			closeOnBackdrop={!busy}
+			title={t("upload.title")}
+			subtitle={t("upload.subtitle")}
+			wide
+			footer={footer}
+		>
+			<form id={`${id}-form`} className={styles.form} onSubmit={submit}>
+				<div className={styles.field}>
+					<div className={styles.fieldHeader}>
+						<span className={styles.label} id={`${id}-file-label`}>
+							{t("upload.file")}
+						</span>
+						{switchButton}
 					</div>
 
-					<label className={styles.field}>
-						<span className={styles.label}>{t("upload.videoTitle")}</span>
-						<input
-							className={styles.input}
-							value={title}
-							disabled={busy}
-							maxLength={200}
-							onChange={(event) => setTitle(event.target.value)}
-						/>
-					</label>
-
-					<label className={styles.field}>
-						<span className={styles.label}>
-							{t("upload.description")} <span className={styles.hint}>{t("upload.optional")}</span>
-						</span>
-						<textarea
-							className={styles.textarea}
-							value={description}
-							rows={3}
-							disabled={busy}
-							maxLength={5000}
-							placeholder={t("upload.descriptionPlaceholder")}
-							onChange={(event) => setDescription(event.target.value)}
-						/>
-					</label>
-
-					<UploadTargetPicker value={target} onChange={setTarget} disabled={busy} />
-
-					{exporting ? (
-						<div className={styles.progress}>
-							<div className={styles.progressLabel} role="status">
-								{t("upload.exporting", { percent: Math.round(phase.fraction * 100) })}
+					{source === "editor" ? (
+						<div className={styles.editorVideo} data-testid="upload-editor-video">
+							<FileVideo size={18} aria-hidden className={styles.editorVideoIcon} />
+							<div className={styles.editorVideoText}>
+								<span className={styles.editorVideoName}>{t("upload.editorVideo")}</span>
+								<span className={styles.hint}>{t("upload.editorVideoHint")}</span>
 							</div>
-							<div
-								className={styles.progressTrack}
-								role="progressbar"
-								aria-valuemin={0}
-								aria-valuemax={100}
-								aria-valuenow={Math.round(phase.fraction * 100)}
-							>
-								<div
-									className={styles.progressFill}
-									style={{ width: `${Math.round(phase.fraction * 100)}%` }}
-								/>
-							</div>
-							<button type="button" className={styles.secondaryBtn} onClick={cancel}>
-								{t("upload.cancel")}
-							</button>
-						</div>
-					) : uploading ? (
-						<div className={styles.progress}>
-							<div className={styles.progressLabel} role="status">
-								{t("upload.uploading")}
-							</div>
-							<div className={styles.progressTrack} role="progressbar" aria-busy="true">
-								<div className={styles.progressIndeterminate} />
-							</div>
-							<button type="button" className={styles.secondaryBtn} onClick={cancel}>
-								{t("upload.cancel")}
-							</button>
 						</div>
 					) : (
-						<button type="submit" className={styles.primaryBtn} disabled={!canSubmit}>
-							<Upload size={15} aria-hidden />
-							{t("upload.submit")}
-						</button>
-					)}
-
-					{phase.kind === "uploaded" ? (
-						<p className={styles.notice} role="status">
-							{t("upload.uploaded")}{" "}
-							{phase.url ? (
+						<>
+							{!hasEditorVideo ? <p className={styles.hint}>{t("upload.noEditorVideo")}</p> : null}
+							<div className={styles.fileRow}>
 								<button
 									type="button"
-									className={styles.linkBtn}
-									onClick={() => {
-										if (phase.url) void window.electronAPI?.openExternalUrl?.(phase.url);
-									}}
+									className={styles.secondaryBtn}
+									aria-describedby={`${id}-file-label`}
+									onClick={() => fileInputRef.current?.click()}
 								>
-									{t("upload.openInCbph")}
-									<ExternalLink size={13} aria-hidden />
+									<FileVideo size={15} aria-hidden />
+									{t("upload.chooseFile")}
 								</button>
-							) : null}
-						</p>
+								<span className={styles.fileName} data-testid="upload-file-name">
+									{file ? `${file.name} · ${formatMegabytes(file.size)}` : t("upload.noFile")}
+								</span>
+								<input
+									ref={fileInputRef}
+									type="file"
+									accept="video/*"
+									className={styles.hiddenInput}
+									aria-labelledby={`${id}-file-label`}
+									onChange={pickFile}
+								/>
+							</div>
+						</>
+					)}
+
+					{source === "editor" && estimate ? (
+						<VideoDetails
+							durationSeconds={videoInfo?.durationSeconds ?? estimate.durationSeconds}
+							width={videoInfo?.width ?? estimate.width}
+							height={videoInfo?.height ?? estimate.height}
+							size={
+								videoInfo
+									? formatSize(videoInfo.sizeBytes)
+									: estimate.maxBytes
+										? t("upload.details.sizeUpTo", { size: formatSize(estimate.maxBytes) })
+										: null
+							}
+							format={t("upload.details.formatEditor", { fps: String(UPLOAD_EXPORT_FPS) })}
+						/>
 					) : null}
-					{phase.kind === "error" ? (
-						<div className={styles.error} role="alert">
-							<p className={styles.errorMessage}>{phase.message}</p>
-							{phase.detail ? (
-								<code className={styles.errorDetail} data-testid="upload-error-detail">
-									{phase.detail}
-								</code>
-							) : null}
+					{source === "file" && file ? (
+						<VideoDetails
+							durationSeconds={videoInfo?.durationSeconds ?? null}
+							width={videoInfo?.width ?? null}
+							height={videoInfo?.height ?? null}
+							size={formatSize(videoInfo?.sizeBytes ?? file.size)}
+							format={null}
+						/>
+					) : null}
+				</div>
+
+				<label className={styles.field}>
+					<span className={styles.label}>{t("upload.videoTitle")}</span>
+					<input
+						className={styles.input}
+						value={title}
+						disabled={busy}
+						maxLength={200}
+						onChange={(event) => setTitle(event.target.value)}
+					/>
+				</label>
+
+				<label className={styles.field}>
+					<span className={styles.label}>
+						{t("upload.description")} <span className={styles.hint}>{t("upload.optional")}</span>
+					</span>
+					<textarea
+						className={styles.textarea}
+						value={description}
+						rows={3}
+						disabled={busy}
+						maxLength={5000}
+						placeholder={t("upload.descriptionPlaceholder")}
+						onChange={(event) => setDescription(event.target.value)}
+					/>
+				</label>
+
+				<UploadTargetPicker value={target} onChange={setTarget} disabled={busy} />
+
+				{exporting ? (
+					<div className={styles.progress}>
+						<div className={styles.progressLabel} role="status">
+							{t("upload.exporting", { percent: Math.round(phase.fraction * 100) })}
 						</div>
-					) : null}
-				</form>
-			</div>
-		</section>
+						<div
+							className={styles.progressTrack}
+							role="progressbar"
+							aria-valuemin={0}
+							aria-valuemax={100}
+							aria-valuenow={Math.round(phase.fraction * 100)}
+						>
+							<div
+								className={styles.progressFill}
+								style={{ width: `${Math.round(phase.fraction * 100)}%` }}
+							/>
+						</div>
+					</div>
+				) : uploading ? (
+					<div className={styles.progress}>
+						<div className={styles.progressLabel} role="status">
+							{t("upload.uploading")}
+						</div>
+						<div className={styles.progressTrack} role="progressbar" aria-busy="true">
+							<div className={styles.progressIndeterminate} />
+						</div>
+					</div>
+				) : null}
+
+				{phase.kind === "uploaded" ? (
+					<p className={styles.notice} role="status">
+						{t("upload.uploaded")}{" "}
+						{phase.url ? (
+							<button
+								type="button"
+								className={styles.linkBtn}
+								onClick={() => {
+									if (phase.url) void window.electronAPI?.openExternalUrl?.(phase.url);
+								}}
+							>
+								{t("upload.openInCbph")}
+								<ExternalLink size={13} aria-hidden />
+							</button>
+						) : null}
+					</p>
+				) : null}
+				{phase.kind === "error" ? (
+					<div className={styles.error} role="alert">
+						<p className={styles.errorMessage}>{phase.message}</p>
+						{phase.detail ? (
+							<code className={styles.errorDetail} data-testid="upload-error-detail">
+								{phase.detail}
+							</code>
+						) : null}
+					</div>
+				) : null}
+			</form>
+		</ModalShell>
 	);
 }
 

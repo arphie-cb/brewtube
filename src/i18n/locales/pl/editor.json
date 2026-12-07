@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "Prześlij do CBPH",
 		"subtitle": "Wyślij film do CBPH, aby zespół mógł go obejrzeć przez link do udostępnienia.",
-		"back": "Wróć do edytora",
 		"file": "Plik wideo",
 		"chooseFile": "Wybierz film…",
 		"noFile": "Nie wybrano pliku",
@@ -528,5 +527,13 @@
 			"format": "Format",
 			"formatEditor": "MP4 · H.264 · {{fps}} kl./s"
 		}
+	},
+	"sessionsPage": {
+		"title": "Projekty",
+		"back": "Wróć do edytora",
+		"empty": "Nie ma jeszcze projektów. Nagraj lub zaimportuj wideo, aby zacząć.",
+		"current": "Otwarty",
+		"oneFile": "1 plik",
+		"fileCount": "Pliki: {{count}}"
 	}
 }

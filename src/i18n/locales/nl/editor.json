@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "Uploaden naar CBPH",
 		"subtitle": "Stuur een video naar CBPH zodat je team hem via een deellink kan bekijken.",
-		"back": "Terug naar de editor",
 		"file": "Videobestand",
 		"chooseFile": "Video kiezen…",
 		"noFile": "Geen bestand gekozen",
@@ -528,5 +527,13 @@
 			"format": "Formaat",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "Projecten",
+		"back": "Terug naar de editor",
+		"empty": "Nog geen projecten. Neem een video op of importeer er een om te beginnen.",
+		"current": "Nu geopend",
+		"oneFile": "1 bestand",
+		"fileCount": "{{count}} bestanden"
 	}
 }

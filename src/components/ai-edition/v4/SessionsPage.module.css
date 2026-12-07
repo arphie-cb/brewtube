@@ -1,0 +1,308 @@
+/* BrewTube's Sessions page. It covers the editor under the 58px top bar, which stays usable:
+   picking a mode there closes the page. */
+.page {
+	position: fixed;
+	top: 58px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 40;
+	overflow-y: auto;
+	background: var(--bg);
+	color: var(--fg);
+}
+
+/* Full width: the grid takes as many columns as the window has room for. The side padding
+   grows with the window, from 16px on a narrow one to 48px on a wide one. */
+.inner {
+	padding: clamp(16px, 3vw, 32px) clamp(16px, 3vw, 48px) 48px;
+}
+
+.back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 30px;
+	padding: 0 10px 0 8px;
+	margin-left: -8px;
+	border: 1px solid transparent;
+	border-radius: 9px;
+	background: transparent;
+	color: var(--fg-2);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+.back:hover {
+	background: var(--surface-1);
+	border-color: var(--border);
+}
+
+.header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin: 20px 0 16px;
+}
+
+.heading {
+	margin: 0 0 6px;
+	font-size: 22px;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	color: var(--fg-emphasis);
+}
+
+.subtitle {
+	margin: 0;
+	font-size: 14px;
+	color: var(--fg-2);
+}
+
+.search {
+	position: relative;
+	display: block;
+	max-width: 420px;
+	margin-bottom: 20px;
+}
+.searchIcon {
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--muted);
+	pointer-events: none;
+}
+.searchInput {
+	width: 100%;
+	height: 36px;
+	padding: 0 10px 0 32px;
+	border: 1px solid var(--border-hi);
+	border-radius: var(--r-sm);
+	background: var(--surface);
+	color: var(--fg);
+	font-size: 14px;
+}
+.searchInput:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: var(--focus-ring);
+}
+
+.empty {
+	margin: 48px 0;
+	text-align: center;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+	gap: clamp(12px, 1.5vw, 20px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border: 1px solid var(--border);
+	border-radius: var(--r-lg);
+	background: var(--surface);
+	overflow: hidden;
+	transition: border-color 120ms ease;
+}
+.card:hover {
+	border-color: var(--border-hi);
+}
+.cardActive {
+	border-color: var(--accent);
+}
+.cardActive:hover {
+	border-color: var(--accent);
+}
+
+.cardOpen {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.cardOpen:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 2px var(--accent);
+	border-radius: var(--r-lg);
+}
+
+.thumb {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 16 / 9;
+	background: linear-gradient(135deg, var(--surface-2), var(--surface-1));
+	border-bottom: 1px solid var(--border);
+	color: var(--muted);
+}
+.cardOpen:hover .thumb {
+	color: var(--accent);
+}
+
+.cardBody {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px 14px;
+	min-width: 0;
+}
+
+.cardTitle {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--fg-emphasis);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cardMeta {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--fg-2);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.badge {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	padding: 2px 8px;
+	border-radius: var(--r-pill);
+	background: var(--accent);
+	color: var(--accent-on);
+	font-size: 11px;
+	font-weight: 600;
+	pointer-events: none;
+}
+
+/* On the thumbnail's corner; shown on hover or focus so the grid stays calm. */
+.deleteBtn {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--border);
+	border-radius: var(--r-sm);
+	background: var(--surface);
+	color: var(--muted);
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 120ms ease;
+}
+.card:hover .deleteBtn,
+.deleteBtn:focus-visible {
+	opacity: 1;
+}
+.deleteBtn:hover {
+	color: var(--danger);
+	border-color: var(--danger-hatch);
+}
+@media (hover: none) {
+	.deleteBtn {
+		opacity: 1;
+	}
+}
+
+/* The card while its delete is being confirmed. */
+.cardConfirm {
+	gap: 8px;
+	padding: 14px;
+	background: var(--danger-soft);
+	border-color: var(--danger-hatch);
+}
+.confirmText {
+	margin: 0;
+	font-size: 13px;
+	color: var(--fg);
+}
+.confirmNote {
+	margin: 0;
+	font-size: 12px;
+	color: var(--muted);
+}
+.confirmToggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+}
+.confirmActions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+.secondaryBtn,
+.dangerBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	height: 32px;
+	padding: 0 12px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.secondaryBtn {
+	border: 1px solid var(--border-hi);
+	background: var(--surface-1);
+	color: var(--fg);
+}
+.secondaryBtn:hover {
+	border-color: var(--accent);
+}
+.dangerBtn {
+	border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+	background: color-mix(in srgb, var(--danger) 14%, transparent);
+	color: var(--danger);
+}
+.dangerBtn:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--danger) 22%, transparent);
+}
+.dangerBtn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* A narrow window: the header stacks, and search and Browse take the whole width. */
+@media (max-width: 640px) {
+	.header {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.search {
+		max-width: none;
+	}
+	.heading {
+		font-size: 20px;
+	}
+}

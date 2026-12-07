@@ -484,7 +484,6 @@
 	"upload": {
 		"title": "Tải lên CBPH",
 		"subtitle": "Gửi video lên CBPH để nhóm của bạn xem qua liên kết chia sẻ.",
-		"back": "Quay lại trình chỉnh sửa",
 		"file": "Tệp video",
 		"chooseFile": "Chọn video…",
 		"noFile": "Chưa chọn tệp",
@@ -528,5 +527,13 @@
 			"format": "Định dạng",
 			"formatEditor": "MP4 · H.264 · {{fps}} fps"
 		}
+	},
+	"sessionsPage": {
+		"title": "Dự án",
+		"back": "Quay lại trình chỉnh sửa",
+		"empty": "Chưa có dự án nào. Hãy quay hoặc nhập một video để bắt đầu.",
+		"current": "Đang mở",
+		"oneFile": "1 tệp",
+		"fileCount": "{{count}} tệp"
 	}
 }

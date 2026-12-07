@@ -167,9 +167,10 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	switchToHud: () => {
 		return ipcRenderer.invoke("switch-to-hud");
 	},
-	startNewRecording: () => {
-		return ipcRenderer.invoke("start-new-recording");
+	startNewRecording: (sessionId?: string) => {
+		return ipcRenderer.invoke("start-new-recording", sessionId);
 	},
+	takeRecordingTarget: () => ipcRenderer.invoke("take-recording-target") as Promise<string | null>,
 	openSourceSelector: () => {
 		return ipcRenderer.invoke("open-source-selector");
 	},

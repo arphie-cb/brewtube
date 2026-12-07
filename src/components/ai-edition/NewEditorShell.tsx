@@ -66,7 +66,6 @@ import { ChatStripPanel } from "./LeftPanel";
 import {
 	EditClipModal,
 	NewProjectModal,
-	OpenProjectModal,
 	type StartingPoint,
 	UnsavedChangesModal,
 	type UnsavedChoice,
@@ -79,6 +78,7 @@ import { type EditorMode, EditorTopBar } from "./v4/EditorTopBar";
 import { type Facet, FloatingInspector } from "./v4/FloatingInspector";
 import { MediaStage } from "./v4/MediaStage";
 import { RecStage } from "./v4/RecStage";
+import { SessionsPage } from "./v4/SessionsPage";
 import { UploadPage } from "./v4/UploadPage";
 import { V4Timeline } from "./v4/V4Timeline";
 
@@ -285,6 +285,7 @@ export function NewEditorShell() {
 	const [inspectorOpen, setInspectorOpen] = useState(true);
 	const [facet, setFacet] = useState<Facet>("effects");
 	const [openProjectOpen, setOpenProjectOpen] = useState(false);
+	const closeSessionsPage = useCallback(() => setOpenProjectOpen(false), []);
 	const [newProjectOpen, setNewProjectOpen] = useState(false);
 	// Crop + trim in/out both live in EditClipModal now (per-clip), reachable
 	// from the timeline (double-click / pencil icon) and the inspector's
@@ -438,7 +439,8 @@ export function NewEditorShell() {
 			if (!window.electronAPI) return;
 			try {
 				if (await importPendingRecording((warning) => toast.warning(warning))) {
-					toast.success("Recording added to a new project");
+					const title = useProjectStore.getState().document?.project.title;
+					toast.success(title ? `Recording added to “${title}”` : "Recording added");
 					return;
 				}
 			} catch (err) {
@@ -1032,9 +1034,11 @@ export function NewEditorShell() {
 				}
 				if (unsavedPromptRef.current !== prompt) return;
 				if (action === "record") {
-					void window.electronAPI?.startNewRecording?.().catch((err) => {
-						console.warn("[editor] failed to start a new recording:", err);
-					});
+					void window.electronAPI
+						?.startNewRecording?.(useProjectStore.getState().projectId ?? undefined)
+						.catch((err) => {
+							console.warn("[editor] failed to start a new recording:", err);
+						});
 				}
 				settle(choice);
 			})();
@@ -1045,9 +1049,11 @@ export function NewEditorShell() {
 	const handleNewRecording = useCallback(async () => {
 		const choice = await promptUnsaved("record");
 		if (choice !== "cancel") {
-			void window.electronAPI?.startNewRecording?.().catch((err) => {
-				console.warn("[editor] failed to start a new recording:", err);
-			});
+			void window.electronAPI
+				?.startNewRecording?.(useProjectStore.getState().projectId ?? undefined)
+				.catch((err) => {
+					console.warn("[editor] failed to start a new recording:", err);
+				});
 		}
 	}, [promptUnsaved]);
 
@@ -1710,6 +1716,7 @@ export function NewEditorShell() {
 				mode={mode}
 				onModeChange={(next) => {
 					setUploadOpen(false);
+					setOpenProjectOpen(false);
 					setMode(next);
 				}}
 				projectTitle={project?.title ?? null}
@@ -1895,16 +1902,6 @@ export function NewEditorShell() {
 			) : null}
 
 			{/* Modals */}
-			<OpenProjectModal
-				open={openProjectOpen}
-				onClose={() => setOpenProjectOpen(false)}
-				projects={projectSummaries}
-				activeProjectId={projectId}
-				onSelect={handleSelectProject}
-				onDelete={handleDeleteProject}
-				loadRecordings={nativeBridgeClient.aiEdition.recordings}
-				onBrowse={handleBrowseProject}
-			/>
 			<NewProjectModal
 				open={newProjectOpen}
 				onClose={() => setNewProjectOpen(false)}
@@ -1952,6 +1949,18 @@ export function NewEditorShell() {
 				onChoose={handleConfirmUnsaved}
 			/>
 			{uploadOpen ? <UploadPage document={document} onClose={() => setUploadOpen(false)} /> : null}
+			{/* BrewTube: Open session is a page with every session in a grid (SessionsPage.tsx). */}
+			{openProjectOpen ? (
+				<SessionsPage
+					sessions={projectSummaries}
+					activeSessionId={projectId}
+					onSelect={handleSelectProject}
+					onDelete={handleDeleteProject}
+					loadRecordings={nativeBridgeClient.aiEdition.recordings}
+					onBrowse={handleBrowseProject}
+					onClose={closeSessionsPage}
+				/>
+			) : null}
 			<ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} document={document} />
 			<AddAudioLayerDialog
 				open={voiceoverFlow !== null}

@@ -53,7 +53,10 @@ interface Window {
 		getSources: (opts: Electron.SourcesOptions) => Promise<ProcessedDesktopSource[]>;
 		switchToEditor: () => Promise<void>;
 		switchToHud: () => Promise<void>;
-		startNewRecording: () => Promise<{ success: boolean; error?: string }>;
+		/** `sessionId`: the editor session the take joins (BrewTube); a new one when absent. */
+		startNewRecording: (sessionId?: string) => Promise<{ success: boolean; error?: string }>;
+		/** The session the next take joins, once: the editor takes it as it opens. */
+		takeRecordingTarget: () => Promise<string | null>;
 		openSourceSelector: () => Promise<{
 			opened: boolean;
 			reason?: string;

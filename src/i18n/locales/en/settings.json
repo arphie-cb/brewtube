@@ -151,10 +151,10 @@
 		"revealWindows": "Show in Explorer",
 		"revealLinux": "Show in folder",
 		"rename": "Rename",
-		"update": "Update from current project",
-		"useForNewProjects": "Use for new projects",
-		"stopForNewProjects": "Stop using for new projects",
-		"newProjectsBadge": "New projects",
+		"update": "Update from current session",
+		"useForNewProjects": "Use for new sessions",
+		"stopForNewProjects": "Stop using for new sessions",
+		"newProjectsBadge": "New sessions",
 		"delete": "Delete",
 		"confirmDelete": "Delete “{{name}}”?",
 		"applied": "Applied “{{name}}”",
@@ -206,7 +206,7 @@
 	"captions": {
 		"showBackground": "Show background",
 		"deleteTranslation": "Delete this translation",
-		"legacyAnnotations": "This project still contains caption annotations from the old captions feature ({{count}}). They render on top of the caption layer.",
+		"legacyAnnotations": "This session still contains caption annotations from the old captions feature ({{count}}). They render on top of the caption layer.",
 		"backgroundOpacity": "Opacity",
 		"backgroundColor": "Background color",
 		"translationIsNonDestructive": "Translations are stored beside the transcript, never in it — the original text and its timings stay untouched.",
@@ -317,7 +317,7 @@
 		"reactiveWebcam": "Shrink on zoom",
 		"reactiveWebcamTip": "The camera gets smaller while the video is zoomed in",
 		"webcamBackground": "Camera background",
-		"helpNoWebcam": "This project has no camera, so the layout controls are off and the preset reads “No webcam”. Your saved layout is kept for when a camera is added.",
+		"helpNoWebcam": "This session has no camera, so the layout controls are off and the preset reads “No webcam”. Your saved layout is kept for when a camera is added.",
 		"title": "Camera layout",
 		"noWebcam": "No webcam"
 	},
@@ -402,9 +402,9 @@
 		"title": "Language"
 	},
 	"project": {
-		"new": "New Project",
-		"load": "Load Project",
-		"save": "Save Project"
+		"new": "New Session",
+		"load": "Load Session",
+		"save": "Save Session"
 	},
 	"support": {
 		"starOnGithub": "Star on GitHub",
