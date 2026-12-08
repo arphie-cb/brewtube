@@ -13,6 +13,23 @@ dist-electron
 dist-ssr
 *.local
 .env
+# Every env file holds machine-local config, and .env.example lists the Apple signing
+# credentials: only the example is committed.
+.env.*
+!.env.example
+
+# Code-signing material (CI decodes its certificate into $RUNNER_TEMP; a local copy must
+# never reach a commit).
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Generated: test coverage reports and TypeScript incremental build info.
+coverage/
+*.tsbuildinfo
 
 # Native helper build outputs
 /electron/native/wgc-capture/build/
@@ -76,8 +93,8 @@ result-*
 # scripts/generate-third-party-licenses.mjs (`npm run licenses:generate`).
 /build-licenses/
 
-# Native STT artifacts — whisper-stt-server binaries + ggml backend sidecars.
-/electron/native/bin/
+# Native STT artifacts — whisper-stt-server binaries + ggml backend sidecars. Their binaries
+# land in /electron/native/bin/, ignored with the other native helpers above.
 /electron/native/models/
 
 # Build cache for the native STT server (FetchContent clones + CMake build).
@@ -102,7 +119,6 @@ result-*
 # Word-timing harness (tools/stt-eval/word-timing): TTS corpus and results.
 /tools/stt-eval/word-timing/data/
 
-opencode.json
 opencode.json
 
 # Frames dumped by `npm run bench:export -- --dumpFrame=N`, for eyes only.
