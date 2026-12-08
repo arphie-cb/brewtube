@@ -59,8 +59,15 @@ xcuserdata/
 *.sw?
 release/**
 *.kiro/
-.claude/
 .worktrees/
+
+# Claude Code: each developer's own setup, never committed. Anyone can use whatever tools
+# they like; nothing here is shared. (plugin/ is different: it is the plugin BrewTube ships,
+# and its plugin/.mcp.json stays tracked.)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+/.mcp.json
 # npx electron-builder --mac --win
 
 # Playwright
